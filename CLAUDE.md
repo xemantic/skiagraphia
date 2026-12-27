@@ -45,7 +45,7 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   Scratch tests used to probe behavior are fine, but replace them with a named regression test before finishing.
 - Tests keep the `// given`, `// when`, `// then` comment structure — AI agents tend to omit it.
   In a functional-style test where the setup is inlined into the action, `// given` may be omitted, but `// when` and `// then` stay.
-- Assert a boolean expression with `assert(expr)` from `com.xemantic.kotlin.test` — it is power-assert-instrumented in `build.gradle.kts`, so a failure prints every subvalue of the expression.
+- Assert a boolean expression with `assert(expr)` from `com.xemantic.kotlin.test` — it is power-assert-instrumented by the `build-logic` convention plugin, so a failure prints every subvalue of the expression.
   Do not fall back to `assertEquals` / `assertTrue` / `assertNotNull` from `kotlin.test`, which discard that information.
 - Never assert on wall-clock time (a ratio or a bound) in `commonTest`: it runs on every target under whatever CI load there is, and fails with no code change.
   To guard against, say, quadratic backtracking, feed an input large enough that the regression hangs for minutes while the correct code takes milliseconds.

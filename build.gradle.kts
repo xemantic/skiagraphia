@@ -1,29 +1,38 @@
-@file:OptIn(ExperimentalWasmDsl::class, ExperimentalKotlinGradlePluginApi::class)
+/*
+ * Copyright 2026 Kazimierz Pogoda / Xemantic
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
-import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+import com.vanniktech.maven.publish.MavenPublishBaseExtension
+import org.jetbrains.dokka.gradle.DokkaExtension
+import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
 import org.jreleaser.model.Active
 
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.kotlin.plugin.power.assert)
-    alias(libs.plugins.dokka)
+    base
+    alias(libs.plugins.kotlin.multiplatform) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.maven.publish) apply false
+    alias(libs.plugins.dokka) apply false
     alias(libs.plugins.version.catalog.update)
-    alias(libs.plugins.maven.publish)
     alias(libs.plugins.jreleaser)
     alias(libs.plugins.xemantic.conventions)
 }
 
-// TODO change the group
-group = "com.xemantic.template"
-
-// TODO fill up the details
 xemantic {
-    description = "A template repository for Xemantic's Kotlin multiplatform projects"
-    inceptionYear = "2025"
+    description = "Shaders written in Kotlin, compiled to Filament materials, GLSL and other shading languages"
+    inceptionYear = "2026"
     applyAllConventions()
 }
 
@@ -35,201 +44,104 @@ fun MavenPomDeveloperSpec.projectDevs() {
     }
 }
 
-val javaTarget = libs.versions.javaTarget.get()
-val kotlinTarget = KotlinVersion.fromVersion(libs.versions.kotlinTarget.get())
+// Capture xemantic extension values for use in subprojects
+val projectDescription = xemantic.description
+val projectInceptionYear = xemantic.inceptionYear
+val gitHubAccount = xemantic.gitHubAccount
+val organizationName = xemantic.organization
+val organizationUrl = xemantic.organizationUrl
+val projectCopyright = xemantic.copyright
+val asmVersion = libs.versions.asm.get()
 
-kotlin {
-
-    // TODO remove for a non-library project
-    explicitApi()
-
-    // TODO remove for a non-library project
-    @OptIn(ExperimentalAbiValidation::class)
-    abiValidation()
-
-    compilerOptions {
-        apiVersion = kotlinTarget
-        languageVersion = kotlinTarget
-        extraWarnings = true
-        progressiveMode = true
-        //optIn.addAll("add opt ins here")
-        //freeCompilerArgs.addAll()
+allprojects {
+    group = "com.xemantic.skiagraphia"
+    repositories {
+        mavenCentral()
     }
+}
 
-    jvm {
-        // set up according to https://jakewharton.com/gradle-toolchains-are-rarely-a-good-idea/
-        compilerOptions {
-            apiVersion = kotlinTarget
-            languageVersion = kotlinTarget
-            jvmTarget = JvmTarget.fromTarget(javaTarget)
-            freeCompilerArgs.add("-Xjdk-release=$javaTarget")
-            progressiveMode = true
-        }
-    }
+subprojects {
 
-    js {
-        browser()
-        nodejs()
-        // TODO remove for a non-library project
-        binaries.library()
-    }
-
-    wasmJs {
-        browser()
-        nodejs()
-        d8()
-        // TODO remove for a non-library project
-        binaries.library()
-    }
-
-    wasmWasi {
-        nodejs()
-        // TODO remove for a non-library project
-        binaries.library()
-    }
-
-    // native, see https://kotlinlang.org/docs/native-target-support.html
-    // tier 1
-    macosArm64()
-    iosSimulatorArm64()
-    iosX64()
-    iosArm64()
-
-    // tier 2
-    linuxX64()
-    linuxArm64()
-    watchosSimulatorArm64()
-    watchosArm32()
-    watchosArm64()
-    tvosSimulatorArm64()
-    tvosArm64()
-
-    // tier 3
-    androidNativeArm32()
-    androidNativeArm64()
-    androidNativeX86()
-    androidNativeX64()
-    mingwX64()
-    watchosDeviceArm64()
-
-    swiftExport {}
-
-    sourceSets {
-
-        commonTest {
-            dependencies {
-                implementation(libs.kotlin.test)
-                implementation(libs.xemantic.kotlin.test)
+    configurations.all {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.ow2.asm") {
+                useVersion(asmVersion)
             }
         }
-
     }
 
-}
+    plugins.withId("com.vanniktech.maven.publish.base") {
+        configure<MavenPublishBaseExtension> {
 
-repositories {
-    mavenCentral()
-}
+            signAllPublications()
 
-configurations.all {
-    resolutionStrategy.eachDependency {
-        if (requested.group == "org.ow2.asm") {
-            useVersion(libs.versions.asm.get())
+            publishToMavenCentral(
+                automaticRelease = true
+            )
+
+            pom {
+
+                name = project.name
+                description = projectDescription
+                inceptionYear = projectInceptionYear
+                url = "https://github.com/${gitHubAccount}/${rootProject.name}"
+
+                organization {
+                    name = organizationName
+                    url = organizationUrl
+                }
+
+                licenses {
+                    license {
+                        name = "The Apache License, Version 2.0"
+                        url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+                        distribution = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+                    }
+                }
+
+                scm {
+                    url = "https://github.com/${gitHubAccount}/${rootProject.name}"
+                    connection = "scm:git:git://github.com/${gitHubAccount}/${rootProject.name}.git"
+                    developerConnection = "scm:git:ssh://git@github.com/${gitHubAccount}/${rootProject.name}.git"
+                }
+
+                ciManagement {
+                    system = "GitHub"
+                    url = "https://github.com/${gitHubAccount}/${rootProject.name}/actions"
+                }
+
+                issueManagement {
+                    system = "GitHub"
+                    url = "https://github.com/${gitHubAccount}/${rootProject.name}/issues"
+                }
+
+                developers {
+                    projectDevs()
+                }
+
+            }
+
         }
     }
-}
 
-// skip tests which require XCode components to be installed
-tasks {
-    named("tvosSimulatorArm64Test") { enabled = false }
-    named("watchosSimulatorArm64Test") { enabled = false }
-}
-
-// TODO only relevant for private projects, public project snapshots are released to maven central
-//publishing {
-//    if (isPublishingToGitHub) {
-//        repositories {
-//            maven {
-//                name = "GitHubPackages"
-//                url = uri("https://maven.pkg.github.com/xemantic/xemantic-kotlin-core")
-//                credentials(PasswordCredentials::class)
-//            }
-//        }
-//    }
-//}
-
-powerAssert {
-    functions = listOf(
-        "com.xemantic.kotlin.test.assert",
-        "com.xemantic.kotlin.test.have"
-    )
-}
-
-// https://kotlinlang.org/docs/dokka-migration.html#adjust-configuration-options
-dokka {
-    pluginsConfiguration.html {
-        footerMessage = xemantic.copyright
+    plugins.withId("org.jetbrains.dokka") {
+        configure<DokkaExtension> {
+            pluginsConfiguration.named<DokkaHtmlPluginParameters>("html") {
+                footerMessage.set(projectCopyright)
+            }
+        }
     }
+
 }
 
 versionCatalogUpdate {
     // preserve the manual, logically-grouped ordering of libs.versions.toml
     sortByKey = false
     keep {
-        // kotlinTarget / javaTarget are plain version constants with no version.ref
+        // plain version constants with no version.ref, read only from build scripts
         versions = setOf("kotlinTarget", "javaTarget", "asm")
         keepUnusedVersions = false
     }
-}
-
-mavenPublishing {
-
-    signAllPublications()
-
-    publishToMavenCentral(automaticRelease = true)
-
-    pom {
-
-        name = rootProject.name
-        description = xemantic.description
-        inceptionYear = xemantic.inceptionYear
-        url = "https://github.com/${xemantic.gitHubAccount}/${rootProject.name}"
-
-        organization {
-            name = xemantic.organization
-            url = xemantic.organizationUrl
-        }
-
-        licenses {
-            license {
-                name = "The Apache License, Version 2.0"
-                url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
-                distribution = "https://www.apache.org/licenses/LICENSE-2.0.txt"
-            }
-        }
-
-        scm {
-            url = "https://github.com/${xemantic.gitHubAccount}/${rootProject.name}"
-            connection = "scm:git:git://github.com/${xemantic.gitHubAccount}/${rootProject.name}.git"
-            developerConnection = "scm:git:ssh://git@github.com/${xemantic.gitHubAccount}/${rootProject.name}.git"
-        }
-
-        ciManagement {
-            system = "GitHub"
-            url = "https://github.com/${xemantic.gitHubAccount}/${rootProject.name}/actions"
-        }
-
-        issueManagement {
-            system = "GitHub"
-            url = "https://github.com/${xemantic.gitHubAccount}/${rootProject.name}/issues"
-        }
-
-        developers {
-            projectDevs()
-        }
-
-    }
-
 }
 
 val releaseAnnouncementSubject = """🚀 ${rootProject.name} $version has been released!"""
