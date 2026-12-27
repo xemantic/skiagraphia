@@ -1,0 +1,876 @@
+public final class com/xemantic/skiagraphia/math/CommonFunctionsKt {
+	public static final fun abs (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun abs (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun abs (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun ceil (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun ceil (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun ceil (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun clamp (FFF)F
+	public static final fun clamp (Lcom/xemantic/skiagraphia/math/Float2;FF)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun clamp (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun clamp (Lcom/xemantic/skiagraphia/math/Float3;FF)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun clamp (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun clamp (Lcom/xemantic/skiagraphia/math/Float4;FF)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun clamp (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun floor (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun floor (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun floor (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun fract (F)F
+	public static final fun fract (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun fract (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun fract (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun max (Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun max (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun max (Lcom/xemantic/skiagraphia/math/Float3;F)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun max (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun max (Lcom/xemantic/skiagraphia/math/Float4;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun max (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun min (Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun min (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun min (Lcom/xemantic/skiagraphia/math/Float3;F)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun min (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun min (Lcom/xemantic/skiagraphia/math/Float4;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun min (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun mix (FFF)F
+	public static final fun mix (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun mix (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun mix (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;F)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun mix (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun mix (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun mix (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun mod (FF)F
+	public static final fun mod (Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun mod (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun mod (Lcom/xemantic/skiagraphia/math/Float3;F)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun mod (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun mod (Lcom/xemantic/skiagraphia/math/Float4;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun mod (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun round (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun round (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun round (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun sign (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun sign (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun sign (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun smoothstep (FFF)F
+	public static final fun smoothstep (FFLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun smoothstep (FFLcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun smoothstep (FFLcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun smoothstep (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun smoothstep (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun smoothstep (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun step (FF)F
+	public static final fun step (FLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun step (FLcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun step (FLcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun step (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun step (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun step (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun trunc (F)F
+	public static final fun trunc (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun trunc (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun trunc (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/math/ExponentialFunctionsKt {
+	public static final fun exp (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun exp (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun exp (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun exp2 (F)F
+	public static final fun exp2 (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun exp2 (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun exp2 (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun inversesqrt (F)F
+	public static final fun inversesqrt (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun inversesqrt (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun inversesqrt (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun log (F)F
+	public static final fun log (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun log (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun log (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun log2 (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun log2 (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun log2 (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun pow (FF)F
+	public static final fun pow (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun pow (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun pow (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun sqrt (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun sqrt (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun sqrt (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/math/FilamentMathKt {
+	public static final field HALF_PI F
+	public static final field PI F
+	public static final fun max3 (Lcom/xemantic/skiagraphia/math/Float3;)F
+	public static final fun mulMat3x3Float3 (Lcom/xemantic/skiagraphia/math/Float4x4;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun mulMat4x4Float3 (Lcom/xemantic/skiagraphia/math/Float4x4;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun pow5 (F)F
+	public static final fun saturate (F)F
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun sq (F)F
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/math/Float2 {
+	public fun <init> (F)V
+	public fun <init> (FF)V
+	public final fun div (F)Lcom/xemantic/skiagraphia/math/Float2;
+	public final fun div (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)F
+	public final fun getG ()F
+	public final fun getR ()F
+	public final fun getS ()F
+	public final fun getT ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/skiagraphia/math/Float2;
+	public final fun minus (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public final fun plus (F)Lcom/xemantic/skiagraphia/math/Float2;
+	public final fun plus (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public final fun times (F)Lcom/xemantic/skiagraphia/math/Float2;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/skiagraphia/math/Float2;
+}
+
+public final class com/xemantic/skiagraphia/math/Float2Kt {
+	public static final fun div (FLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun minus (FLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun plus (FLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun times (FLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+}
+
+public final class com/xemantic/skiagraphia/math/Float3 {
+	public fun <init> (F)V
+	public fun <init> (FFF)V
+	public fun <init> (FLcom/xemantic/skiagraphia/math/Float2;)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float2;F)V
+	public final fun div (F)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun div (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)F
+	public final fun getB ()F
+	public final fun getG ()F
+	public final fun getP ()F
+	public final fun getR ()F
+	public final fun getS ()F
+	public final fun getT ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun getZ ()F
+	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun minus (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun plus (F)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun plus (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun times (F)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/skiagraphia/math/Float3;
+}
+
+public final class com/xemantic/skiagraphia/math/Float3Kt {
+	public static final fun div (FLcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun minus (FLcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun plus (FLcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun times (FLcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+}
+
+public final class com/xemantic/skiagraphia/math/Float3x3 {
+	public fun <init> (F)V
+	public fun <init> (FFFFFFFFF)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float4x4;)V
+	public final fun div (F)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/skiagraphia/math/Float3;
+	public fun hashCode ()I
+	public final fun minus (Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public final fun plus (Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public final fun times (F)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/skiagraphia/math/Float3x3;
+}
+
+public final class com/xemantic/skiagraphia/math/Float3x3Kt {
+	public static final fun times (FLcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+}
+
+public final class com/xemantic/skiagraphia/math/Float4 {
+	public fun <init> (F)V
+	public fun <init> (FFFF)V
+	public fun <init> (FFLcom/xemantic/skiagraphia/math/Float2;)V
+	public fun <init> (FLcom/xemantic/skiagraphia/math/Float2;F)V
+	public fun <init> (FLcom/xemantic/skiagraphia/math/Float3;)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float2;FF)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float3;F)V
+	public final fun div (F)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun div (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)F
+	public final fun getA ()F
+	public final fun getB ()F
+	public final fun getG ()F
+	public final fun getP ()F
+	public final fun getQ ()F
+	public final fun getR ()F
+	public final fun getS ()F
+	public final fun getT ()F
+	public final fun getW ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun getZ ()F
+	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun minus (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun plus (F)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun plus (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun times (F)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/math/Float4Kt {
+	public static final fun div (FLcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun minus (FLcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun plus (FLcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun times (FLcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/math/Float4x4 {
+	public fun <init> (F)V
+	public fun <init> (FFFFFFFFFFFFFFFF)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float3x3;)V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)V
+	public final fun div (F)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/skiagraphia/math/Float4;
+	public fun hashCode ()I
+	public final fun minus (Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public final fun plus (Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public final fun times (F)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun times (Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/skiagraphia/math/Float4x4;
+}
+
+public final class com/xemantic/skiagraphia/math/Float4x4Kt {
+	public static final fun times (FLcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+}
+
+public final class com/xemantic/skiagraphia/math/GeometricFunctionsKt {
+	public static final fun cross (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun distance (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)F
+	public static final fun distance (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)F
+	public static final fun distance (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)F
+	public static final fun dot (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)F
+	public static final fun dot (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)F
+	public static final fun dot (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)F
+	public static final fun faceforward (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun faceforward (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun faceforward (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun length (Lcom/xemantic/skiagraphia/math/Float2;)F
+	public static final fun length (Lcom/xemantic/skiagraphia/math/Float3;)F
+	public static final fun length (Lcom/xemantic/skiagraphia/math/Float4;)F
+	public static final fun normalize (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun normalize (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun normalize (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun reflect (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun reflect (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun reflect (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun refract (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun refract (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;F)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun refract (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;F)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/math/MatrixFunctionsKt {
+	public static final fun determinant (Lcom/xemantic/skiagraphia/math/Float3x3;)F
+	public static final fun determinant (Lcom/xemantic/skiagraphia/math/Float4x4;)F
+	public static final fun inverse (Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public static final fun inverse (Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public static final fun matrixCompMult (Lcom/xemantic/skiagraphia/math/Float3x3;Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public static final fun matrixCompMult (Lcom/xemantic/skiagraphia/math/Float4x4;Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public static final fun transpose (Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public static final fun transpose (Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+}
+
+public final class com/xemantic/skiagraphia/math/SwizzlesKt {
+	public static final fun getAaa (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getBa (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getBbb (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getBbb (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getBgr (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getBgr (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getBgra (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getGb (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getGb (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getGba (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getGgg (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getGgg (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getGgg (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getPq (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getRb (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getRb (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getRg (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getRg (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getRg (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getRgb (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getRgb (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getRgba (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getRrr (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getRrr (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getRrr (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getSt (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getSt (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getSt (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getStp (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getStp (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getStpq (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getWww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWwww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWwxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWwyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWwzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWwzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getWxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWxww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWxxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWxyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWxzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWxzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getWyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWyww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWywx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWywy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWywz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWyxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWyyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWyzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWyzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getWzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWzww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWzxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWzyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getWzzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getWzzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXwww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXwxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXwyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXwzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXwzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXxzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXxzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXywx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXywy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXywz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXyzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXyzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getXzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXzww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXzxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXzyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getXzzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getXzzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYwww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYwxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYwyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYwzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYwzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYxzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYxzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYywx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYywy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYywz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyx (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyy (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYyzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYyzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getYzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYzww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYzxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYzyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getYzzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getYzzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getZww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZwww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZwxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZwyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZwzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZwzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getZx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getZxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZxww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZxxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZxyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZxzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZxzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getZy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getZyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZyww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZywx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZywy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZywz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZyxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZyyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZyzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZyzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getZz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun getZzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZzww (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzwx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzwy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzwz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZzxw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzxx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzxx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzxy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzxy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzxz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzxz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZzyw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzyx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzyx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzyy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzyy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzyz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzyz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun getZzzw (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzzx (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzzx (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzzy (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzzy (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzzz (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun getZzzz (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/math/TrigonometricFunctionsKt {
+	public static final fun acos (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun acos (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun acos (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun acosh (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun acosh (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun acosh (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun asin (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun asin (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun asin (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun asinh (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun asinh (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun asinh (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun atan (FF)F
+	public static final fun atan (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun atan (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun atan (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun atan (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun atan (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun atan (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun atanh (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun atanh (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun atanh (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun cos (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun cos (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun cos (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun cosh (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun cosh (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun cosh (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun degrees (F)F
+	public static final fun degrees (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun degrees (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun degrees (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun radians (F)F
+	public static final fun radians (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun radians (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun radians (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun sin (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun sin (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun sin (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun sinh (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun sinh (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun sinh (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun tan (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun tan (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun tan (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun tanh (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun tanh (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun tanh (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+

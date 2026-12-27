@@ -1,8 +1,8 @@
 [versions]
 # libraries
-kotlinTarget = "2.4"
+kotlinTarget = "2.5"
 javaTarget = "17"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 xemanticKotlinTest = "1.18.0"
 asm = "9.10.1"
 # plugins

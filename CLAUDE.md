@@ -84,6 +84,11 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - A `commonMain` `Regex` applied to untrusted input must not repeat a group (`(?:_?[0-9])*`):
   `java.util.regex` matches each repetition one stack frame deeper, so a few thousand repetitions throw `StackOverflowError` — an `Error` nothing catches.
   Repeat a character class instead (`[0-9_]*`) and check what the group expressed by hand.
+- `-Xfull-value-classes` marks everything compiled with it as pre-release,
+  so any code depending on `skiagraphia-math`, other modules of this project included, fails with `was compiled by a pre-release version of Kotlin` unless it sets the same flag (or `-Xskip-prerelease-check`).
+- Do not add a scalar function to `skiagraphia-math` when `kotlin.math` has a `Float` overload of the same name and parameters (`sin`, `sqrt`, `max`, …):
+  star-importing both packages would make every call ambiguous.
+  Add only the vector overloads, the compiler plugin is meant to resolve the `kotlin.math` ones.
 
 ## Anti-patterns to avoid
 

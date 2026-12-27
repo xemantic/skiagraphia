@@ -20,7 +20,7 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/xemantic.com)
 
 > [!NOTE]
-> This project is at its very beginning, the modules listed below are still empty.
+> This project is at its very beginning, of the modules listed below only `skiagraphia-math` has any code so far.
 
 ## Modules
 
@@ -30,6 +30,51 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 | `skiagraphia-compiler-plugin` | Kotlin compiler plugin compiling shaders to Filament materials, GLSL, etc. |
 | `skiagraphia-gradle-plugin` | Gradle plugin applying the compiler plugin to a project |
 | `skiagraphia-filament` | [Filament](https://github.com/google/filament) material wrapping and uniform binding |
+
+## Math
+
+The vocabulary follows the [shader public API of Filament](https://google.github.io/filament/Materials.md.html#shaderpublicapis),
+with the type names capitalized as Kotlin requires (`float3` → `Float3`, `float4x4` → `Float4x4`),
+and the built-in functions of GLSL:
+
+```kotlin
+import com.xemantic.skiagraphia.math.*
+
+fun blinnPhong(
+    baseColor: Float3,
+    normal: Float3,
+    toLight: Float3,
+    toEye: Float3,
+    shininess: Float
+): Float3 {
+    val n = normalize(normal)
+    val l = normalize(toLight)
+    val h = normalize(l + normalize(toEye))
+    val diffuse = saturate(dot(n, l))
+    val specular = pow(saturate(dot(n, h)), shininess)
+    return baseColor * diffuse + specular
+}
+```
+
+Scalar functions which Kotlin already has, like `sin(Float)` or `max(Float, Float)`, come from `kotlin.math`,
+this library adds their vector overloads and whatever is missing there.
+Both packages can be imported with a star,
+only `PI` needs an explicit `import com.xemantic.skiagraphia.math.PI`, because the one in `kotlin.math` is a `Double`.
+
+Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
+so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
+`color = Float4(color.rgb * color.a, color.a)`.
+
+Multi-field value classes are experimental in Kotlin 2.5,
+so a project using this library has to enable them too, otherwise the compiler rejects it as pre-release:
+
+```kotlin
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xfull-value-classes")
+    }
+}
+```
 
 ## Development
 

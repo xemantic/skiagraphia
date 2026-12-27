@@ -30,6 +30,11 @@ kotlin {
 
     explicitApi()
 
+    compilerOptions {
+        // vectors and matrices are multi-field value classes, experimental in Kotlin 2.5
+        freeCompilerArgs.add("-Xfull-value-classes")
+    }
+
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
 
@@ -64,7 +69,6 @@ kotlin {
     linuxX64()
     linuxArm64()
     watchosSimulatorArm64()
-    watchosArm32()
     watchosArm64()
     tvosSimulatorArm64()
     tvosArm64()
