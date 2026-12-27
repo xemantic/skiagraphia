@@ -1,6 +1,6 @@
 # skiagraphia
 
-Shaders written in Kotlin, compiled to Filament materials, GLSL and other shading languages
+Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shaders
 
 [<img alt="Maven Central Version" src="https://img.shields.io/maven-central/v/com.xemantic.skiagraphia/skiagraphia-math">](https://central.sonatype.com/artifact/com.xemantic.skiagraphia/skiagraphia-math)
 [<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/xemantic/skiagraphia">](https://github.com/xemantic/skiagraphia/releases)

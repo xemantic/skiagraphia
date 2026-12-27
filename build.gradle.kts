@@ -31,7 +31,7 @@ plugins {
 }
 
 xemantic {
-    description = "Shaders written in Kotlin, compiled to Filament materials, GLSL and other shading languages"
+    description = "Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shaders"
     inceptionYear = "2026"
     applyAllConventions()
 }
