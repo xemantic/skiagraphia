@@ -14,6 +14,14 @@
  * limitations under the License.
  */
 
-// No declarations yet. The file is here because a native target without any source produces
-// no klib, which makes publishing the module fail. Remove it once the module has real code.
-package com.xemantic.kotlin.shader.filament
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.maven.publish)
+    id("xemantic.skiagraphia.convention")
+}
+
+dependencies {
+    compileOnly(libs.kotlin.compiler.embeddable)
+    testImplementation(libs.kotlin.test)
+    testImplementation(libs.xemantic.kotlin.test)
+}

@@ -16,12 +16,16 @@
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    `java-gradle-plugin`
     alias(libs.plugins.maven.publish)
-    id("xemantic.shader.convention")
+    id("xemantic.skiagraphia.convention")
 }
 
 dependencies {
-    compileOnly(libs.kotlin.compiler.embeddable)
+    // provided at runtime by the Kotlin Gradle plugin the consumer already applies; declaring it
+    // as `implementation` would publish a hard dependency on this exact KGP-API version and drag
+    // it onto every consumer's buildscript classpath
+    compileOnly(libs.kotlin.gradle.plugin.api)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.xemantic.kotlin.test)
 }

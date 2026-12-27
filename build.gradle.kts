@@ -54,7 +54,7 @@ val projectCopyright = xemantic.copyright
 val asmVersion = libs.versions.asm.get()
 
 allprojects {
-    group = "com.xemantic.kotlin"
+    group = "com.xemantic.skiagraphia"
     repositories {
         mavenCentral()
     }

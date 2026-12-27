@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(ExperimentalWasmDsl::class)
+
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -21,7 +23,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.dokka)
     alias(libs.plugins.maven.publish)
-    id("xemantic.shader.convention")
+    id("xemantic.skiagraphia.convention")
 }
 
 kotlin {
@@ -31,34 +33,51 @@ kotlin {
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
 
-    // only the platforms Filament itself runs on, hence fewer targets than the math module has
-
     jvm()
 
     js {
         browser()
+        nodejs()
         binaries.library()
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
+        nodejs()
+        d8()
         binaries.library()
     }
 
+    wasmWasi {
+        nodejs()
+        binaries.library()
+    }
+
+    // native, see https://kotlinlang.org/docs/native-target-support.html
+    // tier 1
     macosArm64()
     iosSimulatorArm64()
+    iosX64()
     iosArm64()
+
+    // tier 2
     linuxX64()
+    linuxArm64()
+    watchosSimulatorArm64()
+    watchosArm32()
+    watchosArm64()
+    tvosSimulatorArm64()
+    tvosArm64()
+
+    // tier 3
+    androidNativeArm32()
+    androidNativeArm64()
+    androidNativeX86()
+    androidNativeX64()
     mingwX64()
+    watchosDeviceArm64()
 
     sourceSets {
-
-        commonMain {
-            dependencies {
-                api(project(":xemantic-kotlin-shader-math"))
-            }
-        }
 
         commonTest {
             dependencies {
@@ -69,4 +88,10 @@ kotlin {
 
     }
 
+}
+
+// skip tests which require XCode components to be installed
+tasks {
+    named("tvosSimulatorArm64Test") { enabled = false }
+    named("watchosSimulatorArm64Test") { enabled = false }
 }

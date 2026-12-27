@@ -16,4 +16,4 @@
 
 // No declarations yet. The file is here because a native target without any source produces
 // no klib, which makes publishing the module fail. Remove it once the module has real code.
-package com.xemantic.kotlin.shader.math
+package com.xemantic.skiagraphia.filament

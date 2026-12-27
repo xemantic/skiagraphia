@@ -18,11 +18,11 @@ pluginManagement {
     includeBuild("build-logic")
 }
 
-rootProject.name = "xemantic-kotlin-shader"
+rootProject.name = "skiagraphia"
 
 include(
-    ":xemantic-kotlin-shader-math",
-    ":xemantic-kotlin-shader-compiler-plugin",
-    ":xemantic-kotlin-shader-gradle-plugin",
-    ":xemantic-kotlin-shader-filament",
+    ":skiagraphia-math",
+    ":skiagraphia-compiler-plugin",
+    ":skiagraphia-gradle-plugin",
+    ":skiagraphia-filament",
 )

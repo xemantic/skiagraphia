@@ -47,10 +47,10 @@ dependencies {
 
 gradlePlugin {
     plugins {
-        register("XemanticShaderConventionPlugin") {
-            id = "xemantic.shader.convention"
+        register("SkiagraphiaConventionPlugin") {
+            id = "xemantic.skiagraphia.convention"
             implementationClass =
-                "com.xemantic.kotlin.shader.buildlogic.XemanticShaderConventionPlugin"
+                "com.xemantic.skiagraphia.buildlogic.SkiagraphiaConventionPlugin"
         }
     }
 }

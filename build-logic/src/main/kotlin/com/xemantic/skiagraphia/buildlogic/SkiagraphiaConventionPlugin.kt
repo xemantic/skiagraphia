@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.xemantic.kotlin.shader.buildlogic
+package com.xemantic.skiagraphia.buildlogic
 
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -37,11 +37,11 @@ import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradleExtension
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradlePlugin
 
 /**
- * Shared build conventions for all `xemantic-kotlin-shader` modules, applied via
- * `id("xemantic.shader.convention")`.
+ * Shared build conventions for all `skiagraphia` modules, applied via
+ * `id("xemantic.skiagraphia.convention")`.
  */
 @Suppress("unused")
-class XemanticShaderConventionPlugin : Plugin<Project> {
+class SkiagraphiaConventionPlugin : Plugin<Project> {
 
     override fun apply(target: Project) {
         target.doApply()
