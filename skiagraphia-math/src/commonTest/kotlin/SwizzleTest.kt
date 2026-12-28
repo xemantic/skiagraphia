@@ -21,61 +21,61 @@ import kotlin.test.Test
 
 class SwizzleTest {
 
-    private val a = Float2(1f, 2f)
-    private val b = Float3(1f, 2f, 3f)
-    private val c = Float4(1f, 2f, 3f, 4f)
+    private val a = Vec2(1.0, 2.0)
+    private val b = Vec3(1.0, 2.0, 3.0)
+    private val c = Vec4(1.0, 2.0, 3.0, 4.0)
 
     @Test
     fun `should select leading components`() {
         // then
-        assert(b.xy == Float2(1f, 2f))
-        assert(c.xy == Float2(1f, 2f))
-        assert(c.xyz == Float3(1f, 2f, 3f))
+        assert(b.xy == Vec2(1.0, 2.0))
+        assert(c.xy == Vec2(1.0, 2.0))
+        assert(c.xyz == Vec3(1.0, 2.0, 3.0))
     }
 
     @Test
     fun `should reorder components`() {
         // then
-        assert(a.yx == Float2(2f, 1f))
-        assert(b.zyx == Float3(3f, 2f, 1f))
-        assert(b.xz == Float2(1f, 3f))
-        assert(c.wzyx == Float4(4f, 3f, 2f, 1f))
-        assert(c.zw == Float2(3f, 4f))
+        assert(a.yx == Vec2(2.0, 1.0))
+        assert(b.zyx == Vec3(3.0, 2.0, 1.0))
+        assert(b.xz == Vec2(1.0, 3.0))
+        assert(c.wzyx == Vec4(4.0, 3.0, 2.0, 1.0))
+        assert(c.zw == Vec2(3.0, 4.0))
     }
 
     @Test
     fun `should repeat components`() {
         // then
-        assert(a.xyy == Float3(1f, 2f, 2f))
-        assert(a.xyxy == Float4(1f, 2f, 1f, 2f))
-        assert(b.xxx == Float3(1f, 1f, 1f))
-        assert(b.xyzz == Float4(1f, 2f, 3f, 3f))
-        assert(c.xxyy == Float4(1f, 1f, 2f, 2f))
-        assert(c.wwww == Float4(4f, 4f, 4f, 4f))
+        assert(a.xyy == Vec3(1.0, 2.0, 2.0))
+        assert(a.xyxy == Vec4(1.0, 2.0, 1.0, 2.0))
+        assert(b.xxx == Vec3(1.0, 1.0, 1.0))
+        assert(b.xyzz == Vec4(1.0, 2.0, 3.0, 3.0))
+        assert(c.xxyy == Vec4(1.0, 1.0, 2.0, 2.0))
+        assert(c.wwww == Vec4(4.0, 4.0, 4.0, 4.0))
     }
 
     @Test
     fun `should access vector as color`() {
         // then
-        assert(listOf(a.r, a.g) == listOf(1f, 2f))
-        assert(listOf(b.r, b.g, b.b) == listOf(1f, 2f, 3f))
-        assert(listOf(c.r, c.g, c.b, c.a) == listOf(1f, 2f, 3f, 4f))
-        assert(b.rg == Float2(1f, 2f))
-        assert(c.rgb == Float3(1f, 2f, 3f))
-        assert(c.bgr == Float3(3f, 2f, 1f))
-        assert(c.bgra == Float4(3f, 2f, 1f, 4f))
-        assert(c.aaa == Float3(4f, 4f, 4f))
+        assert(listOf(a.r, a.g) == listOf(1.0, 2.0))
+        assert(listOf(b.r, b.g, b.b) == listOf(1.0, 2.0, 3.0))
+        assert(listOf(c.r, c.g, c.b, c.a) == listOf(1.0, 2.0, 3.0, 4.0))
+        assert(b.rg == Vec2(1.0, 2.0))
+        assert(c.rgb == Vec3(1.0, 2.0, 3.0))
+        assert(c.bgr == Vec3(3.0, 2.0, 1.0))
+        assert(c.bgra == Vec4(3.0, 2.0, 1.0, 4.0))
+        assert(c.aaa == Vec3(4.0, 4.0, 4.0))
     }
 
     @Test
     fun `should access vector as texture coordinates`() {
         // then
-        assert(listOf(a.s, a.t) == listOf(1f, 2f))
-        assert(listOf(b.s, b.t, b.p) == listOf(1f, 2f, 3f))
-        assert(listOf(c.s, c.t, c.p, c.q) == listOf(1f, 2f, 3f, 4f))
-        assert(c.st == Float2(1f, 2f))
-        assert(c.pq == Float2(3f, 4f))
-        assert(c.stp == Float3(1f, 2f, 3f))
+        assert(listOf(a.s, a.t) == listOf(1.0, 2.0))
+        assert(listOf(b.s, b.t, b.p) == listOf(1.0, 2.0, 3.0))
+        assert(listOf(c.s, c.t, c.p, c.q) == listOf(1.0, 2.0, 3.0, 4.0))
+        assert(c.st == Vec2(1.0, 2.0))
+        assert(c.pq == Vec2(3.0, 4.0))
+        assert(c.stp == Vec3(1.0, 2.0, 3.0))
     }
 
 }

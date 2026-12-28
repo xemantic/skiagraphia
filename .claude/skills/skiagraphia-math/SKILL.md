@@ -1,11 +1,11 @@
 ---
 name: skiagraphia-math
-description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Float2, Float3, Float4, Float3x3, Float4x4, swizzles, GLSL functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math, or when translating GLSL to Kotlin.
+description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Vec2, Vec3, Vec4, Mat3, Mat4 of doubles, Vec2f, Vec3f, Vec4f, Mat3f, Mat4f of floats, swizzles, GLSL functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math, or when translating GLSL to Kotlin.
 ---
 
 # Using skiagraphia-math
 
-Write the math as in GLSL, with the types named after what they consist of: `vec3` → `Float3`, `mat4` → `Float4x4`.
+Write the math as in GLSL, either in doubles (`vec3` → `Vec3`, `mat4` → `Mat4`), or in floats (`Vec3f`, `Mat4f`).
 The same code runs on the CPU, on every target of the library.
 
 ## Setup
@@ -21,16 +21,32 @@ kotlin {
 }
 ```
 
+The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
+
 ## Names
 
-`Float2`, `Float3`, `Float4`, `Float3x3` and `Float4x4` are types.
+`Vec2`, `Vec3`, `Vec4`, `Mat3` and `Mat4` are types.
 To create a value, call the function with the same name in lowercase, which makes the code read like a shader:
 
 ```kotlin
-fun shade(baseColor: Float4, light: Float): Float4 = float4(baseColor.rgb * light, 1f)
+fun shade(baseColor: Vec4, light: Double): Vec4 = vec4(baseColor.rgb * light, 1.0)
 ```
 
 The constructors do the same, but do not mix both styles.
+
+## Precision
+
+`Vec2`, `Vec3`, `Vec4`, `Mat3` and `Mat4` consist of `Double`.
+`Vec2f`, `Vec3f`, `Vec4f`, `Mat3f` and `Mat4f` consist of `Float`, and are created with `vec3f(…)`, `mat4f(…)`, and so on.
+They have exactly the same functions, only the numbers need the `f` suffix:
+
+```kotlin
+fun shade(baseColor: Vec4f, light: Float): Vec4f = vec4f(baseColor.rgb * light, 1f)
+```
+
+- Use doubles by default, and floats when `Float` data dominates, or when the speed matters.
+- Do not mix both in one expression, it does not compile. Convert with `toVec3f()`, `toVec3()`, `toMat4f()`, and so on.
+- Keep bulk data, like positions of particles, in a `FloatArray` in both cases, because the GPU needs floats.
 
 ## Imports
 
@@ -41,36 +57,36 @@ import com.xemantic.skiagraphia.math.*
 import kotlin.math.*
 ```
 
-`kotlin.math` is needed because scalar functions which Kotlin already has (`sin(Float)`, `sqrt(Float)`, `max(Float, Float)`, …) come from there,
+`kotlin.math` is needed because scalar functions which Kotlin already has (`sin()`, `sqrt()`, `max()`, …) come from there,
 and the library adds only their vector overloads and what Kotlin lacks.
 Never define your own scalar `sin`, `max`, `clamp` or `mix`.
-`PI` comes from there too, but it is a `Double`, so write `PI.toFloat()`.
+`PI` comes from there too, but it is a `Double`, so with floats write `PI.toFloat()`.
 
 ## Example
 
 ```kotlin
 fun blinnPhong(
-    baseColor: Float3,
-    normal: Float3,
-    toLight: Float3,
-    toEye: Float3,
-    shininess: Float
-): Float3 {
+    baseColor: Vec3,
+    normal: Vec3,
+    toLight: Vec3,
+    toEye: Vec3,
+    shininess: Double
+): Vec3 {
     val n = normalize(normal)
     val l = normalize(toLight)
     val h = normalize(l + normalize(toEye))
-    val diffuse = max(dot(n, l), 0f)
-    val specular = pow(max(dot(n, h), 0f), shininess)
+    val diffuse = max(dot(n, l), 0.0)
+    val specular = pow(max(dot(n, h), 0.0), shininess)
     return baseColor * diffuse + specular
 }
 
-fun boxDistance(p: Float3, halfSize: Float3): Float {
+fun boxDistance(p: Vec3, halfSize: Vec3): Double {
     val q = abs(p) - halfSize
-    return length(max(q, 0f)) + min(max(q.x, max(q.y, q.z)), 0f)
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0)
 }
 
-fun palette(t: Float): Float3 =
-    0.5f + 0.5f * cos(2f * PI.toFloat() * (t + float3(0f, 0.33f, 0.67f)))
+fun palette(t: Double): Vec3 =
+    0.5 + 0.5 * cos(2.0 * PI * (t + vec3(0.0, 0.33, 0.67)))
 ```
 
 ## Rules which differ from GLSL
@@ -81,37 +97,37 @@ Compound assignment works on a `var`.
 There is also no `copy()` and no destructuring.
 
 ```kotlin
-fun premultiply(color: Float4): Float4 = float4(color.rgb * color.a, color.a) // color.rgb *= color.a
+fun premultiply(color: Vec4): Vec4 = vec4(color.rgb * color.a, color.a) // color.rgb *= color.a
 
-fun lift(position: Float3, height: Float): Float3 {
+fun lift(position: Vec3, height: Double): Vec3 {
     var p = position
-    p += float3(0f, height, 0f) // p.y += height
+    p += vec3(0.0, height, 0.0) // p.y += height
     return p
 }
 ```
 
-**Numbers next to a vector have to be `Float`.**
-Write `v * 2f` and `float3(1f)`, because `v * 2`, `v * 2.0`, `float3(1)` and `float3(1.0)` do not compile.
+**Numbers next to a vector have to be of its precision.**
+Write `v * 2.0` and `vec3(1.0)`, because `v * 2`, `v * 2f`, `vec3(1)` and `vec3(1f)` do not compile.
 
 **Matrices are column-major, as in GLSL.**
 `m[i]` is a column, `m[i][j]` is the row `j` of the column `i`, and constructors take columns.
 A matrix written down row by row, as in textbooks, has to go through `transpose()`.
 `projection * view * model * v` applies `model` first.
-`float4x4(1f)` is the identity.
+`mat4(1.0)` is the identity.
 
 ```kotlin
-fun translation(t: Float3) = float4x4(
-    float4(1f, 0f, 0f, 0f),
-    float4(0f, 1f, 0f, 0f),
-    float4(0f, 0f, 1f, 0f),
-    float4(t, 1f) // the last column, not the last row
+fun translation(t: Vec3) = mat4(
+    vec4(1.0, 0.0, 0.0, 0.0),
+    vec4(0.0, 1.0, 0.0, 0.0),
+    vec4(0.0, 0.0, 1.0, 0.0),
+    vec4(t, 1.0) // the last column, not the last row
 )
 
-fun transformPoint(m: Float4x4, p: Float3): Float3 = (m * float4(p, 1f)).xyz
+fun transformPoint(m: Mat4, p: Vec3): Vec3 = (m * vec4(p, 1.0)).xyz
 
-fun transformDirection(m: Float4x4, d: Float3): Float3 = (m * float4(d, 0f)).xyz
+fun transformDirection(m: Mat4, d: Vec3): Vec3 = (m * vec4(d, 0.0)).xyz
 
-fun normalMatrix(model: Float4x4): Float3x3 = transpose(inverse(float3x3(model)))
+fun normalMatrix(model: Mat4): Mat3 = transpose(inverse(mat3(model)))
 ```
 
 **`*` multiplies vectors component by component**, use `dot()` or `cross()` for the products of linear algebra.
@@ -125,18 +141,18 @@ while `%` has the sign of `x`.
 
 | GLSL | Kotlin |
 |---|---|
-| `vec2`, `vec3`, `vec4` | `Float2`, `Float3`, `Float4` as types, `float2()`, `float3()`, `float4()` to create values |
-| `mat3`, `mat4` | `Float3x3`, `Float4x4` as types, `float3x3()`, `float4x4()` to create values |
-| `vec3(v.xy, 1.0)` | `float3(v.xy, 1f)`, vectors compose in any order |
+| `vec2`, `vec3`, `vec4` | `Vec2`, `Vec3`, `Vec4` as types, `vec2()`, `vec3()`, `vec4()` to create values |
+| `mat3`, `mat4` | `Mat3`, `Mat4` as types, `mat3()`, `mat4()` to create values |
+| `vec3(v.xy, 1.0)` | `vec3(v.xy, 1.0)`, vectors compose in any order |
 | `cond ? a : b` | `if (cond) a else b` |
 | `log(x)` | `ln(x)` for a scalar, `log(x)` works too, `log(v)` for a vector |
 | `trunc(x)` | `trunc(x)` |
 | `atan(y, x)` | `atan(y, x)`, or `atan2(y, x)` for scalars |
-| `pow(x, 2.0)` | `pow(x, 2f)`, or `x * x`, which also works for a negative `x` |
-| `pow(v, vec3(2.2))` | `pow(v, float3(2.2f))`, there is no overload with a scalar exponent |
-| `clamp(x, 0.0, 1.0)` | `clamp(x, 0f, 1f)` |
+| `pow(x, 2.0)` | `pow(x, 2.0)`, or `x * x`, which also works for a negative `x` |
+| `pow(v, vec3(2.2))` | `pow(v, vec3(2.2))`, there is no overload with a scalar exponent |
+| `clamp(x, 0.0, 1.0)` | `clamp(x, 0.0, 1.0)` |
 | `lessThan`, `any`, `mix` with a `bvec` | not available, compare components |
-| `mat2`, `ivec`, `uvec`, `bvec` | not available, use `Float2` pairs or scalars |
+| `mat2`, `ivec`, `uvec`, `bvec` | not available, use `Vec2` pairs or scalars |
 
 ## What is available
 
@@ -152,25 +168,25 @@ while `%` has the sign of `x`.
 - **Matrix:** `transpose inverse determinant matrixCompMult`.
 
 A scalar can replace a vector only where GLSL allows it, and in the same position:
-`max(v, 0f)`, `mod(v, 1f)`, `clamp(v, 0f, 1f)`, `mix(a, b, 0.5f)`, `step(0.5f, v)`, `smoothstep(0f, 1f, v)`,
-but not `max(0f, v)`.
+`max(v, 0.0)`, `mod(v, 1.0)`, `clamp(v, 0.0, 1.0)`, `mix(a, b, 0.5)`, `step(0.5, v)`, `smoothstep(0.0, 1.0, v)`,
+but not `max(0.0, v)`.
 
 ## Pitfalls
 
 - `normalize()` of a zero vector gives `NaN`, and `inverse()` of a singular matrix is undefined.
 - `pow(x, y)` with a negative `x` is undefined in GLSL, even when the CPU gives a number. Use `x * x` or `abs(x)`.
-- `smoothstep(edge0, edge1, x)` needs `edge0 < edge1`. For a falling edge write `1f - smoothstep(…)`.
+- `smoothstep(edge0, edge1, x)` needs `edge0 < edge1`. For a falling edge write `1.0 - smoothstep(…)`.
 - `refract()` and `reflect()` expect the incident vector to point towards the surface, and `n` to be normalized.
 
 ## Testing
 
 Test shader math as any other Kotlin code, there is no GPU involved.
 Compare with a tolerance whenever the result is not exactly representable:
-trigonometric functions differ between platforms, and `Float` has 64 bits on JS, where even `0.1f + 0.2f` differs.
+`0.1 + 0.2` is not `0.3`, trigonometric functions differ between platforms, and `Float` has 64 bits on JS.
 The library has no public function for this:
 
 ```kotlin
-infix fun Float3.isCloseTo(other: Float3): Boolean = distance(this, other) <= 1e-5f
+infix fun Vec3.isCloseTo(other: Vec3): Boolean = distance(this, other) <= 1e-5
 ```
 
-`==` compares all the components, with `0f == -0f`, and `NaN` equal to `NaN`, unlike in GLSL.
+`==` compares all the components, with `0.0 == -0.0`, and `NaN` equal to `NaN`, unlike in GLSL.
