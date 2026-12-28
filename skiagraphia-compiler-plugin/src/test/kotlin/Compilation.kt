@@ -23,6 +23,10 @@ import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSourceLocation
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.cli.jvm.K2JVMCompiler
 import org.jetbrains.kotlin.config.Services
+import org.jetbrains.org.objectweb.asm.ClassReader
+import org.jetbrains.org.objectweb.asm.ClassVisitor
+import org.jetbrains.org.objectweb.asm.MethodVisitor
+import org.jetbrains.org.objectweb.asm.Opcodes
 import java.io.File
 import kotlin.io.path.createTempDirectory
 
@@ -59,9 +63,24 @@ internal class Compilation(
         return loader.loadClass("SourceKt").getMethod("result").invoke(null)
     }
 
+    /** How many vectors and matrices the code of the functions in the file creates. */
+    fun countCreatedVectors(): Int {
+        var count = 0
+        ClassReader(classes.getValue("SourceKt")).accept(object : ClassVisitor(Opcodes.API_VERSION) {
+            override fun visitMethod(
+                access: Int, name: String, descriptor: String, signature: String?, exceptions: Array<String>?
+            ) = object : MethodVisitor(Opcodes.API_VERSION) {
+                override fun visitTypeInsn(opcode: Int, type: String) {
+                    if (opcode == Opcodes.NEW && type.startsWith("com/xemantic/skiagraphia/math/")) count++
+                }
+            }
+        }, 0)
+        return count
+    }
+
 }
 
-internal fun compile(source: String): Compilation {
+internal fun compile(source: String, scalarReplacement: Boolean = false): Compilation {
     val directory = createTempDirectory("skiagraphia").toFile()
     try {
         val file = File(directory, "source.kt").apply { writeText("$IMPORTS\n$source") }
@@ -90,7 +109,10 @@ internal fun compile(source: String): Compilation {
             noStdlib = true
             noReflect = true
             pluginClasspaths = pluginClasspath
-            pluginOptions = arrayOf("plugin:com.xemantic.skiagraphia:outputDirectory=${output.path}")
+            pluginOptions = arrayOf(
+                "plugin:com.xemantic.skiagraphia:outputDirectory=${output.path}",
+                "plugin:com.xemantic.skiagraphia:scalarReplacement=$scalarReplacement"
+            )
         }
         parseCommandLineArguments(
             // the inline functions of the math library do not fit into older bytecode

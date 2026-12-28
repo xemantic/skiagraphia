@@ -18,6 +18,7 @@
 
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.tasks.AbstractKotlinCompile
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -69,4 +70,9 @@ configurations.matching {
 
 tasks.withType<AbstractKotlinCompile<*>>().configureEach {
     incremental = false
+}
+
+// also the tasks of Kotlin/Native, which are not AbstractKotlinCompile
+tasks.withType<KotlinCompilationTask<*>>().matching { !it.name.endsWith("KotlinMetadata") }.configureEach {
+    compilerOptions.freeCompilerArgs.addAll("-P", "plugin:com.xemantic.skiagraphia:scalarReplacement=true")
 }

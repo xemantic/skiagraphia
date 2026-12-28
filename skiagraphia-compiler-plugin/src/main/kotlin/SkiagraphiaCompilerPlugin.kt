@@ -32,6 +32,8 @@ private const val PLUGIN_ID = "com.xemantic.skiagraphia"
 
 private val outputDirectoryKey = CompilerConfigurationKey.create<File>("directory for generated shaders")
 
+private val scalarReplacementKey = CompilerConfigurationKey.create<Boolean>("replace local vectors with floats")
+
 @OptIn(ExperimentalCompilerApi::class)
 class SkiagraphiaCommandLineProcessor : CommandLineProcessor {
 
@@ -43,6 +45,12 @@ class SkiagraphiaCommandLineProcessor : CommandLineProcessor {
             valueDescription = "<path>",
             description = "Directory where every shader is written as a file, e.g. to run matc on it",
             required = false
+        ),
+        CliOption(
+            optionName = SCALAR_REPLACEMENT,
+            valueDescription = "<true|false>",
+            description = "Whether to replace local vectors and matrices with floats, to not allocate them on the CPU",
+            required = false
         )
     )
 
@@ -53,12 +61,14 @@ class SkiagraphiaCommandLineProcessor : CommandLineProcessor {
     ) {
         when (option.optionName) {
             OUTPUT_DIRECTORY -> configuration.put(outputDirectoryKey, File(value))
+            SCALAR_REPLACEMENT -> configuration.put(scalarReplacementKey, value.toBooleanStrict())
             else -> error("Unexpected option: ${option.optionName}")
         }
     }
 
     private companion object {
         const val OUTPUT_DIRECTORY = "outputDirectory"
+        const val SCALAR_REPLACEMENT = "scalarReplacement"
     }
 
 }
@@ -77,7 +87,8 @@ class SkiagraphiaCompilerPluginRegistrar : CompilerPluginRegistrar() {
         IrGenerationExtension.registerExtension(
             SkiagraphiaIrGenerationExtension(
                 messageCollector,
-                configuration[outputDirectoryKey]
+                configuration[outputDirectoryKey],
+                configuration[scalarReplacementKey] ?: false
             )
         )
     }

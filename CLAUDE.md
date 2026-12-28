@@ -94,6 +94,8 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   and a shader does not get recompiled when only a function it calls has changed.
 - The IR contains names and origins which the compiler does not document (`$this$run`, `tmp0_subject`, `throwNoWhenBranchMatchedException`),
   so after updating Kotlin expect failures in `skiagraphia-compiler-plugin` tests rather than compilation errors.
+- Tasks compiling for Kotlin/Native are not `AbstractKotlinCompile`:
+  compiler arguments added only to that type silently do not reach Native, use `KotlinCompilationTask` for them.
 - `skiagraphia-math` has every type and function twice, for `Double` (`Vec3.kt`, `CommonFunctions.kt`) and for `Float` (`Vec3f.kt`, `CommonFunctionsFloat.kt`), tests included.
   A shared interface would be 5 to 18 times slower, so change both copies together.
 - The vector functions of `skiagraphia-math` are `inline` on purpose, despite `NOTHING_TO_INLINE`:

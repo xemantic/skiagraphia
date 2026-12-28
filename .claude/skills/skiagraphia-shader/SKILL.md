@@ -206,6 +206,21 @@ named after the fully qualified class, with `.330` before the extension for desk
 use `skiagraphia { outputDirectory = … }` to change it.
 Read them when something looks wrong on the screen, but never edit them.
 
+## Speed on the CPU
+
+Particles, procedural meshes and the like can be calculated with the same vectors.
+The JVM and Wasm do not allocate local ones, but Native and JS do, unless the plugin replaces them with floats:
+
+```kotlin
+skiagraphia {
+    scalarReplacement = true // experimental
+}
+```
+
+It concerns variables used by operators, swizzles and functions of the math library.
+A vector passed to your own function, returned, stored in a collection or compared as a whole is still an object,
+so in a hot loop keep the calculation in one function, and the data in a `FloatArray`.
+
 ## Testing
 
 Call the shader like any other class. A sampler is a lambda:
