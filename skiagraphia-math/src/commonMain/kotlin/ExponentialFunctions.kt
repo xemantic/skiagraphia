@@ -14,63 +14,65 @@
  * limitations under the License.
  */
 
+@file:Suppress("NOTHING_TO_INLINE") // see CLAUDE.md, it saves allocations
+
 package com.xemantic.skiagraphia.math
 
 import kotlin.math.pow as toPower
 
 /** Raises [x] to the power of [y]. */
-public fun pow(x: Float, y: Float): Float = x.toPower(y)
+public inline fun pow(x: Double, y: Double): Double = x.toPower(y)
 
-public fun pow(x: Float2, y: Float2): Float2 = x.zip(y) { l, r -> pow(l, r) }
+public inline fun pow(x: Vec2, y: Vec2): Vec2 = x.zip(y) { l, r -> pow(l, r) }
 
-public fun pow(x: Float3, y: Float3): Float3 = x.zip(y) { l, r -> pow(l, r) }
+public inline fun pow(x: Vec3, y: Vec3): Vec3 = x.zip(y) { l, r -> pow(l, r) }
 
-public fun pow(x: Float4, y: Float4): Float4 = x.zip(y) { l, r -> pow(l, r) }
+public inline fun pow(x: Vec4, y: Vec4): Vec4 = x.zip(y) { l, r -> pow(l, r) }
 
 /** Natural exponentiation. */
-public fun exp(x: Float2): Float2 = x.map { kotlin.math.exp(it) }
+public inline fun exp(x: Vec2): Vec2 = x.map { kotlin.math.exp(it) }
 
-public fun exp(x: Float3): Float3 = x.map { kotlin.math.exp(it) }
+public inline fun exp(x: Vec3): Vec3 = x.map { kotlin.math.exp(it) }
 
-public fun exp(x: Float4): Float4 = x.map { kotlin.math.exp(it) }
+public inline fun exp(x: Vec4): Vec4 = x.map { kotlin.math.exp(it) }
 
 /** Natural logarithm, called `ln` in Kotlin. */
-public fun log(x: Float): Float = kotlin.math.ln(x)
+public inline fun log(x: Double): Double = kotlin.math.ln(x)
 
-public fun log(x: Float2): Float2 = x.map { log(it) }
+public inline fun log(x: Vec2): Vec2 = x.map { log(it) }
 
-public fun log(x: Float3): Float3 = x.map { log(it) }
+public inline fun log(x: Vec3): Vec3 = x.map { log(it) }
 
-public fun log(x: Float4): Float4 = x.map { log(it) }
+public inline fun log(x: Vec4): Vec4 = x.map { log(it) }
 
 /** Raises 2 to the power of [x]. */
-public fun exp2(x: Float): Float = 2f.toPower(x)
+public inline fun exp2(x: Double): Double = 2.0.toPower(x)
 
-public fun exp2(x: Float2): Float2 = x.map { exp2(it) }
+public inline fun exp2(x: Vec2): Vec2 = x.map { exp2(it) }
 
-public fun exp2(x: Float3): Float3 = x.map { exp2(it) }
+public inline fun exp2(x: Vec3): Vec3 = x.map { exp2(it) }
 
-public fun exp2(x: Float4): Float4 = x.map { exp2(it) }
+public inline fun exp2(x: Vec4): Vec4 = x.map { exp2(it) }
 
 /** Base 2 logarithm. */
-public fun log2(x: Float2): Float2 = x.map { kotlin.math.log2(it) }
+public inline fun log2(x: Vec2): Vec2 = x.map { kotlin.math.log2(it) }
 
-public fun log2(x: Float3): Float3 = x.map { kotlin.math.log2(it) }
+public inline fun log2(x: Vec3): Vec3 = x.map { kotlin.math.log2(it) }
 
-public fun log2(x: Float4): Float4 = x.map { kotlin.math.log2(it) }
+public inline fun log2(x: Vec4): Vec4 = x.map { kotlin.math.log2(it) }
 
 /** Square root. */
-public fun sqrt(x: Float2): Float2 = x.map { kotlin.math.sqrt(it) }
+public inline fun sqrt(x: Vec2): Vec2 = x.map { kotlin.math.sqrt(it) }
 
-public fun sqrt(x: Float3): Float3 = x.map { kotlin.math.sqrt(it) }
+public inline fun sqrt(x: Vec3): Vec3 = x.map { kotlin.math.sqrt(it) }
 
-public fun sqrt(x: Float4): Float4 = x.map { kotlin.math.sqrt(it) }
+public inline fun sqrt(x: Vec4): Vec4 = x.map { kotlin.math.sqrt(it) }
 
 /** `1 / sqrt(x)` */
-public fun inversesqrt(x: Float): Float = 1f / kotlin.math.sqrt(x)
+public inline fun inversesqrt(x: Double): Double = 1.0 / kotlin.math.sqrt(x)
 
-public fun inversesqrt(x: Float2): Float2 = x.map { inversesqrt(it) }
+public inline fun inversesqrt(x: Vec2): Vec2 = x.map { inversesqrt(it) }
 
-public fun inversesqrt(x: Float3): Float3 = x.map { inversesqrt(it) }
+public inline fun inversesqrt(x: Vec3): Vec3 = x.map { inversesqrt(it) }
 
-public fun inversesqrt(x: Float4): Float4 = x.map { inversesqrt(it) }
+public inline fun inversesqrt(x: Vec4): Vec4 = x.map { inversesqrt(it) }

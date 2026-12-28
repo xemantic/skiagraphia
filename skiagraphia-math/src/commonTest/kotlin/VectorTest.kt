@@ -25,190 +25,190 @@ class VectorTest {
     @Test
     fun `should add vectors`() {
         // when
-        val sum = Float3(1f, 2f, 3f) + Float3(4f, 5f, 6f)
+        val sum = Vec3(1.0, 2.0, 3.0) + Vec3(4.0, 5.0, 6.0)
 
         // then
-        assert(sum == Float3(5f, 7f, 9f))
-        assert(Float2(1f, 2f) + Float2(3f, 4f) == Float2(4f, 6f))
-        assert(Float4(1f, 2f, 3f, 4f) + Float4(5f, 6f, 7f, 8f) == Float4(6f, 8f, 10f, 12f))
+        assert(sum == Vec3(5.0, 7.0, 9.0))
+        assert(Vec2(1.0, 2.0) + Vec2(3.0, 4.0) == Vec2(4.0, 6.0))
+        assert(Vec4(1.0, 2.0, 3.0, 4.0) + Vec4(5.0, 6.0, 7.0, 8.0) == Vec4(6.0, 8.0, 10.0, 12.0))
     }
 
     @Test
     fun `should subtract vectors`() {
         // when
-        val difference = Float3(5f, 7f, 9f) - Float3(1f, 2f, 3f)
+        val difference = Vec3(5.0, 7.0, 9.0) - Vec3(1.0, 2.0, 3.0)
 
         // then
-        assert(difference == Float3(4f, 5f, 6f))
-        assert(Float2(5f, 7f) - Float2(1f, 2f) == Float2(4f, 5f))
-        assert(Float4(5f, 7f, 9f, 11f) - Float4(1f, 2f, 3f, 4f) == Float4(4f, 5f, 6f, 7f))
+        assert(difference == Vec3(4.0, 5.0, 6.0))
+        assert(Vec2(5.0, 7.0) - Vec2(1.0, 2.0) == Vec2(4.0, 5.0))
+        assert(Vec4(5.0, 7.0, 9.0, 11.0) - Vec4(1.0, 2.0, 3.0, 4.0) == Vec4(4.0, 5.0, 6.0, 7.0))
     }
 
     @Test
     fun `should multiply vectors component-wise`() {
         // when
-        val product = Float3(1f, 2f, 3f) * Float3(4f, 5f, 6f)
+        val product = Vec3(1.0, 2.0, 3.0) * Vec3(4.0, 5.0, 6.0)
 
         // then
-        assert(product == Float3(4f, 10f, 18f))
-        assert(Float2(1f, 2f) * Float2(4f, 5f) == Float2(4f, 10f))
-        assert(Float4(1f, 2f, 3f, 4f) * Float4(4f, 5f, 6f, 7f) == Float4(4f, 10f, 18f, 28f))
+        assert(product == Vec3(4.0, 10.0, 18.0))
+        assert(Vec2(1.0, 2.0) * Vec2(4.0, 5.0) == Vec2(4.0, 10.0))
+        assert(Vec4(1.0, 2.0, 3.0, 4.0) * Vec4(4.0, 5.0, 6.0, 7.0) == Vec4(4.0, 10.0, 18.0, 28.0))
     }
 
     @Test
     fun `should divide vectors component-wise`() {
         // when
-        val quotient = Float3(4f, 10f, 18f) / Float3(1f, 2f, 3f)
+        val quotient = Vec3(4.0, 10.0, 18.0) / Vec3(1.0, 2.0, 3.0)
 
         // then
-        assert(quotient == Float3(4f, 5f, 6f))
-        assert(Float2(4f, 10f) / Float2(1f, 2f) == Float2(4f, 5f))
-        assert(Float4(4f, 10f, 18f, 28f) / Float4(1f, 2f, 3f, 4f) == Float4(4f, 5f, 6f, 7f))
+        assert(quotient == Vec3(4.0, 5.0, 6.0))
+        assert(Vec2(4.0, 10.0) / Vec2(1.0, 2.0) == Vec2(4.0, 5.0))
+        assert(Vec4(4.0, 10.0, 18.0, 28.0) / Vec4(1.0, 2.0, 3.0, 4.0) == Vec4(4.0, 5.0, 6.0, 7.0))
     }
 
     @Test
     fun `should apply scalar on the right to every component`() {
         // given
-        val a = Float2(2f, 4f)
-        val b = Float3(2f, 4f, 6f)
-        val c = Float4(2f, 4f, 6f, 8f)
+        val a = Vec2(2.0, 4.0)
+        val b = Vec3(2.0, 4.0, 6.0)
+        val c = Vec4(2.0, 4.0, 6.0, 8.0)
 
         // then
-        assert(a + 1f == Float2(3f, 5f))
-        assert(a - 1f == Float2(1f, 3f))
-        assert(a * 2f == Float2(4f, 8f))
-        assert(a / 2f == Float2(1f, 2f))
-        assert(b + 1f == Float3(3f, 5f, 7f))
-        assert(b - 1f == Float3(1f, 3f, 5f))
-        assert(b * 2f == Float3(4f, 8f, 12f))
-        assert(b / 2f == Float3(1f, 2f, 3f))
-        assert(c + 1f == Float4(3f, 5f, 7f, 9f))
-        assert(c - 1f == Float4(1f, 3f, 5f, 7f))
-        assert(c * 2f == Float4(4f, 8f, 12f, 16f))
-        assert(c / 2f == Float4(1f, 2f, 3f, 4f))
+        assert(a + 1.0 == Vec2(3.0, 5.0))
+        assert(a - 1.0 == Vec2(1.0, 3.0))
+        assert(a * 2.0 == Vec2(4.0, 8.0))
+        assert(a / 2.0 == Vec2(1.0, 2.0))
+        assert(b + 1.0 == Vec3(3.0, 5.0, 7.0))
+        assert(b - 1.0 == Vec3(1.0, 3.0, 5.0))
+        assert(b * 2.0 == Vec3(4.0, 8.0, 12.0))
+        assert(b / 2.0 == Vec3(1.0, 2.0, 3.0))
+        assert(c + 1.0 == Vec4(3.0, 5.0, 7.0, 9.0))
+        assert(c - 1.0 == Vec4(1.0, 3.0, 5.0, 7.0))
+        assert(c * 2.0 == Vec4(4.0, 8.0, 12.0, 16.0))
+        assert(c / 2.0 == Vec4(1.0, 2.0, 3.0, 4.0))
     }
 
     @Test
     fun `should apply scalar on the left to every component`() {
         // given
-        val a = Float2(2f, 4f)
-        val b = Float3(2f, 4f, 8f)
-        val c = Float4(2f, 4f, 8f, 16f)
+        val a = Vec2(2.0, 4.0)
+        val b = Vec3(2.0, 4.0, 8.0)
+        val c = Vec4(2.0, 4.0, 8.0, 16.0)
 
         // then
-        assert(1f + a == Float2(3f, 5f))
-        assert(1f - a == Float2(-1f, -3f))
-        assert(2f * a == Float2(4f, 8f))
-        assert(8f / a == Float2(4f, 2f))
-        assert(1f + b == Float3(3f, 5f, 9f))
-        assert(1f - b == Float3(-1f, -3f, -7f))
-        assert(2f * b == Float3(4f, 8f, 16f))
-        assert(8f / b == Float3(4f, 2f, 1f))
-        assert(1f + c == Float4(3f, 5f, 9f, 17f))
-        assert(1f - c == Float4(-1f, -3f, -7f, -15f))
-        assert(2f * c == Float4(4f, 8f, 16f, 32f))
-        assert(16f / c == Float4(8f, 4f, 2f, 1f))
+        assert(1.0 + a == Vec2(3.0, 5.0))
+        assert(1.0 - a == Vec2(-1.0, -3.0))
+        assert(2.0 * a == Vec2(4.0, 8.0))
+        assert(8.0 / a == Vec2(4.0, 2.0))
+        assert(1.0 + b == Vec3(3.0, 5.0, 9.0))
+        assert(1.0 - b == Vec3(-1.0, -3.0, -7.0))
+        assert(2.0 * b == Vec3(4.0, 8.0, 16.0))
+        assert(8.0 / b == Vec3(4.0, 2.0, 1.0))
+        assert(1.0 + c == Vec4(3.0, 5.0, 9.0, 17.0))
+        assert(1.0 - c == Vec4(-1.0, -3.0, -7.0, -15.0))
+        assert(2.0 * c == Vec4(4.0, 8.0, 16.0, 32.0))
+        assert(16.0 / c == Vec4(8.0, 4.0, 2.0, 1.0))
     }
 
     @Test
     fun `should negate vectors`() {
         // then
-        assert(-Float2(1f, -2f) == Float2(-1f, 2f))
-        assert(-Float3(1f, -2f, 3f) == Float3(-1f, 2f, -3f))
-        assert(-Float4(1f, -2f, 3f, -4f) == Float4(-1f, 2f, -3f, 4f))
+        assert(-Vec2(1.0, -2.0) == Vec2(-1.0, 2.0))
+        assert(-Vec3(1.0, -2.0, 3.0) == Vec3(-1.0, 2.0, -3.0))
+        assert(-Vec4(1.0, -2.0, 3.0, -4.0) == Vec4(-1.0, 2.0, -3.0, 4.0))
     }
 
     @Test
     fun `should support compound assignment without altering aliases`() {
         // given
-        val original = Float3(1f, 2f, 3f)
+        val original = Vec3(1.0, 2.0, 3.0)
         var color = original
 
         // when
-        color += Float3(1f)
-        color *= 2f
+        color += Vec3(1.0)
+        color *= 2.0
 
         // then
-        assert(color == Float3(4f, 6f, 8f))
-        assert(original == Float3(1f, 2f, 3f))
+        assert(color == Vec3(4.0, 6.0, 8.0))
+        assert(original == Vec3(1.0, 2.0, 3.0))
     }
 
     @Test
     fun `should fill all components from a single scalar`() {
         // then
-        assert(Float2(1f) == Float2(1f, 1f))
-        assert(Float3(1f) == Float3(1f, 1f, 1f))
-        assert(Float4(1f) == Float4(1f, 1f, 1f, 1f))
+        assert(Vec2(1.0) == Vec2(1.0, 1.0))
+        assert(Vec3(1.0) == Vec3(1.0, 1.0, 1.0))
+        assert(Vec4(1.0) == Vec4(1.0, 1.0, 1.0, 1.0))
     }
 
     @Test
     fun `should compose vectors from smaller ones`() {
         // given
-        val ab = Float2(1f, 2f)
-        val abc = Float3(1f, 2f, 3f)
+        val ab = Vec2(1.0, 2.0)
+        val abc = Vec3(1.0, 2.0, 3.0)
 
         // then
-        assert(Float3(ab, 3f) == Float3(1f, 2f, 3f))
-        assert(Float3(3f, ab) == Float3(3f, 1f, 2f))
-        assert(Float4(abc, 4f) == Float4(1f, 2f, 3f, 4f))
-        assert(Float4(4f, abc) == Float4(4f, 1f, 2f, 3f))
-        assert(Float4(ab, ab) == Float4(1f, 2f, 1f, 2f))
-        assert(Float4(ab, 3f, 4f) == Float4(1f, 2f, 3f, 4f))
-        assert(Float4(3f, ab, 4f) == Float4(3f, 1f, 2f, 4f))
-        assert(Float4(3f, 4f, ab) == Float4(3f, 4f, 1f, 2f))
+        assert(Vec3(ab, 3.0) == Vec3(1.0, 2.0, 3.0))
+        assert(Vec3(3.0, ab) == Vec3(3.0, 1.0, 2.0))
+        assert(Vec4(abc, 4.0) == Vec4(1.0, 2.0, 3.0, 4.0))
+        assert(Vec4(4.0, abc) == Vec4(4.0, 1.0, 2.0, 3.0))
+        assert(Vec4(ab, ab) == Vec4(1.0, 2.0, 1.0, 2.0))
+        assert(Vec4(ab, 3.0, 4.0) == Vec4(1.0, 2.0, 3.0, 4.0))
+        assert(Vec4(3.0, ab, 4.0) == Vec4(3.0, 1.0, 2.0, 4.0))
+        assert(Vec4(3.0, 4.0, ab) == Vec4(3.0, 4.0, 1.0, 2.0))
     }
 
     @Test
     fun `should access components by index`() {
         // given
-        val a = Float2(1f, 2f)
-        val b = Float3(1f, 2f, 3f)
-        val c = Float4(1f, 2f, 3f, 4f)
+        val a = Vec2(1.0, 2.0)
+        val b = Vec3(1.0, 2.0, 3.0)
+        val c = Vec4(1.0, 2.0, 3.0, 4.0)
 
         // then
-        assert((0..1).map { a[it] } == listOf(1f, 2f))
-        assert((0..2).map { b[it] } == listOf(1f, 2f, 3f))
-        assert((0..3).map { c[it] } == listOf(1f, 2f, 3f, 4f))
+        assert((0..1).map { a[it] } == listOf(1.0, 2.0))
+        assert((0..2).map { b[it] } == listOf(1.0, 2.0, 3.0))
+        assert((0..3).map { c[it] } == listOf(1.0, 2.0, 3.0, 4.0))
     }
 
     @Test
     fun `should reject index out of bounds`() {
         // then
-        assertFailsWith<IndexOutOfBoundsException> { Float2(0f)[2] }
-        assertFailsWith<IndexOutOfBoundsException> { Float3(0f)[3] }
-        assertFailsWith<IndexOutOfBoundsException> { Float4(0f)[-1] }
+        assertFailsWith<IndexOutOfBoundsException> { Vec2(0.0)[2] }
+        assertFailsWith<IndexOutOfBoundsException> { Vec3(0.0)[3] }
+        assertFailsWith<IndexOutOfBoundsException> { Vec4(0.0)[-1] }
     }
 
     @Test
     fun `should treat negative zero as equal to zero`() {
         // given
-        val zero = Float3(0f)
+        val zero = Vec3(0.0)
         val negativeZero = -zero
 
         // then
         assert(negativeZero == zero)
         assert(negativeZero.hashCode() == zero.hashCode())
-        assert(Float2(-0f) == Float2(0f))
-        assert(Float2(-0f).hashCode() == Float2(0f).hashCode())
-        assert(Float4(-0f) == Float4(0f))
-        assert(Float4(-0f).hashCode() == Float4(0f).hashCode())
+        assert(Vec2(-0.0) == Vec2(0.0))
+        assert(Vec2(-0.0).hashCode() == Vec2(0.0).hashCode())
+        assert(Vec4(-0.0) == Vec4(0.0))
+        assert(Vec4(-0.0).hashCode() == Vec4(0.0).hashCode())
     }
 
     @Test
     fun `should tell different vectors apart`() {
         // then
-        assert(Float2(1f, 2f) != Float2(1f, 3f))
-        assert(Float3(1f, 2f, 3f) != Float3(1f, 2f, 4f))
-        assert(Float4(1f, 2f, 3f, 4f) != Float4(1f, 2f, 3f, 5f))
+        assert(Vec2(1.0, 2.0) != Vec2(1.0, 3.0))
+        assert(Vec3(1.0, 2.0, 3.0) != Vec3(1.0, 2.0, 4.0))
+        assert(Vec4(1.0, 2.0, 3.0, 4.0) != Vec4(1.0, 2.0, 3.0, 5.0))
     }
 
     @Test
     fun `should equal itself when containing NaN`() {
         // given
-        val a = Float3(Float.NaN, 0f, 0f)
+        val a = Vec3(Double.NaN, 0.0, 0.0)
 
         // then
-        assert(a == Float3(Float.NaN, 0f, 0f))
+        assert(a == Vec3(Double.NaN, 0.0, 0.0))
         assert(a in setOf(a))
     }
 

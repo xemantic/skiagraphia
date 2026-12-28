@@ -14,42 +14,44 @@
  * limitations under the License.
  */
 
+@file:Suppress("NOTHING_TO_INLINE") // see CLAUDE.md, it saves allocations
+
 package com.xemantic.skiagraphia.math
 
 /** Multiplies matrices component-wise, unlike the `*` operator. */
-public fun matrixCompMult(x: Float3x3, y: Float3x3): Float3x3 = Float3x3(x[0] * y[0], x[1] * y[1], x[2] * y[2])
+public inline fun matrixCompMult(x: Mat3, y: Mat3): Mat3 = Mat3(x[0] * y[0], x[1] * y[1], x[2] * y[2])
 
-public fun matrixCompMult(x: Float4x4, y: Float4x4): Float4x4 = Float4x4(x[0] * y[0], x[1] * y[1], x[2] * y[2], x[3] * y[3])
+public inline fun matrixCompMult(x: Mat4, y: Mat4): Mat4 = Mat4(x[0] * y[0], x[1] * y[1], x[2] * y[2], x[3] * y[3])
 
 /** Swaps rows with columns. */
-public fun transpose(m: Float3x3): Float3x3 = Float3x3(
+public inline fun transpose(m: Mat3): Mat3 = Mat3(
     m[0].x, m[1].x, m[2].x,
     m[0].y, m[1].y, m[2].y,
     m[0].z, m[1].z, m[2].z
 )
 
-public fun transpose(m: Float4x4): Float4x4 = Float4x4(
+public inline fun transpose(m: Mat4): Mat4 = Mat4(
     m[0].x, m[1].x, m[2].x, m[3].x,
     m[0].y, m[1].y, m[2].y, m[3].y,
     m[0].z, m[1].z, m[2].z, m[3].z,
     m[0].w, m[1].w, m[2].w, m[3].w
 )
 
-public fun determinant(m: Float3x3): Float = dot(m[0], cross(m[1], m[2]))
+public inline fun determinant(m: Mat3): Double = dot(m[0], cross(m[1], m[2]))
 
-public fun determinant(m: Float4x4): Float = Minors(m).determinant
+public fun determinant(m: Mat4): Double = Minors(m).determinant
 
 /** Inverts the matrix. The result for a singular one is undefined, as in GLSL. */
-public fun inverse(m: Float3x3): Float3x3 = transpose(
-    Float3x3(cross(m[1], m[2]), cross(m[2], m[0]), cross(m[0], m[1]))
+public fun inverse(m: Mat3): Mat3 = transpose(
+    Mat3(cross(m[1], m[2]), cross(m[2], m[0]), cross(m[0], m[1]))
 ) / determinant(m)
 
-public fun inverse(m: Float4x4): Float4x4 = with(Minors(m)) {
+public fun inverse(m: Mat4): Mat4 = with(Minors(m)) {
     val a = m[0]
     val b = m[1]
     val c = m[2]
     val d = m[3]
-    Float4x4(
+    Mat4(
         b.y * v5 - b.z * v4 + b.w * v3,
         -a.y * v5 + a.z * v4 - a.w * v3,
         d.y * u5 - d.z * u4 + d.w * u3,
@@ -76,7 +78,7 @@ public fun inverse(m: Float4x4): Float4x4 = with(Minors(m)) {
  * The 2x2 minors of a 4x4 matrix, shared by the determinant and the inverse (Laplace expansion):
  * `u` come from the first two columns, `v` from the last two.
  */
-private class Minors(m: Float4x4) {
+private class Minors(m: Mat4) {
 
     val u0 = m[0].x * m[1].y - m[1].x * m[0].y
     val u1 = m[0].x * m[1].z - m[1].x * m[0].z

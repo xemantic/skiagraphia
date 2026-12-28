@@ -14,80 +14,82 @@
  * limitations under the License.
  */
 
+@file:Suppress("NOTHING_TO_INLINE") // see CLAUDE.md, it saves allocations
+
 package com.xemantic.skiagraphia.math
 
-// The constructors under the names which float vectors and matrices have in shading languages, so
-// that an expression reads like the shader generated from it: float4(baseColor.rgb * light, 1f)
+// The constructors under the names which vectors and matrices have in shading languages, so
+// that an expression reads like the shader generated from it: vec4(baseColor.rgb * light, 1.0)
 
-public fun float2(x: Float, y: Float): Float2 = Float2(x, y)
-
-/** Creates a vector with all the components set to [v]. */
-public fun float2(v: Float): Float2 = Float2(v)
-
-public fun float3(x: Float, y: Float, z: Float): Float3 = Float3(x, y, z)
+public inline fun vec2(x: Double, y: Double): Vec2 = Vec2(x, y)
 
 /** Creates a vector with all the components set to [v]. */
-public fun float3(v: Float): Float3 = Float3(v)
+public inline fun vec2(v: Double): Vec2 = Vec2(v)
 
-public fun float3(xy: Float2, z: Float): Float3 = Float3(xy, z)
-
-public fun float3(x: Float, yz: Float2): Float3 = Float3(x, yz)
-
-public fun float4(x: Float, y: Float, z: Float, w: Float): Float4 = Float4(x, y, z, w)
+public inline fun vec3(x: Double, y: Double, z: Double): Vec3 = Vec3(x, y, z)
 
 /** Creates a vector with all the components set to [v]. */
-public fun float4(v: Float): Float4 = Float4(v)
+public inline fun vec3(v: Double): Vec3 = Vec3(v)
 
-public fun float4(xyz: Float3, w: Float): Float4 = Float4(xyz, w)
+public inline fun vec3(xy: Vec2, z: Double): Vec3 = Vec3(xy, z)
 
-public fun float4(x: Float, yzw: Float3): Float4 = Float4(x, yzw)
+public inline fun vec3(x: Double, yz: Vec2): Vec3 = Vec3(x, yz)
 
-public fun float4(xy: Float2, zw: Float2): Float4 = Float4(xy, zw)
+public inline fun vec4(x: Double, y: Double, z: Double, w: Double): Vec4 = Vec4(x, y, z, w)
 
-public fun float4(xy: Float2, z: Float, w: Float): Float4 = Float4(xy, z, w)
+/** Creates a vector with all the components set to [v]. */
+public inline fun vec4(v: Double): Vec4 = Vec4(v)
 
-public fun float4(x: Float, yz: Float2, w: Float): Float4 = Float4(x, yz, w)
+public inline fun vec4(xyz: Vec3, w: Double): Vec4 = Vec4(xyz, w)
 
-public fun float4(x: Float, y: Float, zw: Float2): Float4 = Float4(x, y, zw)
+public inline fun vec4(x: Double, yzw: Vec3): Vec4 = Vec4(x, yzw)
+
+public inline fun vec4(xy: Vec2, zw: Vec2): Vec4 = Vec4(xy, zw)
+
+public inline fun vec4(xy: Vec2, z: Double, w: Double): Vec4 = Vec4(xy, z, w)
+
+public inline fun vec4(x: Double, yz: Vec2, w: Double): Vec4 = Vec4(x, yz, w)
+
+public inline fun vec4(x: Double, y: Double, zw: Vec2): Vec4 = Vec4(x, y, zw)
 
 /** Creates a matrix from its columns. */
-public fun float3x3(c0: Float3, c1: Float3, c2: Float3): Float3x3 = Float3x3(c0, c1, c2)
+public inline fun mat3(c0: Vec3, c1: Vec3, c2: Vec3): Mat3 = Mat3(c0, c1, c2)
 
 /** Creates a matrix from scalars listed column after column. */
-public fun float3x3(
-    m00: Float, m01: Float, m02: Float,
-    m10: Float, m11: Float, m12: Float,
-    m20: Float, m21: Float, m22: Float
-): Float3x3 = Float3x3(
+public inline fun mat3(
+    m00: Double, m01: Double, m02: Double,
+    m10: Double, m11: Double, m12: Double,
+    m20: Double, m21: Double, m22: Double
+): Mat3 = Mat3(
     m00, m01, m02,
     m10, m11, m12,
     m20, m21, m22
 )
 
-/** Creates a diagonal matrix, `1f` gives the identity. */
-public fun float3x3(v: Float): Float3x3 = Float3x3(v)
+/** Creates a diagonal matrix, `1.0` gives the identity. */
+public inline fun mat3(v: Double): Mat3 = Mat3(v)
 
 /** Takes the upper-left 3x3 part of [m]. */
-public fun float3x3(m: Float4x4): Float3x3 = Float3x3(m)
+public inline fun mat3(m: Mat4): Mat3 = Mat3(m)
 
 /** Creates a matrix from its columns. */
-public fun float4x4(c0: Float4, c1: Float4, c2: Float4, c3: Float4): Float4x4 = Float4x4(c0, c1, c2, c3)
+public inline fun mat4(c0: Vec4, c1: Vec4, c2: Vec4, c3: Vec4): Mat4 = Mat4(c0, c1, c2, c3)
 
 /** Creates a matrix from scalars listed column after column. */
-public fun float4x4(
-    m00: Float, m01: Float, m02: Float, m03: Float,
-    m10: Float, m11: Float, m12: Float, m13: Float,
-    m20: Float, m21: Float, m22: Float, m23: Float,
-    m30: Float, m31: Float, m32: Float, m33: Float
-): Float4x4 = Float4x4(
+public inline fun mat4(
+    m00: Double, m01: Double, m02: Double, m03: Double,
+    m10: Double, m11: Double, m12: Double, m13: Double,
+    m20: Double, m21: Double, m22: Double, m23: Double,
+    m30: Double, m31: Double, m32: Double, m33: Double
+): Mat4 = Mat4(
     m00, m01, m02, m03,
     m10, m11, m12, m13,
     m20, m21, m22, m23,
     m30, m31, m32, m33
 )
 
-/** Creates a diagonal matrix, `1f` gives the identity. */
-public fun float4x4(v: Float): Float4x4 = Float4x4(v)
+/** Creates a diagonal matrix, `1.0` gives the identity. */
+public inline fun mat4(v: Double): Mat4 = Mat4(v)
 
 /** Extends [m] with the last row and column of the identity. */
-public fun float4x4(m: Float3x3): Float4x4 = Float4x4(m)
+public inline fun mat4(m: Mat3): Mat4 = Mat4(m)

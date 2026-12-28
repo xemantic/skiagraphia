@@ -22,6 +22,7 @@ rootProject.name = "skiagraphia"
 
 include(
     ":skiagraphia-math",
+    ":skiagraphia-benchmarks",
     ":skiagraphia-compiler-plugin",
     ":skiagraphia-gradle-plugin",
     ":skiagraphia-filament",

@@ -86,9 +86,15 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   Repeat a character class instead (`[0-9_]*`) and check what the group expressed by hand.
 - `-Xfull-value-classes` marks everything compiled with it as pre-release,
   so any code depending on `skiagraphia-math`, other modules of this project included, fails with `was compiled by a pre-release version of Kotlin` unless it sets the same flag (or `-Xskip-prerelease-check`).
-- Do not add a scalar function to `skiagraphia-math` when `kotlin.math` has a `Float` overload of the same name and parameters (`sin`, `sqrt`, `max`, …):
+- Do not add a scalar function to `skiagraphia-math` when `kotlin.math` has an overload of the same name and parameters (`sin`, `sqrt`, `max`, …):
   star-importing both packages would make every call ambiguous.
   Add only the vector overloads, the compiler plugin is meant to resolve the `kotlin.math` ones.
+- `skiagraphia-math` has every type and function twice, for `Double` (`Vec3.kt`, `CommonFunctions.kt`) and for `Float` (`Vec3f.kt`, `CommonFunctionsFloat.kt`), tests included.
+  A shared interface would be 5 to 18 times slower, so change both copies together.
+- The vector functions of `skiagraphia-math` are `inline` on purpose, despite `NOTHING_TO_INLINE`:
+  Kotlin/Native keeps a temporary vector off the heap only if the function creating it was inlined by Kotlin, inlining by LLVM comes too late,
+  and it halves the time of particle and mesh calculations there (see `skiagraphia-benchmarks`).
+  Large bodies, like `inverse`, stay regular functions to not bloat the binaries.
 
 ## Anti-patterns to avoid
 

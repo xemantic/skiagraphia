@@ -18,30 +18,30 @@ package com.xemantic.skiagraphia.math
 
 import kotlin.math.abs as absolute
 
-private const val TOLERANCE = 1e-5f
+private const val TOLERANCE = 1e-12
 
 /**
  * Compares with a tolerance, because the results of transcendental functions differ between
- * platforms, and because `Float` is a 64-bit number on JS.
+ * platforms.
  */
-internal infix fun Float.isCloseTo(other: Float): Boolean = absolute(this - other) <= TOLERANCE
+internal infix fun Double.isCloseTo(other: Double): Boolean = absolute(this - other) <= TOLERANCE
 
-internal infix fun Float2.isCloseTo(
-    other: Float2
+internal infix fun Vec2.isCloseTo(
+    other: Vec2
 ): Boolean = (x isCloseTo other.x) && (y isCloseTo other.y)
 
-internal infix fun Float3.isCloseTo(
-    other: Float3
+internal infix fun Vec3.isCloseTo(
+    other: Vec3
 ): Boolean = (xy isCloseTo other.xy) && (z isCloseTo other.z)
 
-internal infix fun Float4.isCloseTo(
-    other: Float4
+internal infix fun Vec4.isCloseTo(
+    other: Vec4
 ): Boolean = (xyz isCloseTo other.xyz) && (w isCloseTo other.w)
 
-internal infix fun Float3x3.isCloseTo(
-    other: Float3x3
+internal infix fun Mat3.isCloseTo(
+    other: Mat3
 ): Boolean = (0..2).all { this[it] isCloseTo other[it] }
 
-internal infix fun Float4x4.isCloseTo(
-    other: Float4x4
+internal infix fun Mat4.isCloseTo(
+    other: Mat4
 ): Boolean = (0..3).all { this[it] isCloseTo other[it] }
