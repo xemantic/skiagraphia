@@ -61,9 +61,12 @@ this library adds their vector overloads and whatever is missing there.
 Both packages can be imported with a star.
 The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()`.
 
+Values are created with `float2()`, `float3()`, `float4()`, `float3x3()` and `float4x4()`, so that expressions read like the shader generated from them.
+The constructors (`Float4(…)`) do the same.
+
 Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
 so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
-`color = Float4(color.rgb * color.a, color.a)`.
+`color = float4(color.rgb * color.a, color.a)`.
 
 Multi-field value classes are experimental in Kotlin 2.5,
 so a project using this library has to enable them too, otherwise the compiler rejects it as pre-release:
@@ -110,7 +113,7 @@ class Projection(
 ) : VertexShader<Attributes, Varyings> {
 
     override fun main(input: Attributes) = VertexOutput(
-        position = modelViewProjection * Float4(input.position, 1f),
+        position = modelViewProjection * float4(input.position, 1f),
         varyings = Varyings(input.normal)
     )
 
@@ -122,7 +125,7 @@ class Lambert(
 ) : FragmentShader<Varyings> {
 
     override fun main(input: Varyings) =
-        Float4(baseColor * max(dot(normalize(input.normal), toLight), 0f), 1f)
+        float4(baseColor * max(dot(normalize(input.normal), toLight), 0f), 1f)
 
 }
 
@@ -153,7 +156,7 @@ class Hologram(
     override fun MaterialFragment.material(): LitInputs {
         val rim = 1f - getNdotV()
         return LitInputs(
-            baseColor = Float4(color * rim, rim),
+            baseColor = float4(color * rim, rim),
             roughness = 0.2f
         )
     }
