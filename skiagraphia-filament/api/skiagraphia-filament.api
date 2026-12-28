@@ -1,0 +1,44 @@
+public final class com/xemantic/skiagraphia/filament/ColorFunctionsKt {
+	public static final fun inverseTonemap (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun inverseTonemap (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun inverseTonemapSRGB (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun inverseTonemapSRGB (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun luminance (Lcom/xemantic/skiagraphia/math/Vec3;)D
+	public static final fun luminance (Lcom/xemantic/skiagraphia/math/Vec3f;)F
+	public static final fun ycbcrToRgb (DLcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun ycbcrToRgb (FLcom/xemantic/skiagraphia/math/Vec2f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+}
+
+public final class com/xemantic/skiagraphia/filament/MathFunctionsKt {
+	public static final field HALF_PI D
+	public static final field PI D
+	public static final fun max3 (Lcom/xemantic/skiagraphia/math/Vec3;)D
+	public static final fun max3 (Lcom/xemantic/skiagraphia/math/Vec3f;)F
+	public static final fun min3 (Lcom/xemantic/skiagraphia/math/Vec3;)D
+	public static final fun min3 (Lcom/xemantic/skiagraphia/math/Vec3f;)F
+	public static final fun mulMat3x3Float3 (Lcom/xemantic/skiagraphia/math/Mat4;Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun mulMat3x3Float3 (Lcom/xemantic/skiagraphia/math/Mat4f;Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun mulMat4x4Float3 (Lcom/xemantic/skiagraphia/math/Mat4;Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun mulMat4x4Float3 (Lcom/xemantic/skiagraphia/math/Mat4f;Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec4f;
+	public static final fun pow4 (D)D
+	public static final fun pow4 (F)F
+	public static final fun pow5 (D)D
+	public static final fun pow5 (F)F
+	public static final fun saturate (D)D
+	public static final fun saturate (F)F
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec2f;)Lcom/xemantic/skiagraphia/math/Vec2f;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec4;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec4f;)Lcom/xemantic/skiagraphia/math/Vec4f;
+	public static final fun sq (D)D
+	public static final fun sq (F)F
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec2f;)Lcom/xemantic/skiagraphia/math/Vec2f;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec4;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec4f;)Lcom/xemantic/skiagraphia/math/Vec4f;
+}
+

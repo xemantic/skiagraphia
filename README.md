@@ -29,7 +29,7 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 | `skiagraphia-math` | Vector arithmetic in double and single precision, the vocabulary shaders are written in |
 | `skiagraphia-compiler-plugin` | Kotlin compiler plugin compiling shaders to Filament materials, GLSL, etc. |
 | `skiagraphia-gradle-plugin` | Gradle plugin applying the compiler plugin to a project |
-| `skiagraphia-filament` | [Filament](https://github.com/google/filament) material wrapping and uniform binding |
+| `skiagraphia-filament` | The functions [Filament](https://github.com/google/filament) adds to GLSL, later on also its materials |
 
 ## Math
 
@@ -87,6 +87,27 @@ kotlin {
 ```
 
 The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
+
+## Filament
+
+`skiagraphia-filament` adds the functions of the [shader public API of Filament](https://google.github.io/filament/Materials.md.html#shaderpublicapis) which depend only on their arguments,
+under the same names:
+
+| Functions | Purpose |
+|---|---|
+| `PI`, `HALF_PI` | constants |
+| `saturate`, `sq`, `pow4`, `pow5`, `max3`, `min3` | arithmetic |
+| `mulMat4x4Float3`, `mulMat3x3Float3` | transforming a point, and a direction |
+| `luminance`, `ycbcrToRgb`, `inverseTonemap`, `inverseTonemapSRGB` | colors, only for the fragment stage of a material |
+
+```kotlin
+import com.xemantic.skiagraphia.filament.*
+import com.xemantic.skiagraphia.math.*
+
+fun schlick(f0: Vec3, nDotV: Double): Vec3 = f0 + (1.0 - f0) * pow5(1.0 - saturate(nDotV))
+```
+
+When `kotlin.math` is imported with a star too, add `import com.xemantic.skiagraphia.filament.PI`, because both packages have a `PI`.
 
 ## Development
 
