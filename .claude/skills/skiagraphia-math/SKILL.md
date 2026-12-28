@@ -1,12 +1,12 @@
 ---
 name: skiagraphia-math
-description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Float2, Float3, Float4, Float3x3, Float4x4, swizzles, GLSL and Filament functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math or when translating GLSL to Kotlin.
+description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Float2, Float3, Float4, Float3x3, Float4x4, swizzles, GLSL and Filament functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math, including shader and Filament material classes, or when translating GLSL to Kotlin.
 ---
 
 # Using skiagraphia-math
 
 Write the math as in GLSL, with the type names of Filament, capitalized: `vec3` → `Float3`, `mat4` → `Float4x4`.
-The same code runs on the CPU, on every target of the library.
+The same code runs on the CPU on every Kotlin target, and is translated to GLSL and Filament when used in a shader class.
 
 ## Setup
 
@@ -20,6 +20,8 @@ kotlin {
     }
 }
 ```
+
+The `com.xemantic.skiagraphia` Gradle plugin sets it already.
 
 Start a file with these imports:
 
@@ -150,6 +152,9 @@ but not `max(0f, v)`.
 - `pow(x, y)` with a negative `x` is undefined in GLSL, even when the CPU gives a number. Use `sq(x)`, `pow5(x)` or `abs(x)`.
 - `smoothstep(edge0, edge1, x)` needs `edge0 < edge1`. For a falling edge write `1f - smoothstep(…)`.
 - `refract()` and `reflect()` expect the incident vector to point towards the surface, and `n` to be normalized.
+- Code called from a shader class has more restrictions, for example no `Double`, arrays, `null` or recursion.
+  The compiler plugin reports them as errors at the place to fix.
+  See the `skiagraphia-shader` skill.
 
 ## Testing
 
