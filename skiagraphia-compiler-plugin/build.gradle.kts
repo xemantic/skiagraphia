@@ -21,7 +21,18 @@ plugins {
 }
 
 dependencies {
+    // every backend, Kotlin/Native included, loads plugins built against the embeddable compiler
     compileOnly(libs.kotlin.compiler.embeddable)
+    testImplementation(libs.kotlin.compiler.embeddable)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.xemantic.kotlin.test)
+    // the classpath of the code which the tests compile
+    testRuntimeOnly(project(":skiagraphia-filament"))
+}
+
+tasks.test {
+    // optional validators of the generated shaders, the tests which need them are skipped otherwise
+    listOf("SKIAGRAPHIA_GLSLANG", "SKIAGRAPHIA_MATC").forEach {
+        inputs.property(it, providers.environmentVariable(it).orElse(""))
+    }
 }

@@ -20,16 +20,17 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/xemantic.com)
 
 > [!NOTE]
-> This project is at its very beginning, of the modules listed below only `skiagraphia-math` has any code so far.
+> This project is at its very beginning, the API may change, and the generated shaders were validated only by `glslang` and `matc`, not by running them on GPUs.
 
 ## Modules
 
 | Module | Purpose |
 |---|---|
 | `skiagraphia-math` | Float based vector arithmetic, the vocabulary shaders are written in |
+| `skiagraphia-shader` | API for writing vertex and fragment shaders translated to GLSL |
 | `skiagraphia-compiler-plugin` | Kotlin compiler plugin compiling shaders to Filament materials, GLSL, etc. |
 | `skiagraphia-gradle-plugin` | Gradle plugin applying the compiler plugin to a project |
-| `skiagraphia-filament` | [Filament](https://github.com/google/filament) material wrapping and uniform binding |
+| `skiagraphia-filament` | API for writing [Filament](https://github.com/google/filament) materials |
 
 ## Math
 
@@ -75,6 +76,102 @@ kotlin {
     }
 }
 ```
+
+## Shaders
+
+Apply the Gradle plugin, which also enables the value classes mentioned above:
+
+```kotlin
+plugins {
+    kotlin("multiplatform") version "2.5.0"
+    id("com.xemantic.skiagraphia") version "…"
+}
+
+kotlin {
+    sourceSets {
+        commonMain {
+            dependencies {
+                implementation("com.xemantic.skiagraphia:skiagraphia-shader:…") // GLSL
+                implementation("com.xemantic.skiagraphia:skiagraphia-filament:…") // Filament materials
+            }
+        }
+    }
+}
+```
+
+A shader is a class, its uniforms are properties, and the varyings are a class shared by both stages:
+
+```kotlin
+class Attributes(val position: Float3, val normal: Float3)
+
+class Varyings(val normal: Float3)
+
+class Projection(
+    @Uniform val modelViewProjection: Float4x4
+) : VertexShader<Attributes, Varyings> {
+
+    override fun main(input: Attributes) = VertexOutput(
+        position = modelViewProjection * Float4(input.position, 1f),
+        varyings = Varyings(input.normal)
+    )
+
+}
+
+class Lambert(
+    @Uniform val baseColor: Float3,
+    @Uniform val toLight: Float3
+) : FragmentShader<Varyings> {
+
+    override fun main(input: Varyings) =
+        Float4(baseColor * saturate(dot(normalize(input.normal), toLight)), 1f)
+
+}
+
+val vertexSource: String = glsl<Projection>()
+val fragmentSource: String = glsl<Lambert>(GlslVersion.CORE_330) // GLSL ES 3.00 by default
+```
+
+The compiler replaces `glsl<Lambert>()` with a constant.
+Call `bindUniforms()` of an instance to pass the names and values of its uniforms to the graphics API of your choice.
+
+The same class runs on the CPU, so it can be tested like any other code:
+
+```kotlin
+val color = Lambert(baseColor, toLight).main(Varyings(normal))
+```
+
+A Filament material implements the interface named after its shading model:
+
+```kotlin
+@MaterialSettings(blending = Blending.TRANSPARENT)
+class Hologram(
+    @Uniform val color: Float3,
+    @Uniform val normalMap: Sampler2D
+) : LitMaterial {
+
+    override fun SurfaceFragment.normal() = texture(normalMap, getUV0()).xyz * 2f - 1f
+
+    override fun MaterialFragment.material(): LitInputs {
+        val rim = 1f - getNdotV()
+        return LitInputs(
+            baseColor = Float4(color * rim, rim),
+            roughness = 0.2f
+        )
+    }
+
+}
+
+val source: String = filamentMaterial<Hologram>() // the content of a .mat file
+```
+
+On the CPU, `MaterialFragment` is an interface to implement, only with the functions the material calls.
+
+All the shaders are also written as `.vert`, `.frag` and `.mat` files to `build/generated/skiagraphia`,
+so that `matc` can compile them, use `skiagraphia { outputDirectory = … }` to change it.
+
+A shader can use numbers, vectors, matrices, `if`, `when`, loops counting integers, functions and classes of the same module holding values,
+inline functions with lambdas, and most of `kotlin.math`.
+Anything else, like `Double`, arrays, `null`, recursion or exceptions, is a compilation error pointing at the place to fix.
 
 ## Development
 

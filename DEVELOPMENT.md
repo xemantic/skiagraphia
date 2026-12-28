@@ -42,6 +42,18 @@ then apply the staged changes with:
 > and to keep the `kotlinTarget`, `javaTarget`, and `asm` version constants,
 > which have no `version.ref` and would otherwise be removed as unused.
 
+## Validate the generated shaders
+
+The tests of `skiagraphia-compiler-plugin` compare the generated shaders with the expected text.
+When the following environment variables are set, they also compile every shader with the tool it is meant for,
+otherwise the tests checking the validation itself are reported as skipped:
+
+```shell
+SKIAGRAPHIA_GLSLANG=/path/to/glslang SKIAGRAPHIA_MATC=/path/to/matc ./gradlew :skiagraphia-compiler-plugin:test
+```
+
+The tools come from the releases of [glslang](https://github.com/KhronosGroup/glslang/releases) and [Filament](https://github.com/google/filament/releases).
+
 ## Documentation conventions
 
 All the Markdown files in this project are authored with

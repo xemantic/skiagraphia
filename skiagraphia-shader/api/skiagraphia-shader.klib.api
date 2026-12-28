@@ -1,0 +1,89 @@
+// Klib ABI Dump
+// Targets: [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.skiagraphia:skiagraphia-shader>
+open annotation class com.xemantic.skiagraphia.shader/FragCoord : kotlin/Annotation { // com.xemantic.skiagraphia.shader/FragCoord|null[0]
+    constructor <init>() // com.xemantic.skiagraphia.shader/FragCoord.<init>|<init>(){}[0]
+}
+
+open annotation class com.xemantic.skiagraphia.shader/FrontFacing : kotlin/Annotation { // com.xemantic.skiagraphia.shader/FrontFacing|null[0]
+    constructor <init>() // com.xemantic.skiagraphia.shader/FrontFacing.<init>|<init>(){}[0]
+}
+
+open annotation class com.xemantic.skiagraphia.shader/InstanceId : kotlin/Annotation { // com.xemantic.skiagraphia.shader/InstanceId|null[0]
+    constructor <init>() // com.xemantic.skiagraphia.shader/InstanceId.<init>|<init>(){}[0]
+}
+
+open annotation class com.xemantic.skiagraphia.shader/Uniform : kotlin/Annotation { // com.xemantic.skiagraphia.shader/Uniform|null[0]
+    constructor <init>() // com.xemantic.skiagraphia.shader/Uniform.<init>|<init>(){}[0]
+}
+
+open annotation class com.xemantic.skiagraphia.shader/VertexId : kotlin/Annotation { // com.xemantic.skiagraphia.shader/VertexId|null[0]
+    constructor <init>() // com.xemantic.skiagraphia.shader/VertexId.<init>|<init>(){}[0]
+}
+
+final enum class com.xemantic.skiagraphia.shader/GlslVersion : kotlin/Enum<com.xemantic.skiagraphia.shader/GlslVersion> { // com.xemantic.skiagraphia.shader/GlslVersion|null[0]
+    enum entry CORE_330 // com.xemantic.skiagraphia.shader/GlslVersion.CORE_330|null[0]
+    enum entry ES_300 // com.xemantic.skiagraphia.shader/GlslVersion.ES_300|null[0]
+
+    final val entries // com.xemantic.skiagraphia.shader/GlslVersion.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.xemantic.skiagraphia.shader/GlslVersion> // com.xemantic.skiagraphia.shader/GlslVersion.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.xemantic.skiagraphia.shader/GlslVersion // com.xemantic.skiagraphia.shader/GlslVersion.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.xemantic.skiagraphia.shader/GlslVersion> // com.xemantic.skiagraphia.shader/GlslVersion.values|values#static(){}[0]
+}
+
+abstract fun interface com.xemantic.skiagraphia.shader/Sampler2D { // com.xemantic.skiagraphia.shader/Sampler2D|null[0]
+    abstract fun sample(com.xemantic.skiagraphia.math/Float2): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.shader/Sampler2D.sample|sample(com.xemantic.skiagraphia.math.Float2){}[0]
+    open fun sampleLod(com.xemantic.skiagraphia.math/Float2, kotlin/Float): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.shader/Sampler2D.sampleLod|sampleLod(com.xemantic.skiagraphia.math.Float2;kotlin.Float){}[0]
+}
+
+abstract interface <#A: in kotlin/Any?, #B: kotlin/Any?> com.xemantic.skiagraphia.shader/VertexShader : com.xemantic.skiagraphia.shader/GlslShader { // com.xemantic.skiagraphia.shader/VertexShader|null[0]
+    abstract fun main(#A): com.xemantic.skiagraphia.shader/VertexOutput<#B> // com.xemantic.skiagraphia.shader/VertexShader.main|main(1:0){}[0]
+}
+
+abstract interface <#A: in kotlin/Any?> com.xemantic.skiagraphia.shader/FragmentShader : com.xemantic.skiagraphia.shader/GlslShader { // com.xemantic.skiagraphia.shader/FragmentShader|null[0]
+    abstract fun main(#A): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.shader/FragmentShader.main|main(1:0){}[0]
+}
+
+abstract interface com.xemantic.skiagraphia.shader/Shader { // com.xemantic.skiagraphia.shader/Shader|null[0]
+    open fun bindUniforms(com.xemantic.skiagraphia.shader/UniformBinder) // com.xemantic.skiagraphia.shader/Shader.bindUniforms|bindUniforms(com.xemantic.skiagraphia.shader.UniformBinder){}[0]
+}
+
+abstract interface com.xemantic.skiagraphia.shader/UniformBinder { // com.xemantic.skiagraphia.shader/UniformBinder|null[0]
+    abstract fun bind(kotlin/String, com.xemantic.skiagraphia.math/Float2) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;com.xemantic.skiagraphia.math.Float2){}[0]
+    abstract fun bind(kotlin/String, com.xemantic.skiagraphia.math/Float3) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;com.xemantic.skiagraphia.math.Float3){}[0]
+    abstract fun bind(kotlin/String, com.xemantic.skiagraphia.math/Float3x3) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;com.xemantic.skiagraphia.math.Float3x3){}[0]
+    abstract fun bind(kotlin/String, com.xemantic.skiagraphia.math/Float4) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;com.xemantic.skiagraphia.math.Float4){}[0]
+    abstract fun bind(kotlin/String, com.xemantic.skiagraphia.math/Float4x4) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;com.xemantic.skiagraphia.math.Float4x4){}[0]
+    abstract fun bind(kotlin/String, com.xemantic.skiagraphia.shader/Sampler2D) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;com.xemantic.skiagraphia.shader.Sampler2D){}[0]
+    abstract fun bind(kotlin/String, kotlin/Boolean) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;kotlin.Boolean){}[0]
+    abstract fun bind(kotlin/String, kotlin/Float) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;kotlin.Float){}[0]
+    abstract fun bind(kotlin/String, kotlin/Int) // com.xemantic.skiagraphia.shader/UniformBinder.bind|bind(kotlin.String;kotlin.Int){}[0]
+}
+
+sealed interface com.xemantic.skiagraphia.shader/GlslShader : com.xemantic.skiagraphia.shader/Shader // com.xemantic.skiagraphia.shader/GlslShader|null[0]
+
+final class <#A: out kotlin/Any?> com.xemantic.skiagraphia.shader/VertexOutput { // com.xemantic.skiagraphia.shader/VertexOutput|null[0]
+    constructor <init>(com.xemantic.skiagraphia.math/Float4, #A, kotlin/Float = ...) // com.xemantic.skiagraphia.shader/VertexOutput.<init>|<init>(com.xemantic.skiagraphia.math.Float4;1:0;kotlin.Float){}[0]
+
+    final val pointSize // com.xemantic.skiagraphia.shader/VertexOutput.pointSize|{}pointSize[0]
+        final fun <get-pointSize>(): kotlin/Float // com.xemantic.skiagraphia.shader/VertexOutput.pointSize.<get-pointSize>|<get-pointSize>(){}[0]
+    final val position // com.xemantic.skiagraphia.shader/VertexOutput.position|{}position[0]
+        final fun <get-position>(): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.shader/VertexOutput.position.<get-position>|<get-position>(){}[0]
+    final val varyings // com.xemantic.skiagraphia.shader/VertexOutput.varyings|{}varyings[0]
+        final fun <get-varyings>(): #A // com.xemantic.skiagraphia.shader/VertexOutput.varyings.<get-varyings>|<get-varyings>(){}[0]
+}
+
+final class com.xemantic.skiagraphia.shader/FragmentDiscardedException : kotlin/RuntimeException { // com.xemantic.skiagraphia.shader/FragmentDiscardedException|null[0]
+    constructor <init>() // com.xemantic.skiagraphia.shader/FragmentDiscardedException.<init>|<init>(){}[0]
+}
+
+final fun <#A: com.xemantic.skiagraphia.shader/GlslShader> com.xemantic.skiagraphia.shader/glsl(com.xemantic.skiagraphia.shader/GlslVersion = ...): kotlin/String // com.xemantic.skiagraphia.shader/glsl|glsl(com.xemantic.skiagraphia.shader.GlslVersion){0§<com.xemantic.skiagraphia.shader.GlslShader>}[0]
+final fun com.xemantic.skiagraphia.shader/discard(): kotlin/Nothing // com.xemantic.skiagraphia.shader/discard|discard(){}[0]
+final fun com.xemantic.skiagraphia.shader/texture(com.xemantic.skiagraphia.shader/Sampler2D, com.xemantic.skiagraphia.math/Float2): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.shader/texture|texture(com.xemantic.skiagraphia.shader.Sampler2D;com.xemantic.skiagraphia.math.Float2){}[0]
+final fun com.xemantic.skiagraphia.shader/textureLod(com.xemantic.skiagraphia.shader/Sampler2D, com.xemantic.skiagraphia.math/Float2, kotlin/Float): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.shader/textureLod|textureLod(com.xemantic.skiagraphia.shader.Sampler2D;com.xemantic.skiagraphia.math.Float2;kotlin.Float){}[0]

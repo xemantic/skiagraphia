@@ -1,0 +1,98 @@
+public abstract interface annotation class com/xemantic/skiagraphia/shader/FragCoord : java/lang/annotation/Annotation {
+}
+
+public final class com/xemantic/skiagraphia/shader/FragmentDiscardedException : java/lang/RuntimeException {
+	public fun <init> ()V
+}
+
+public final class com/xemantic/skiagraphia/shader/FragmentFunctionsKt {
+	public static final fun discard ()Ljava/lang/Void;
+	public static final fun texture (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun textureLod (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public abstract interface class com/xemantic/skiagraphia/shader/FragmentShader : com/xemantic/skiagraphia/shader/GlslShader {
+	public abstract fun main (Ljava/lang/Object;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/shader/FragmentShader$DefaultImpls {
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/shader/FragmentShader;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+}
+
+public abstract interface annotation class com/xemantic/skiagraphia/shader/FrontFacing : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/xemantic/skiagraphia/shader/GlslShader : com/xemantic/skiagraphia/shader/Shader {
+}
+
+public final class com/xemantic/skiagraphia/shader/GlslShader$DefaultImpls {
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/shader/GlslShader;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+}
+
+public final class com/xemantic/skiagraphia/shader/GlslShaderKt {
+	public static final fun glsl (Lcom/xemantic/skiagraphia/shader/GlslVersion;)Ljava/lang/String;
+	public static synthetic fun glsl$default (Lcom/xemantic/skiagraphia/shader/GlslVersion;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/xemantic/skiagraphia/shader/GlslVersion : java/lang/Enum {
+	public static final field CORE_330 Lcom/xemantic/skiagraphia/shader/GlslVersion;
+	public static final field ES_300 Lcom/xemantic/skiagraphia/shader/GlslVersion;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/shader/GlslVersion;
+	public static fun values ()[Lcom/xemantic/skiagraphia/shader/GlslVersion;
+}
+
+public abstract interface annotation class com/xemantic/skiagraphia/shader/InstanceId : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/xemantic/skiagraphia/shader/Sampler2D {
+	public abstract fun sample (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public fun sampleLod (Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public final class com/xemantic/skiagraphia/shader/Sampler2D$DefaultImpls {
+	public static fun sampleLod (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float4;
+}
+
+public abstract interface class com/xemantic/skiagraphia/shader/Shader {
+	public fun bindUniforms (Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+}
+
+public final class com/xemantic/skiagraphia/shader/Shader$DefaultImpls {
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/shader/Shader;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+}
+
+public abstract interface annotation class com/xemantic/skiagraphia/shader/Uniform : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/xemantic/skiagraphia/shader/UniformBinder {
+	public abstract fun bind (Ljava/lang/String;F)V
+	public abstract fun bind (Ljava/lang/String;I)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float2;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float3;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float3x3;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float4;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float4x4;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/shader/Sampler2D;)V
+	public abstract fun bind (Ljava/lang/String;Z)V
+}
+
+public abstract interface annotation class com/xemantic/skiagraphia/shader/VertexId : java/lang/annotation/Annotation {
+}
+
+public final class com/xemantic/skiagraphia/shader/VertexOutput {
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Float4;Ljava/lang/Object;F)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Float4;Ljava/lang/Object;FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getPointSize ()F
+	public final fun getPosition ()Lcom/xemantic/skiagraphia/math/Float4;
+	public final fun getVaryings ()Ljava/lang/Object;
+}
+
+public abstract interface class com/xemantic/skiagraphia/shader/VertexShader : com/xemantic/skiagraphia/shader/GlslShader {
+	public abstract fun main (Ljava/lang/Object;)Lcom/xemantic/skiagraphia/shader/VertexOutput;
+}
+
+public final class com/xemantic/skiagraphia/shader/VertexShader$DefaultImpls {
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/shader/VertexShader;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+}
+
