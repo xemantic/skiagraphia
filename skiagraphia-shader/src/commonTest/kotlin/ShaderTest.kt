@@ -25,8 +25,8 @@ import com.xemantic.skiagraphia.math.Float4x4
 import com.xemantic.skiagraphia.math.dot
 import com.xemantic.skiagraphia.math.normalize
 import com.xemantic.skiagraphia.math.rgb
-import com.xemantic.skiagraphia.math.saturate
 import com.xemantic.skiagraphia.math.xy
+import kotlin.math.max
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 
@@ -50,7 +50,7 @@ class ShaderTest {
         override fun main(input: Varyings): Float4 {
             val color = texture(albedo, input.uv)
             if (color.a == 0f) discard()
-            return Float4(color.rgb * saturate(dot(normalize(input.normal), toLight)), color.a)
+            return Float4(color.rgb * max(dot(normalize(input.normal), toLight), 0f), color.a)
         }
 
     }

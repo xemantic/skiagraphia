@@ -20,6 +20,10 @@ import com.xemantic.kotlin.test.assert
 import kotlin.math.*
 import kotlin.test.Test
 
+private const val PI = kotlin.math.PI.toFloat()
+
+private const val HALF_PI = (kotlin.math.PI / 2.0).toFloat()
+
 class ShaderFunctionsTest {
 
     @Test

@@ -106,10 +106,38 @@ class ExpressionTest {
         translateExpression("mix(v, Float3(1f), x)") sameAs "mix(v, vec3(1.0), x)"
         translateExpression("smoothstep(0f, 1f, x)") sameAs "smoothstep(0.0, 1.0, x)"
         translateExpression("round(v)") sameAs "roundEven(v)"
+    }
+
+    @Test
+    fun `should translate functions of Filament to GLSL which does not have them`() {
+        // then
+        translateExpression("HALF_PI * x") sameAs "1.5707964 * x"
         translateExpression("saturate(v)") sameAs "clamp(v, 0.0, 1.0)"
         translateExpression("max3(v)") sameAs "max(v.x, max(v.y, v.z))"
+        translateExpression("min3(v)") sameAs "min(v.x, min(v.y, v.z))"
         translateExpression("mulMat4x4Float3(m, v)") sameAs "m * vec4(v, 1.0)"
         translateExpression("sq(x)") sameAs "x * x"
+        translateExpression("luminance(v)") sameAs "dot(v, vec3(0.2126, 0.7152, 0.0722))"
+        translateExpression("ycbcrToRgb(x, v.xy)") sameAs
+                "(mat4(1.0, 1.0, 1.0, 0.0, 0.0, -0.3441, 1.772, 0.0, 1.402, -0.7141, 0.0, 0.0, " +
+                "-0.701, 0.5291, -0.886, 1.0) * vec4(x, v.xy, 1.0)).rgb"
+    }
+
+    @Test
+    fun `should evaluate the operands of Filament functions once`() {
+        // when
+        val glsl = translateBody("return Float4(inverseTonemapSRGB(v), pow4(sin(x)))")
+
+        // then
+        glsl sameAs """
+            void main() {
+                vec3 value = pow(clamp(v, 0.0, 1.0), vec3(2.2));
+                float value_1 = sin(x);
+                float x2 = value_1 * value_1;
+                fragColor = vec4((0.03 - 0.59 * value - sqrt(9.0E-4 + 1.3702 * value - 1.0127 * value * value)) / (-5.02 + 4.86 * value), x2 * x2);
+            }
+
+        """.trimIndent()
     }
 
     @Test
@@ -319,7 +347,7 @@ class ExpressionTest {
         val matrices = listOf("m", "Float3x3(m)")
         val onVector = "abs sign floor ceil trunc fract round saturate sq exp log exp2 log2 sqrt inversesqrt length normalize " +
                 "radians degrees sin cos tan asin acos atan sinh cosh tanh asinh acosh atanh"
-        val onScalar = "trunc fract saturate sq pow5 exp2 log inversesqrt radians degrees"
+        val onScalar = "trunc fract saturate sq pow4 pow5 exp2 log inversesqrt radians degrees"
         val onVectors = "min max mod pow step atan dot distance reflect"
         val onVectorAndScalar = "min max mod"
         val onThreeVectors = "clamp mix smoothstep faceforward"
@@ -334,7 +362,10 @@ class ExpressionTest {
         } + onScalar.split(' ').map { "$it(x)" } +
                 listOf("mod(x, 2f)", "pow(x, 2f)", "step(x, 1f)", "mix(x, 1f, 2f)", "atan(x, 1f)", "clamp(x, 0f, 1f)") +
                 matrices.flatMap { listOf("transpose($it)", "inverse($it)", "determinant($it)", "matrixCompMult($it, $it)") } +
-                listOf("cross(v, v)", "max3(v)", "mulMat3x3Float3(m, v)", "mulMat4x4Float3(m, v)")
+                listOf(
+                    "cross(v, v)", "max3(v)", "min3(v)", "mulMat3x3Float3(m, v)", "mulMat4x4Float3(m, v)",
+                    "luminance(v)", "ycbcrToRgb(x, v.xy)", "inverseTonemap(v)", "inverseTonemapSRGB(v)"
+                )
 
         // when
         val glsl = translateBody(

@@ -36,8 +36,8 @@ otherwise these calls throw `IllegalStateException` at runtime.
 
 ```kotlin
 import com.xemantic.skiagraphia.filament.*
+import com.xemantic.skiagraphia.filament.PI // without the Filament module use PI.toFloat() of kotlin.math
 import com.xemantic.skiagraphia.math.*
-import com.xemantic.skiagraphia.math.PI
 import com.xemantic.skiagraphia.shader.*
 import kotlin.math.*
 ```
@@ -66,7 +66,7 @@ class Lambert(
 ) : FragmentShader<Varyings> {
 
     override fun main(input: Varyings): Float4 {
-        val diffuse = saturate(dot(normalize(input.normal), toLight))
+        val diffuse = max(dot(normalize(input.normal), toLight), 0f)
         return Float4(toneMap(baseColor * diffuse), 1f)
     }
 
@@ -146,6 +146,15 @@ val hologram: String = filamentMaterial<Hologram>() // the content of a .mat fil
 - **The vertex attributes** required by the functions you call are declared automatically.
 - **Everything else from the material block** is an argument of `@MaterialSettings`. Set only what differs from the default.
 - **World positions are relative to the camera**, use `getUserWorldPosition()` for the ones of the scene.
+
+The functions which Filament adds to GLSL are top-level functions of `com.xemantic.skiagraphia.filament`,
+use them instead of writing your own:
+
+- `PI HALF_PI saturate sq pow4 pow5 max3 min3 mulMat4x4Float3 mulMat3x3Float3`,
+- `luminance ycbcrToRgb inverseTonemap inverseTonemapSRGB`, which cannot be called by `materialVertex()`.
+
+They also work in GLSL shaders, in both stages, if the module depends on `skiagraphia-filament`.
+The internal functions of Filament, like `D_GGX` or `F_Schlick`, are not available.
 
 Filament loads compiled `.filamat` files, not `.mat`.
 The Gradle plugin does not run `matc`, so run it on the generated file with the version matching your Filament, for example for WebGL:

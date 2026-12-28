@@ -17,7 +17,7 @@
 package com.xemantic.skiagraphia.math
 
 /**
- * A 3x3 float matrix, the counterpart of `float3x3` in Filament and `mat3` in GLSL.
+ * A 3x3 float matrix, the counterpart of `mat3` in GLSL.
  *
  * It is column-major: `m[i]` is a column, and `m[i][j]` is the component in the column `i` and
  * the row `j`.

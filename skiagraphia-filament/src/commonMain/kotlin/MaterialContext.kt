@@ -23,7 +23,6 @@ import com.xemantic.skiagraphia.math.Float4
 import com.xemantic.skiagraphia.math.Float4x4
 import com.xemantic.skiagraphia.math.dot
 import com.xemantic.skiagraphia.math.mod
-import com.xemantic.skiagraphia.math.mulMat4x4Float3
 import com.xemantic.skiagraphia.math.times
 import com.xemantic.skiagraphia.math.xyz
 import kotlin.math.max

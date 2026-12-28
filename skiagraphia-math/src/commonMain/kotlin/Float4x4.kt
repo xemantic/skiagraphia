@@ -17,7 +17,7 @@
 package com.xemantic.skiagraphia.math
 
 /**
- * A 4x4 float matrix, the counterpart of `float4x4` in Filament and `mat4` in GLSL.
+ * A 4x4 float matrix, the counterpart of `mat4` in GLSL.
  *
  * It is column-major: `m[i]` is a column, and `m[i][j]` is the component in the column `i` and
  * the row `j`.

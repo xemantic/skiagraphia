@@ -175,6 +175,7 @@ internal val filamentReservedNames: Set<String> = glslReservedNames + """
     material materialVertex materialParams materialConstants prepareMaterial
     float2 float3 float4 float3x3 float4x4 bool2 bool3 bool4 int2 int3 int4 uint2 uint3 uint4
     highp_mat4 saturate sq pow4 pow5 max3 min3 vmax vmin mulMat4x4Float3 mulMat3x3Float3
+    luminance ycbcrToRgb inverseTonemap inverseTonemapSRGB Inverse_Tonemap_Filmic
     clipSpacePosition secondRoughness secondRoughnessWeight getWorldRayFromClip
     morphData2 morphData3 morphData4
     getResolution getWorldCameraPosition getTime getUserTime getUserTimeMod getExposure getEV100

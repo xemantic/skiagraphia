@@ -32,7 +32,7 @@ public sealed interface GlslShader : Shader
  *     class Varyings(val normal: Float3)
  *
  *     override fun main(input: Varyings): Float4 =
- *         Float4(baseColor * saturate(normalize(input.normal).y), 1f)
+ *         Float4(baseColor * max(normalize(input.normal).y, 0f), 1f)
  *
  * }
  *

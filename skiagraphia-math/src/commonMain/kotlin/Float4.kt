@@ -17,7 +17,7 @@
 package com.xemantic.skiagraphia.math
 
 /**
- * A vector of four floats, the counterpart of `float4` in Filament and `vec4` in GLSL.
+ * A vector of four floats, the counterpart of `vec4` in GLSL.
  *
  * It is an immutable value class without identity, because shader vectors have value semantics: after `b = a`, changing `b` must
  * not alter `a`. Compound assignment, e.g. `v += u`, works on a `var`.

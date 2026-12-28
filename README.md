@@ -30,16 +30,15 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 | `skiagraphia-shader` | API for writing vertex and fragment shaders translated to GLSL |
 | `skiagraphia-compiler-plugin` | Kotlin compiler plugin compiling shaders to Filament materials, GLSL, etc. |
 | `skiagraphia-gradle-plugin` | Gradle plugin applying the compiler plugin to a project |
-| `skiagraphia-filament` | API for writing [Filament](https://github.com/google/filament) materials |
+| `skiagraphia-filament` | API for writing [Filament](https://github.com/google/filament) materials, and the functions it adds to GLSL |
 
 ## Math
 
-The vocabulary follows the [shader public API of Filament](https://google.github.io/filament/Materials.md.html#shaderpublicapis),
-with the type names capitalized as Kotlin requires (`float3` → `Float3`, `float4x4` → `Float4x4`),
-and the built-in functions of GLSL:
+The vocabulary is the one of GLSL, with names of types telling what they consist of (`vec3` → `Float3`, `mat4` → `Float4x4`):
 
 ```kotlin
 import com.xemantic.skiagraphia.math.*
+import kotlin.math.*
 
 fun blinnPhong(
     baseColor: Float3,
@@ -51,16 +50,16 @@ fun blinnPhong(
     val n = normalize(normal)
     val l = normalize(toLight)
     val h = normalize(l + normalize(toEye))
-    val diffuse = saturate(dot(n, l))
-    val specular = pow(saturate(dot(n, h)), shininess)
+    val diffuse = max(dot(n, l), 0f)
+    val specular = pow(max(dot(n, h), 0f), shininess)
     return baseColor * diffuse + specular
 }
 ```
 
 Scalar functions which Kotlin already has, like `sin(Float)` or `max(Float, Float)`, come from `kotlin.math`,
 this library adds their vector overloads and whatever is missing there.
-Both packages can be imported with a star,
-only `PI` needs an explicit `import com.xemantic.skiagraphia.math.PI`, because the one in `kotlin.math` is a `Double`.
+Both packages can be imported with a star.
+The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()`.
 
 Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
 so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
@@ -123,7 +122,7 @@ class Lambert(
 ) : FragmentShader<Varyings> {
 
     override fun main(input: Varyings) =
-        Float4(baseColor * saturate(dot(normalize(input.normal), toLight)), 1f)
+        Float4(baseColor * max(dot(normalize(input.normal), toLight), 0f), 1f)
 
 }
 
@@ -172,6 +171,27 @@ so that `matc` can compile them, use `skiagraphia { outputDirectory = … }` to 
 A shader can use numbers, vectors, matrices, `if`, `when`, loops counting integers, functions and classes of the same module holding values,
 inline functions with lambdas, and most of `kotlin.math`.
 Anything else, like `Double`, arrays, `null`, recursion or exceptions, is a compilation error pointing at the place to fix.
+
+## Filament functions
+
+`skiagraphia-filament` also has the functions of the [shader public API of Filament](https://google.github.io/filament/Materials.md.html#shaderpublicapis) which depend only on their arguments,
+under the same names:
+
+| Functions | Purpose |
+|---|---|
+| `PI`, `HALF_PI` | constants, `Float` ones |
+| `saturate`, `sq`, `pow4`, `pow5`, `max3`, `min3` | arithmetic |
+| `mulMat4x4Float3`, `mulMat3x3Float3` | transforming a point, and a direction |
+| `luminance`, `ycbcrToRgb`, `inverseTonemap`, `inverseTonemapSRGB` | colors, a material can use them only in its fragment stage |
+
+```kotlin
+import com.xemantic.skiagraphia.filament.*
+import com.xemantic.skiagraphia.math.*
+
+fun schlick(f0: Float3, nDotV: Float): Float3 = f0 + (1f - f0) * pow5(1f - saturate(nDotV))
+```
+
+When `kotlin.math` is imported with a star too, add `import com.xemantic.skiagraphia.filament.PI`, because both packages have a `PI`.
 
 ## Development
 

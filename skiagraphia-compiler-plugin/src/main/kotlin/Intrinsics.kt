@@ -48,6 +48,7 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
             "$MATH.Float2", "$MATH.Float3", "$MATH.Float4", "$MATH.Float3x3", "$MATH.Float4x4" ->
                 vectorMember(simpleName, call)
             MATH -> library(simpleName, call)
+            FILAMENT -> filament(simpleName, call)
             "kotlin.math" -> kotlinMath(simpleName, call)
             "kotlin.ranges" -> range(simpleName, call)
             "kotlin.ranges.IntRange", "kotlin.ranges.ClosedRange", "kotlin.ranges.ClosedFloatingPointRange",
@@ -255,43 +256,87 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
         "div" -> vectorOperation("/", call)
         // a half goes to the even number, while it is up to the GPU in case of round()
         "round" -> call.builtIn("roundEven")
-        "saturate" ->
-            if (lowering.isFilament) call.builtIn(name)
-            else BuiltInCall("clamp", call.operands() + FloatLiteral(0f) + FloatLiteral(1f), call.shaderType())
-        "sq" ->
-            if (lowering.isFilament) call.builtIn(name)
-            else lowering.atom(call.operands().single()).let { it * it }
-        "pow5" ->
-            if (lowering.isFilament) call.builtIn(name)
-            else {
-                val x = lowering.atom(call.operands().single())
-                val x2 = lowering.spill(x * x, "x2")
-                x2 * x2 * x
-            }
-        "max3" ->
-            if (lowering.isFilament) call.builtIn(name)
-            else lowering.atom(call.operands().single()).let { v ->
-                BuiltInCall(
-                    "max",
-                    listOf(v.component("x"), BuiltInCall("max", listOf(v.component("y"), v.component("z")), Float)),
-                    Float
-                )
-            }
-        "mulMat4x4Float3" ->
-            if (lowering.isFilament) call.builtIn(name)
-            else transformed(call, 1f)
-        "mulMat3x3Float3" ->
-            if (lowering.isFilament) call.builtIn(name)
-            else Member(transformed(call, 0f), Name("xyz", "xyz"), Vector(3))
         else -> component(name, call)
+    }
+
+    /** The functions which Filament adds to GLSL, a shader which is not a material needs them expanded. */
+    private fun filament(name: String, call: IrCall): Expr? {
+        if (name in onlyInFilamentFragment && lowering.isFilament && !lowering.isFragment) unsupported(
+            call, "$name() is available only in the fragment stage of a Filament material"
+        )
+        return when {
+            name !in filamentFunctions -> null
+            lowering.isFilament -> call.builtIn(name)
+            else -> expanded(name, call)
+        }
+    }
+
+    private fun expanded(name: String, call: IrCall): Expr {
+        val operands = call.operands()
+        val operand = operands.first()
+        return when (name) {
+            "saturate" -> saturated(operand)
+            "sq" -> lowering.atom(operand).let { it * it }
+            "pow4" -> squareOf(operand).let { it * it }
+            "pow5" -> lowering.atom(operand).let { x -> squareOf(x).let { it * it * x } }
+            "max3" -> reducedComponents("max", operand)
+            "min3" -> reducedComponents("min", operand)
+            "mulMat4x4Float3" -> transformed(operands, 1f)
+            "mulMat3x3Float3" -> Member(transformed(operands, 0f), Name("xyz", "xyz"), Vector(3))
+            "luminance" -> BuiltInCall("dot", listOf(operand, vector(0.2126f, 0.7152f, 0.0722f)), Float)
+            "ycbcrToRgb" -> Member(
+                Binary(
+                    "*", BuiltInCall("mat4", ycbcrToRgb.map(::FloatLiteral), Matrix(4)),
+                    BuiltInCall("vec4", operands + FloatLiteral(1f), Vector(4)), Vector(4)
+                ),
+                Name("rgb", "rgb"), Vector(3)
+            )
+            "inverseTonemap" -> inverseFilmic(saturated(operand))
+            "inverseTonemapSRGB" -> inverseFilmic(
+                BuiltInCall("pow", listOf(saturated(operand), vector(2.2f)), Vector(3))
+            )
+            else -> error("Missing expansion of $name()")
+        }
+    }
+
+    private fun saturated(x: Expr): Expr = BuiltInCall("clamp", listOf(x, FloatLiteral(0f), FloatLiteral(1f)), x.type)
+
+    private fun squareOf(operand: Expr): Expr = lowering.atom(operand).let { lowering.spill(it * it, "x2") }
+
+    private fun reducedComponents(function: String, operand: Expr): Expr = lowering.atom(operand).let { v ->
+        BuiltInCall(
+            function,
+            listOf(v.component("x"), BuiltInCall(function, listOf(v.component("y"), v.component("z")), Float)),
+            Float
+        )
+    }
+
+    private fun vector(vararg components: kotlin.Float): Expr =
+        BuiltInCall("vec3", components.map(::FloatLiteral), Vector(3))
+
+    private fun inverseFilmic(color: Expr): Expr {
+        val x = lowering.atom(color)
+        fun operation(operator: String, left: Expr, right: Expr) = Binary(operator, left, right, Vector(3))
+        fun scaled(factor: kotlin.Float) = operation("*", FloatLiteral(factor), x)
+        val discriminant = operation(
+            "-", operation("+", FloatLiteral(0.0009f), scaled(1.3702f)), operation("*", scaled(1.0127f), x)
+        )
+        return operation(
+            "/",
+            operation(
+                "-", operation("-", FloatLiteral(0.03f), scaled(0.59f)),
+                BuiltInCall("sqrt", listOf(discriminant), Vector(3))
+            ),
+            operation("+", FloatLiteral(-5.02f), scaled(4.86f))
+        )
     }
 
     private fun Expr.component(name: String): Expr = Member(this, Name(name, name), Float)
 
     private operator fun Expr.times(other: Expr): Expr = Binary("*", this, other, type)
 
-    private fun transformed(call: IrCall, w: kotlin.Float): Expr {
-        val (matrix, vector) = call.operands()
+    private fun transformed(operands: List<Expr>, w: kotlin.Float): Expr {
+        val (matrix, vector) = operands
         return Binary(
             "*", matrix, BuiltInCall("vec4", listOf(vector, FloatLiteral(w)), Vector(4)), Vector(4)
         )
@@ -417,4 +462,16 @@ private val sameInGlsl = setOf(
     "matrixCompMult", "transpose", "determinant", "inverse",
     "radians", "degrees", "sin", "cos", "tan", "asin", "acos", "atan",
     "sinh", "cosh", "tanh", "asinh", "acosh", "atanh"
+)
+
+private val onlyInFilamentFragment = setOf("luminance", "ycbcrToRgb", "inverseTonemap", "inverseTonemapSRGB")
+
+private val filamentFunctions = onlyInFilamentFragment +
+        setOf("saturate", "sq", "pow4", "pow5", "max3", "min3", "mulMat4x4Float3", "mulMat3x3Float3")
+
+private val ycbcrToRgb = listOf(
+    1f, 1f, 1f, 0f,
+    0f, -0.3441f, 1.772f, 0f,
+    1.402f, -0.7141f, 0f, 0f,
+    -0.701f, 0.5291f, -0.886f, 1f
 )

@@ -130,6 +130,26 @@ class NamingTest {
         assert("highp float HIGHP_1 = materialParams.PI_1 * materialParams.material_1;" in mat)
     }
 
+    @Test
+    fun `should not collide with functions of Filament`() {
+        // when
+        val mat = translate(
+            """
+            class Subject(@Uniform val c: Float3) : UnlitMaterial {
+                override fun MaterialFragment.material(): UnlitInputs {
+                    val luminance = luminance(c)
+                    return UnlitInputs(baseColor = Float4(luminance + luminance(c * 2f) + ycbcrToRgb(c)))
+                }
+                private fun ycbcrToRgb(c: Float3) = c.x
+            }
+            """.trimIndent()
+        )
+
+        // then
+        assert("float luminance_1 = luminance(materialParams.c);" in mat)
+        assert("vec4(luminance_1 + luminance(materialParams.c * 2.0) + subject_ycbcrToRgb(materialParams.c))" in mat)
+    }
+
     /** Without quotes, matc takes these names for literals of JSON. */
     @Test
     fun `should accept any name of a parameter of a material`() {

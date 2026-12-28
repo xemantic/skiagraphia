@@ -268,6 +268,51 @@ class FilamentMaterialTest {
     }
 
     @Test
+    fun `should call the functions which Filament has instead of expanding them`() {
+        // when
+        val mat = translate(
+            """
+            class Subject(@Uniform val c: Float3, @Uniform val m: Float4x4) : UnlitMaterial {
+                override fun MaterialFragment.material() = UnlitInputs(
+                    baseColor = mulMat4x4Float3(m, ycbcrToRgb(pow4(c.x), sq(c.xy))),
+                    emissive = Float4(inverseTonemap(c) + inverseTonemapSRGB(c), luminance(c) + min3(c)),
+                    postLightingColor = Float4(mulMat3x3Float3(m, saturate(c)), pow5(max3(c)))
+                )
+                override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) = inputs.copy(
+                    worldPosition = mulMat4x4Float3(m, Float3(pow4(min3(c))))
+                )
+            }
+            """.trimIndent()
+        )
+
+        // then
+        val c = "materialParams.c"
+        val m = "materialParams.m"
+        assert("mulMat4x4Float3($m, ycbcrToRgb(pow4($c.x), sq($c.xy)))" in mat)
+        assert("vec4(inverseTonemap($c) + inverseTonemapSRGB($c), luminance($c) + min3($c))" in mat)
+        assert("vec4(mulMat3x3Float3($m, saturate($c)), pow5(max3($c)))" in mat)
+        assert("mulMat4x4Float3($m, vec3(pow4(min3($c))))" in mat)
+    }
+
+    @Test
+    fun `should reject color functions in the vertex stage`() {
+        // when
+        val errors = compile(
+            """
+            class Subject : UnlitMaterial {
+                override fun MaterialFragment.material() = UnlitInputs()
+                override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) = inputs.copy(
+                    color = Float4(inverseTonemap(inputs.color.rgb), 1f)
+                )
+            }
+            """.trimIndent()
+        ).errors
+
+        // then
+        assert(errors == listOf("4:24 inverseTonemap() is available only in the fragment stage of a Filament material"))
+    }
+
+    @Test
     fun `should require tangents when an unlit material depends on the normal`() {
         // when
         val mat = translate(
