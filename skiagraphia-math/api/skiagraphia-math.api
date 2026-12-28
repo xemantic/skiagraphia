@@ -99,23 +99,6 @@ public final class com/xemantic/skiagraphia/math/ExponentialFunctionsKt {
 	public static final fun sqrt (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
 }
 
-public final class com/xemantic/skiagraphia/math/FilamentMathKt {
-	public static final field HALF_PI F
-	public static final field PI F
-	public static final fun max3 (Lcom/xemantic/skiagraphia/math/Float3;)F
-	public static final fun mulMat3x3Float3 (Lcom/xemantic/skiagraphia/math/Float4x4;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
-	public static final fun mulMat4x4Float3 (Lcom/xemantic/skiagraphia/math/Float4x4;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
-	public static final fun pow5 (F)F
-	public static final fun saturate (F)F
-	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
-	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
-	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
-	public static final fun sq (F)F
-	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
-	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
-	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
-}
-
 public final class com/xemantic/skiagraphia/math/Float2 {
 	public fun <init> (F)V
 	public fun <init> (FF)V

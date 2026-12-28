@@ -17,7 +17,7 @@
 package com.xemantic.skiagraphia.math
 
 /**
- * A vector of two floats, the counterpart of `float2` in Filament and `vec2` in GLSL.
+ * A vector of two floats, the counterpart of `vec2` in GLSL.
  *
  * It is an immutable value class without identity, because shader vectors have value semantics: after `b = a`, changing `b` must
  * not alter `a`. Compound assignment, e.g. `v += u`, works on a `var`.

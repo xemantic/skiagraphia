@@ -33,12 +33,11 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 
 ## Math
 
-The vocabulary follows the [shader public API of Filament](https://google.github.io/filament/Materials.md.html#shaderpublicapis),
-with the type names capitalized as Kotlin requires (`float3` → `Float3`, `float4x4` → `Float4x4`),
-and the built-in functions of GLSL:
+The vocabulary is the one of GLSL, with names of types telling what they consist of (`vec3` → `Float3`, `mat4` → `Float4x4`):
 
 ```kotlin
 import com.xemantic.skiagraphia.math.*
+import kotlin.math.*
 
 fun blinnPhong(
     baseColor: Float3,
@@ -50,16 +49,16 @@ fun blinnPhong(
     val n = normalize(normal)
     val l = normalize(toLight)
     val h = normalize(l + normalize(toEye))
-    val diffuse = saturate(dot(n, l))
-    val specular = pow(saturate(dot(n, h)), shininess)
+    val diffuse = max(dot(n, l), 0f)
+    val specular = pow(max(dot(n, h), 0f), shininess)
     return baseColor * diffuse + specular
 }
 ```
 
 Scalar functions which Kotlin already has, like `sin(Float)` or `max(Float, Float)`, come from `kotlin.math`,
 this library adds their vector overloads and whatever is missing there.
-Both packages can be imported with a star,
-only `PI` needs an explicit `import com.xemantic.skiagraphia.math.PI`, because the one in `kotlin.math` is a `Double`.
+Both packages can be imported with a star.
+The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()`.
 
 Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
 so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:

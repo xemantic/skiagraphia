@@ -1,11 +1,11 @@
 ---
 name: skiagraphia-math
-description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Float2, Float3, Float4, Float3x3, Float4x4, swizzles, GLSL and Filament functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math or when translating GLSL to Kotlin.
+description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Float2, Float3, Float4, Float3x3, Float4x4, swizzles, GLSL functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math, or when translating GLSL to Kotlin.
 ---
 
 # Using skiagraphia-math
 
-Write the math as in GLSL, with the type names of Filament, capitalized: `vec3` → `Float3`, `mat4` → `Float4x4`.
+Write the math as in GLSL, with the types named after what they consist of: `vec3` → `Float3`, `mat4` → `Float4x4`.
 The same code runs on the CPU, on every target of the library.
 
 ## Setup
@@ -25,13 +25,13 @@ Start a file with these imports:
 
 ```kotlin
 import com.xemantic.skiagraphia.math.*
-import com.xemantic.skiagraphia.math.PI // kotlin.math.PI is a Double, and both stars make PI ambiguous
 import kotlin.math.*
 ```
 
 `kotlin.math` is needed because scalar functions which Kotlin already has (`sin(Float)`, `sqrt(Float)`, `max(Float, Float)`, …) come from there,
 and the library adds only their vector overloads and what Kotlin lacks.
 Never define your own scalar `sin`, `max`, `clamp` or `mix`.
+`PI` comes from there too, but it is a `Double`, so write `PI.toFloat()`.
 
 ## Example
 
@@ -46,18 +46,18 @@ fun blinnPhong(
     val n = normalize(normal)
     val l = normalize(toLight)
     val h = normalize(l + normalize(toEye))
-    val diffuse = saturate(dot(n, l))
-    val specular = pow(saturate(dot(n, h)), shininess)
+    val diffuse = max(dot(n, l), 0f)
+    val specular = pow(max(dot(n, h), 0f), shininess)
     return baseColor * diffuse + specular
 }
 
 fun boxDistance(p: Float3, halfSize: Float3): Float {
     val q = abs(p) - halfSize
-    return length(max(q, 0f)) + min(max3(q), 0f)
+    return length(max(q, 0f)) + min(max(q.x, max(q.y, q.z)), 0f)
 }
 
 fun palette(t: Float): Float3 =
-    0.5f + 0.5f * cos(2f * PI * (t + Float3(0f, 0.33f, 0.67f)))
+    0.5f + 0.5f * cos(2f * PI.toFloat() * (t + Float3(0f, 0.33f, 0.67f)))
 ```
 
 ## Rules which differ from GLSL
@@ -119,10 +119,9 @@ while `%` has the sign of `x`.
 | `log(x)` | `ln(x)` for a scalar, `log(x)` works too, `log(v)` for a vector |
 | `trunc(x)` | `trunc(x)` |
 | `atan(y, x)` | `atan(y, x)`, or `atan2(y, x)` for scalars |
-| `pow(x, 2.0)` | `sq(x)` |
-| `pow(x, 5.0)` | `pow5(x)` for a scalar |
+| `pow(x, 2.0)` | `pow(x, 2f)`, or `x * x`, which also works for a negative `x` |
 | `pow(v, vec3(2.2))` | `pow(v, Float3(2.2f))`, there is no overload with a scalar exponent |
-| `clamp(x, 0.0, 1.0)` | `saturate(x)` |
+| `clamp(x, 0.0, 1.0)` | `clamp(x, 0f, 1f)` |
 | `lessThan`, `any`, `mix` with a `bvec` | not available, compare components |
 | `mat2`, `ivec`, `uvec`, `bvec` | not available, use `Float2` pairs or scalars |
 
@@ -138,7 +137,6 @@ while `%` has the sign of `x`.
 - **Trigonometric:** `radians degrees sin cos tan asin acos atan sinh cosh tanh asinh acosh atanh`.
 - **Geometric:** `dot cross length distance normalize faceforward reflect refract`.
 - **Matrix:** `transpose inverse determinant matrixCompMult`.
-- **Filament:** `PI HALF_PI saturate sq pow5 max3 mulMat4x4Float3 mulMat3x3Float3`.
 
 A scalar can replace a vector only where GLSL allows it, and in the same position:
 `max(v, 0f)`, `mod(v, 1f)`, `clamp(v, 0f, 1f)`, `mix(a, b, 0.5f)`, `step(0.5f, v)`, `smoothstep(0f, 1f, v)`,
@@ -147,7 +145,7 @@ but not `max(0f, v)`.
 ## Pitfalls
 
 - `normalize()` of a zero vector gives `NaN`, and `inverse()` of a singular matrix is undefined.
-- `pow(x, y)` with a negative `x` is undefined in GLSL, even when the CPU gives a number. Use `sq(x)`, `pow5(x)` or `abs(x)`.
+- `pow(x, y)` with a negative `x` is undefined in GLSL, even when the CPU gives a number. Use `x * x` or `abs(x)`.
 - `smoothstep(edge0, edge1, x)` needs `edge0 < edge1`. For a falling edge write `1f - smoothstep(…)`.
 - `refract()` and `reflect()` expect the incident vector to point towards the surface, and `n` to be normalized.
 

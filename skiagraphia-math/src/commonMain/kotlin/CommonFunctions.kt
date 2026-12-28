@@ -185,7 +185,7 @@ public fun step(edge: Float, x: Float4): Float4 = x.map { step(edge, it) }
 
 /** Hermite interpolation from 0 to 1, as [x] goes from [edge0] to [edge1]. */
 public fun smoothstep(edge0: Float, edge1: Float, x: Float): Float {
-    val t = saturate((x - edge0) / (edge1 - edge0))
+    val t = clamp((x - edge0) / (edge1 - edge0), 0f, 1f)
     return t * t * (3f - 2f * t)
 }
 

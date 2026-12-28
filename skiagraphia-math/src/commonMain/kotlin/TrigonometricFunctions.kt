@@ -17,7 +17,7 @@
 package com.xemantic.skiagraphia.math
 
 /** Converts degrees to radians. */
-public fun radians(x: Float): Float = x * (PI / 180f)
+public fun radians(x: Float): Float = x * (kotlin.math.PI / 180.0).toFloat()
 
 public fun radians(x: Float2): Float2 = x.map { radians(it) }
 
@@ -26,7 +26,7 @@ public fun radians(x: Float3): Float3 = x.map { radians(it) }
 public fun radians(x: Float4): Float4 = x.map { radians(it) }
 
 /** Converts radians to degrees. */
-public fun degrees(x: Float): Float = x * (180f / PI)
+public fun degrees(x: Float): Float = x * (180.0 / kotlin.math.PI).toFloat()
 
 public fun degrees(x: Float2): Float2 = x.map { degrees(it) }
 
