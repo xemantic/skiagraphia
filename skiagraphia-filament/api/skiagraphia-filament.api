@@ -1,0 +1,26 @@
+public final class com/xemantic/skiagraphia/filament/ColorFunctionsKt {
+	public static final fun inverseTonemap (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun inverseTonemapSRGB (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun luminance (Lcom/xemantic/skiagraphia/math/Float3;)F
+	public static final fun ycbcrToRgb (FLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+}
+
+public final class com/xemantic/skiagraphia/filament/MathFunctionsKt {
+	public static final field HALF_PI F
+	public static final field PI F
+	public static final fun max3 (Lcom/xemantic/skiagraphia/math/Float3;)F
+	public static final fun min3 (Lcom/xemantic/skiagraphia/math/Float3;)F
+	public static final fun mulMat3x3Float3 (Lcom/xemantic/skiagraphia/math/Float4x4;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun mulMat4x4Float3 (Lcom/xemantic/skiagraphia/math/Float4x4;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun pow4 (F)F
+	public static final fun pow5 (F)F
+	public static final fun saturate (F)F
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun sq (F)F
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
+}
+

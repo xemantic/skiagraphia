@@ -28,6 +28,11 @@ kotlin {
 
     explicitApi()
 
+    compilerOptions {
+        // required by anything compiled against the multi-field value classes of the math module
+        freeCompilerArgs.add("-Xfull-value-classes")
+    }
+
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
 

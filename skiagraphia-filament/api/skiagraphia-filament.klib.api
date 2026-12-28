@@ -6,3 +6,26 @@
 // - Show declarations: true
 
 // Library unique name: <com.xemantic.skiagraphia:skiagraphia-filament>
+final const val com.xemantic.skiagraphia.filament/HALF_PI // com.xemantic.skiagraphia.filament/HALF_PI|{}HALF_PI[0]
+    final fun <get-HALF_PI>(): kotlin/Float // com.xemantic.skiagraphia.filament/HALF_PI.<get-HALF_PI>|<get-HALF_PI>(){}[0]
+final const val com.xemantic.skiagraphia.filament/PI // com.xemantic.skiagraphia.filament/PI|{}PI[0]
+    final fun <get-PI>(): kotlin/Float // com.xemantic.skiagraphia.filament/PI.<get-PI>|<get-PI>(){}[0]
+
+final fun com.xemantic.skiagraphia.filament/inverseTonemap(com.xemantic.skiagraphia.math/Float3): com.xemantic.skiagraphia.math/Float3 // com.xemantic.skiagraphia.filament/inverseTonemap|inverseTonemap(com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/inverseTonemapSRGB(com.xemantic.skiagraphia.math/Float3): com.xemantic.skiagraphia.math/Float3 // com.xemantic.skiagraphia.filament/inverseTonemapSRGB|inverseTonemapSRGB(com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/luminance(com.xemantic.skiagraphia.math/Float3): kotlin/Float // com.xemantic.skiagraphia.filament/luminance|luminance(com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/max3(com.xemantic.skiagraphia.math/Float3): kotlin/Float // com.xemantic.skiagraphia.filament/max3|max3(com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/min3(com.xemantic.skiagraphia.math/Float3): kotlin/Float // com.xemantic.skiagraphia.filament/min3|min3(com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/mulMat3x3Float3(com.xemantic.skiagraphia.math/Float4x4, com.xemantic.skiagraphia.math/Float3): com.xemantic.skiagraphia.math/Float3 // com.xemantic.skiagraphia.filament/mulMat3x3Float3|mulMat3x3Float3(com.xemantic.skiagraphia.math.Float4x4;com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/mulMat4x4Float3(com.xemantic.skiagraphia.math/Float4x4, com.xemantic.skiagraphia.math/Float3): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.filament/mulMat4x4Float3|mulMat4x4Float3(com.xemantic.skiagraphia.math.Float4x4;com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/pow4(kotlin/Float): kotlin/Float // com.xemantic.skiagraphia.filament/pow4|pow4(kotlin.Float){}[0]
+final fun com.xemantic.skiagraphia.filament/pow5(kotlin/Float): kotlin/Float // com.xemantic.skiagraphia.filament/pow5|pow5(kotlin.Float){}[0]
+final fun com.xemantic.skiagraphia.filament/saturate(com.xemantic.skiagraphia.math/Float2): com.xemantic.skiagraphia.math/Float2 // com.xemantic.skiagraphia.filament/saturate|saturate(com.xemantic.skiagraphia.math.Float2){}[0]
+final fun com.xemantic.skiagraphia.filament/saturate(com.xemantic.skiagraphia.math/Float3): com.xemantic.skiagraphia.math/Float3 // com.xemantic.skiagraphia.filament/saturate|saturate(com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/saturate(com.xemantic.skiagraphia.math/Float4): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.filament/saturate|saturate(com.xemantic.skiagraphia.math.Float4){}[0]
+final fun com.xemantic.skiagraphia.filament/saturate(kotlin/Float): kotlin/Float // com.xemantic.skiagraphia.filament/saturate|saturate(kotlin.Float){}[0]
+final fun com.xemantic.skiagraphia.filament/sq(com.xemantic.skiagraphia.math/Float2): com.xemantic.skiagraphia.math/Float2 // com.xemantic.skiagraphia.filament/sq|sq(com.xemantic.skiagraphia.math.Float2){}[0]
+final fun com.xemantic.skiagraphia.filament/sq(com.xemantic.skiagraphia.math/Float3): com.xemantic.skiagraphia.math/Float3 // com.xemantic.skiagraphia.filament/sq|sq(com.xemantic.skiagraphia.math.Float3){}[0]
+final fun com.xemantic.skiagraphia.filament/sq(com.xemantic.skiagraphia.math/Float4): com.xemantic.skiagraphia.math/Float4 // com.xemantic.skiagraphia.filament/sq|sq(com.xemantic.skiagraphia.math.Float4){}[0]
+final fun com.xemantic.skiagraphia.filament/sq(kotlin/Float): kotlin/Float // com.xemantic.skiagraphia.filament/sq|sq(kotlin.Float){}[0]
+final fun com.xemantic.skiagraphia.filament/ycbcrToRgb(kotlin/Float, com.xemantic.skiagraphia.math/Float2): com.xemantic.skiagraphia.math/Float3 // com.xemantic.skiagraphia.filament/ycbcrToRgb|ycbcrToRgb(kotlin.Float;com.xemantic.skiagraphia.math.Float2){}[0]
