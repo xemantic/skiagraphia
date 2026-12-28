@@ -52,18 +52,26 @@ internal object Annotations {
     val materialSettings = FqName("$FILAMENT.MaterialSettings")
 }
 
+/** There are only floats on the GPU, so types of both precisions have the same counterpart. */
 private val builtInTypes: Map<String, ShaderType> = mapOf(
     "kotlin.Unit" to ShaderType.Void,
     "kotlin.Boolean" to ShaderType.Bool,
     "kotlin.Int" to ShaderType.Int,
     "kotlin.Float" to ShaderType.Float,
-    "$MATH.Float2" to ShaderType.Vector(2),
-    "$MATH.Float3" to ShaderType.Vector(3),
-    "$MATH.Float4" to ShaderType.Vector(4),
-    "$MATH.Float3x3" to ShaderType.Matrix(3),
-    "$MATH.Float4x4" to ShaderType.Matrix(4),
+    "kotlin.Double" to ShaderType.Float,
     "$SHADER.Sampler2D" to ShaderType.Sampler2D
-)
+) + listOf("", "f").flatMap { precision ->
+    (2..4).map { "$MATH.Vec$it$precision" to ShaderType.Vector(it) } +
+            (3..4).map { "$MATH.Mat$it$precision" to ShaderType.Matrix(it) }
+}
+
+/** The members of these are operators and components. */
+internal val vectorAndMatrixNames: Set<String> =
+    builtInTypes.filterValues { it is ShaderType.Vector || it is ShaderType.Matrix }.keys
+
+/** Whether it is `Double`, or consists of them. */
+internal val IrType.consistsOfDoubles: Boolean
+    get() = classFqName?.asString().let { it == "kotlin.Double" || (it in vectorAndMatrixNames && !it!!.endsWith("f")) }
 
 internal fun IrType.builtInTypeOrNull(): ShaderType? =
     if (isMarkedNullable()) null else classFqName?.let { builtInTypes[it.asString()] }

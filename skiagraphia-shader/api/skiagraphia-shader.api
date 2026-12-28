@@ -7,12 +7,14 @@ public final class com/xemantic/skiagraphia/shader/FragmentDiscardedException : 
 
 public final class com/xemantic/skiagraphia/shader/FragmentFunctionsKt {
 	public static final fun discard ()Ljava/lang/Void;
-	public static final fun texture (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
-	public static final fun textureLod (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun texture (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun texture (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Vec2f;)Lcom/xemantic/skiagraphia/math/Vec4f;
+	public static final fun textureLod (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Vec2;D)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun textureLod (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Vec2f;F)Lcom/xemantic/skiagraphia/math/Vec4f;
 }
 
 public abstract interface class com/xemantic/skiagraphia/shader/FragmentShader : com/xemantic/skiagraphia/shader/GlslShader {
-	public abstract fun main (Ljava/lang/Object;)Lcom/xemantic/skiagraphia/math/Float4;
+	public abstract fun main (Ljava/lang/Object;)Lcom/xemantic/skiagraphia/math/Vec4;
 }
 
 public final class com/xemantic/skiagraphia/shader/FragmentShader$DefaultImpls {
@@ -46,12 +48,12 @@ public abstract interface annotation class com/xemantic/skiagraphia/shader/Insta
 }
 
 public abstract interface class com/xemantic/skiagraphia/shader/Sampler2D {
-	public abstract fun sample (Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
-	public fun sampleLod (Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public abstract fun sample (Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun sampleLod (Lcom/xemantic/skiagraphia/math/Vec2;D)Lcom/xemantic/skiagraphia/math/Vec4;
 }
 
 public final class com/xemantic/skiagraphia/shader/Sampler2D$DefaultImpls {
-	public static fun sampleLod (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static fun sampleLod (Lcom/xemantic/skiagraphia/shader/Sampler2D;Lcom/xemantic/skiagraphia/math/Vec2;D)Lcom/xemantic/skiagraphia/math/Vec4;
 }
 
 public abstract interface class com/xemantic/skiagraphia/shader/Shader {
@@ -68,11 +70,11 @@ public abstract interface annotation class com/xemantic/skiagraphia/shader/Unifo
 public abstract interface class com/xemantic/skiagraphia/shader/UniformBinder {
 	public abstract fun bind (Ljava/lang/String;F)V
 	public abstract fun bind (Ljava/lang/String;I)V
-	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float2;)V
-	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float3;)V
-	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float3x3;)V
-	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float4;)V
-	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Float4x4;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Mat3f;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Mat4f;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Vec2f;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Vec3f;)V
+	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/math/Vec4f;)V
 	public abstract fun bind (Ljava/lang/String;Lcom/xemantic/skiagraphia/shader/Sampler2D;)V
 	public abstract fun bind (Ljava/lang/String;Z)V
 }
@@ -81,10 +83,10 @@ public abstract interface annotation class com/xemantic/skiagraphia/shader/Verte
 }
 
 public final class com/xemantic/skiagraphia/shader/VertexOutput {
-	public fun <init> (Lcom/xemantic/skiagraphia/math/Float4;Ljava/lang/Object;F)V
-	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Float4;Ljava/lang/Object;FILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getPointSize ()F
-	public final fun getPosition ()Lcom/xemantic/skiagraphia/math/Float4;
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Ljava/lang/Object;D)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Ljava/lang/Object;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getPointSize ()D
+	public final fun getPosition ()Lcom/xemantic/skiagraphia/math/Vec4;
 	public final fun getVaryings ()Ljava/lang/Object;
 }
 

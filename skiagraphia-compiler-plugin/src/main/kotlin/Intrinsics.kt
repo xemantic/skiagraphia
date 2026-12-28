@@ -45,8 +45,7 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
             "kotlin.Float", "kotlin.Int" -> numeric(simpleName, call)
             "kotlin.Double" -> double(simpleName, call)
             "kotlin.Boolean" -> boolean(simpleName, call)
-            "$MATH.Float2", "$MATH.Float3", "$MATH.Float4", "$MATH.Float3x3", "$MATH.Float4x4" ->
-                vectorMember(simpleName, call)
+            in vectorAndMatrixNames -> vectorMember(simpleName, call)
             MATH -> library(simpleName, call)
             FILAMENT -> filament(simpleName, call)
             "kotlin.math" -> kotlinMath(simpleName, call)
@@ -131,7 +130,7 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
             val one = if (value.type == Int) IntLiteral(1) else FloatLiteral(1f)
             Binary(if (name == "inc") "+" else "-", value, one, value.type)
         }
-        "toFloat" -> call.operands().single().asFloat()
+        "toFloat", "toDouble" -> call.operands().single().asFloat()
         "toInt" -> call.operands().single().let { if (it.type == Int) it else BuiltInCall("int", listOf(it), Int) }
         "and" -> binary("&", call)
         "or" -> binary("|", call)
@@ -144,7 +143,7 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
             BuiltInCall("int", listOf(Binary(">>", BuiltInCall("uint", listOf(value), Int), count, Int)), Int)
         }
         "equals", "compareTo" -> unsupported(call, "Use an operator like == or < instead of '$name()' in a shader")
-        "toDouble", "toLong", "toShort", "toByte" -> {
+        "toLong", "toShort", "toByte" -> {
             call.shaderType()
             null
         }
@@ -173,11 +172,10 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
         )
     }
 
-    /** The only use of `Double` which makes sense in a shader is a constant converted to `Float`. */
+    /** Calculates constants the way Kotlin does, and rounds only the result. */
     private fun double(name: String, call: IrCall): Expr? {
-        if (name != "toFloat") return null
-        val value = constantDouble(call.arguments[0]!!) ?: return null
-        return FloatLiteral(value.toFloat())
+        val constant = if (name == "toFloat") call.arguments[0] else call
+        return constantDouble(constant)?.let { lowering.floatLiteral(it, call) } ?: numeric(name, call)
     }
 
     private fun constantDouble(expression: IrExpression?): Double? = when (expression) {
@@ -250,6 +248,7 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
 
     private fun library(name: String, call: IrCall): Expr? = when (name) {
         in sameInGlsl -> call.builtIn(name)
+        in conversions -> call.operands().single()
         in factories -> call.builtIn(call.shaderType().glsl)
         "plus" -> vectorOperation("+", call)
         "minus" -> vectorOperation("-", call)
@@ -455,10 +454,13 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
 
 }
 
-/** Functions of the math library which are named after the ones of GLSL and accept the same types. */
 /** They do what the constructors do, see [Intrinsics.construct]. */
-private val factories = setOf("float2", "float3", "float4", "float3x3", "float4x4")
+private val factories = vectorAndMatrixNames.map { it.substringAfterLast('.').lowercase() }.toSet()
 
+/** They only change the precision, which is always the same on the GPU. */
+private val conversions = vectorAndMatrixNames.map { "to" + it.substringAfterLast('.') }.toSet()
+
+/** Functions of the math library which are named after the ones of GLSL and accept the same types. */
 private val sameInGlsl = setOf(
     "abs", "sign", "floor", "ceil", "trunc", "fract", "mod", "min", "max", "clamp", "mix", "step", "smoothstep",
     "pow", "exp", "log", "exp2", "log2", "sqrt", "inversesqrt",

@@ -789,15 +789,21 @@ internal class ShaderLowering(
         get() = operator == IrTypeOperator.IMPLICIT_CAST && !argument.type.isMarkedNullable()
 
     private fun constant(constant: IrConst): Expr = when (val value = constant.value) {
-        is Float -> {
-            if (value.isNaN()) unsupported(constant, "GLSL does not guarantee the support for NaN, so it cannot be a constant")
-            FloatLiteral(value)
-        }
+        is Float -> floatLiteral(value.toDouble(), constant)
         is Int -> IntLiteral(value)
         is Boolean -> BoolLiteral(value)
         null -> unsupported(constant, "There is no null in a shader")
-        is Double -> unsupported(constant, "'Double' is not supported in a shader, use a Float literal: ${value.toFloat()}f")
+        is Double -> floatLiteral(value, constant)
         else -> unsupported(constant, "'${constant.type.readable}' is not supported in a shader")
+    }
+
+    fun floatLiteral(value: Double, element: IrElement): FloatLiteral {
+        if (value.isNaN()) unsupported(element, "GLSL does not guarantee the support for NaN, so it cannot be a constant")
+        val float = value.toFloat()
+        if (float.isInfinite() != value.isInfinite() || (float == 0f) != (value == 0.0)) unsupported(
+            element, "$value does not fit into a float, which is what a shader calculates with"
+        )
+        return FloatLiteral(float)
     }
 
     private fun binding(declaration: IrValueDeclaration, element: IrElement): Binding =
@@ -1180,7 +1186,6 @@ internal class ShaderLowering(
         if (type.isFunction()) unsupported(element, "A function can only be a parameter of an inline function in a shader")
         val name = type.classFqName?.asString()
         val hint = when (name) {
-            "kotlin.Double" -> ", use Float"
             "kotlin.Long", "kotlin.Short", "kotlin.Byte", "kotlin.UInt", "kotlin.ULong" -> ", use Int"
             "kotlin.Array", "kotlin.FloatArray", "kotlin.IntArray", "kotlin.collections.List" ->
                 ", there are no arrays, use vectors or a function with 'when'"

@@ -28,7 +28,7 @@ package com.xemantic.skiagraphia.filament
  * @param requires the vertex attributes. The ones which the functions called by the material need,
  *   e.g. `uv0` in case of `getUV0()`, are added automatically.
  * @param highPrecision whether to declare variables and parameters as `highp`, to have the same
- *   precision which `Float` has on the CPU. Otherwise it is up to Filament, which defaults to a
+ *   precision of 32-bit floats. Otherwise it is up to Filament, which defaults to a
  *   lower precision on mobile, faster but not enough for e.g. world positions.
  */
 @Target(AnnotationTarget.CLASS)
@@ -40,7 +40,7 @@ public annotation class MaterialSettings(
     val blending: Blending = Blending.OPAQUE,
     val postLightingBlending: PostLightingBlending = PostLightingBlending.TRANSPARENT,
     val transparency: Transparency = Transparency.DEFAULT,
-    val maskThreshold: Float = 0.4f,
+    val maskThreshold: Double = 0.4,
     val refractionMode: RefractionMode = RefractionMode.NONE,
     val refractionType: RefractionType = RefractionType.SOLID,
     val culling: Culling = Culling.BACK,
@@ -56,8 +56,8 @@ public annotation class MaterialSettings(
     val multiBounceAmbientOcclusion: Boolean = false,
     val specularAmbientOcclusion: SpecularAmbientOcclusion = SpecularAmbientOcclusion.NONE,
     val specularAntiAliasing: Boolean = false,
-    val specularAntiAliasingVariance: Float = 0.15f,
-    val specularAntiAliasingThreshold: Float = 0.2f,
+    val specularAntiAliasingVariance: Double = 0.15,
+    val specularAntiAliasingThreshold: Double = 0.2,
     val variantFilter: Array<Variant> = [],
     val flipUV: Boolean = true,
     val quality: Quality = Quality.DEFAULT,

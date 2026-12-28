@@ -24,7 +24,7 @@ class UnsupportedKotlinTest {
 
     private fun check(body: String, vararg expected: String, declarations: String = "") {
         // when
-        val errors = errorsInBody("$body\nreturn Float4(1f)", declarations)
+        val errors = errorsInBody("$body\nreturn Vec4f(1f).toVec4()", declarations)
 
         // then
         assert(errors == expected.toList())
@@ -32,7 +32,6 @@ class UnsupportedKotlinTest {
 
     @Test
     fun `should reject types without a counterpart`() {
-        check("val a = 1.0", "1:1 'Double' is not supported in a shader, use Float")
         check("val a = 1L", "1:1 'Long' is not supported in a shader, use Int")
         check("val a = \"a\"", "1:1 'String' is not supported in a shader")
         check(
@@ -128,7 +127,7 @@ class UnsupportedKotlinTest {
                 "1:9 'later' is delegated, which is not supported in a shader"
             )
         )
-        check("lateinit var a: Float3x3", "1:10 'lateinit' is not supported in a shader")
+        check("lateinit var a: Mat3f", "1:10 'lateinit' is not supported in a shader")
     }
 
     @Test
@@ -210,14 +209,14 @@ class UnsupportedKotlinTest {
     fun `should report all the errors at once and none of their consequences`() {
         check(
             """
-            val a = 1.0
-            val c = a * 2.0
-            if (c > 1.0) { val s = "text" }
+            val a = 1L
+            val c = a * 2L
+            if (c > 1L) { val s = "text" }
             val l = 1L
             """.trimIndent(),
-            "1:1 'Double' is not supported in a shader, use Float",
-            "2:1 'Double' is not supported in a shader, use Float",
-            "3:16 'String' is not supported in a shader",
+            "1:1 'Long' is not supported in a shader, use Int",
+            "2:1 'Long' is not supported in a shader, use Int",
+            "3:15 'String' is not supported in a shader",
             "4:1 'Long' is not supported in a shader, use Int"
         )
     }
@@ -227,12 +226,12 @@ class UnsupportedKotlinTest {
         // when
         val errors = compile(
             """
-            class A(@Uniform val a: Double, @Uniform var c: Float, val d: Float) : FragmentShader<Unit> {
+            class A(@Uniform val a: Long, @Uniform var c: Float, val d: Float) : FragmentShader<Unit> {
                 @Uniform val e = 1f
-                override fun main(input: Unit) = Float4(d)
+                override fun main(input: Unit) = Vec4f(d).toVec4()
             }
             class B<T>(@Uniform val a: Float) : FragmentShader<Unit> {
-                override fun main(input: Unit) = Float4(a)
+                override fun main(input: Unit) = Vec4f(a).toVec4()
             }
             """.trimIndent()
         ).errors
@@ -240,10 +239,10 @@ class UnsupportedKotlinTest {
         // then
         assert(
             errors == listOf(
-                "1:18 The uniform 'a' cannot be of the type Double, use Float, Int, Boolean, a vector, a matrix or Sampler2D",
-                "1:42 The uniform 'c' has to be a val, create another instance to change it",
+                "1:18 The uniform 'a' cannot be of the type Long, use Float, Double, Int, Boolean, a vector, a matrix or Sampler2D",
+                "1:40 The uniform 'c' has to be a val, create another instance to change it",
                 "2:14 The uniform 'e' has to be declared in the primary constructor",
-                "3:45 'd' has to be annotated with @Uniform to be used in a shader",
+                "3:44 'd' has to be annotated with @Uniform to be used in a shader",
                 "5:1 The shader 'B' cannot be generic"
             )
         )
@@ -254,7 +253,7 @@ class UnsupportedKotlinTest {
         // when
         val errors = compile(
             """
-            class A : FragmentShader<Unit> { override fun main(input: Unit) = Float4(1f) }
+            class A : FragmentShader<Unit> { override fun main(input: Unit) = Vec4f(1f).toVec4() }
             fun <S : FragmentShader<Unit>> generic() = glsl<S>()
             fun version(version: GlslVersion) = glsl<A>(version)
             val abstract = glsl<FragmentShader<Unit>>()
@@ -279,7 +278,7 @@ class UnsupportedKotlinTest {
             class A(@Uniform val a: Float) : VertexShader<Unit, Unit> {
                 override fun main(input: Unit): VertexOutput<Unit> {
                     clip(a)
-                    return VertexOutput(Float4(1f), Unit)
+                    return VertexOutput(Vec4(1.0), Unit)
                 }
             }
             fun clip(a: Float) { if (a < 0f) discard() }

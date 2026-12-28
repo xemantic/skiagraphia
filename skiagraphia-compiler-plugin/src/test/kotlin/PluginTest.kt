@@ -31,7 +31,7 @@ class PluginTest {
         // given
         val compilation = compile(
             """
-            class Red : FragmentShader<Unit> { override fun main(input: Unit) = Float4(1f, 0f, 0f, 1f) }
+            class Red : FragmentShader<Unit> { override fun main(input: Unit) = Vec4f(1f, 0f, 0f, 1f).toVec4() }
             object Materials {
                 class Flat : UnlitMaterial { override fun MaterialFragment.material() = UnlitInputs() }
             }
@@ -54,25 +54,25 @@ class PluginTest {
             """
             class Subject(
                 @Uniform val time: Float, @Uniform val input: Int, @Uniform val isOn: Boolean,
-                @Uniform val a: Float2, @Uniform val c: Float3, @Uniform val d: Float4,
-                @Uniform val e: Float3x3, @Uniform val f: Float4x4, @Uniform val g: Sampler2D
-            ) : FragmentShader<Unit> { override fun main(input: Unit) = Float4(time) }
+                @Uniform val a: Vec2f, @Uniform val c: Vec3f, @Uniform val d: Vec4f,
+                @Uniform val e: Mat3f, @Uniform val f: Mat4f, @Uniform val g: Sampler2D
+            ) : FragmentShader<Unit> { override fun main(input: Unit) = Vec4f(time).toVec4() }
 
             fun result(): List<String> {
                 val bound = mutableListOf<String>()
                 val shader = Subject(
-                    1f, 2, true, Float2(1f), Float3(2f), Float4(3f), Float3x3(4f), Float4x4(5f), { Float4(6f) }
+                    1f, 2, true, Vec2f(1f), Vec3f(2f), Vec4f(3f), Mat3f(4f), Mat4f(5f), { Vec4(6.0) }
                 )
                 val generic: Shader = shader
                 generic.bindUniforms(object : UniformBinder {
                     override fun bind(name: String, value: Float) { bound += name + (value == shader.time) }
                     override fun bind(name: String, value: Int) { bound += name + (value == shader.input) }
                     override fun bind(name: String, value: Boolean) { bound += name + (value == shader.isOn) }
-                    override fun bind(name: String, value: Float2) { bound += name + (value == shader.a) }
-                    override fun bind(name: String, value: Float3) { bound += name + (value == shader.c) }
-                    override fun bind(name: String, value: Float4) { bound += name + (value == shader.d) }
-                    override fun bind(name: String, value: Float3x3) { bound += name + (value == shader.e) }
-                    override fun bind(name: String, value: Float4x4) { bound += name + (value == shader.f) }
+                    override fun bind(name: String, value: Vec2f) { bound += name + (value == shader.a) }
+                    override fun bind(name: String, value: Vec3f) { bound += name + (value == shader.c) }
+                    override fun bind(name: String, value: Vec4f) { bound += name + (value == shader.d) }
+                    override fun bind(name: String, value: Mat3f) { bound += name + (value == shader.e) }
+                    override fun bind(name: String, value: Mat4f) { bound += name + (value == shader.f) }
                     override fun bind(name: String, value: Sampler2D) { bound += name + (value === shader.g) }
                 })
                 return bound
@@ -97,7 +97,7 @@ class PluginTest {
         val compilation = compile(
             """
             class Subject(@Uniform val time: Float) : FragmentShader<Unit> {
-                override fun main(input: Unit) = Float4(time)
+                override fun main(input: Unit) = Vec4f(time).toVec4()
                 override fun bindUniforms(binder: UniformBinder) { calls++ }
                 var calls = 0
             }
@@ -127,9 +127,9 @@ class PluginTest {
         val compilation = compile(
             """
             class Subject(@Uniform val scale: Float) : FragmentShader<Unit> {
-                override fun main(input: Unit) = Float4(sq(scale), 0f, 0f, 1f)
+                override fun main(input: Unit) = Vec4f(sq(scale), 0f, 0f, 1f).toVec4()
             }
-            fun result() = Subject(3f).main(Unit) == Float4(9f, 0f, 0f, 1f)
+            fun result() = Subject(3f).main(Unit) == Vec4(9.0, 0.0, 0.0, 1.0)
             """.trimIndent()
         )
 
@@ -145,8 +145,8 @@ class PluginTest {
         // when
         val compilation = compile(
             """
-            class Right : FragmentShader<Unit> { override fun main(input: Unit) = Float4(1f) }
-            class Wrong : FragmentShader<Unit> { override fun main(input: Unit) = Float4(1.0.toString().length.toFloat()) }
+            class Right : FragmentShader<Unit> { override fun main(input: Unit) = Vec4f(1f).toVec4() }
+            class Wrong : FragmentShader<Unit> { override fun main(input: Unit) = Vec4f(1.0.toString().length.toFloat()).toVec4() }
             """.trimIndent()
         )
 

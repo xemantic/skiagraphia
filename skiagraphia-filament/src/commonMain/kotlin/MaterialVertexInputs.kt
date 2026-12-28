@@ -16,31 +16,31 @@
 
 package com.xemantic.skiagraphia.filament
 
-import com.xemantic.skiagraphia.math.Float2
-import com.xemantic.skiagraphia.math.Float3
-import com.xemantic.skiagraphia.math.Float4
-import com.xemantic.skiagraphia.math.Float4x4
+import com.xemantic.skiagraphia.math.Mat4
+import com.xemantic.skiagraphia.math.Vec2
+import com.xemantic.skiagraphia.math.Vec3
+import com.xemantic.skiagraphia.math.Vec4
 
 /** The attributes of a vertex, see [Material.materialVertex]. */
 public class MaterialVertexInputs(
-    public val color: Float4 = Float4(1f),
-    public val uv0: Float2 = Float2(0f),
-    public val uv1: Float2 = Float2(0f),
-    public val worldNormal: Float3 = Float3(0f, 0f, 1f),
+    public val color: Vec4 = Vec4(1.0),
+    public val uv0: Vec2 = Vec2(0.0),
+    public val uv1: Vec2 = Vec2(0.0),
+    public val worldNormal: Vec3 = Vec3(0.0, 0.0, 1.0),
     /** Relative to the camera, see [MaterialContext.getUserWorldFromWorldMatrix]. */
-    public val worldPosition: Float4 = Float4(0f, 0f, 0f, 1f),
+    public val worldPosition: Vec4 = Vec4(0.0, 0.0, 0.0, 1.0),
     /** Available only with [VertexDomain.DEVICE]. */
-    public val clipSpaceTransform: Float4x4 = Float4x4(1f)
+    public val clipSpaceTransform: Mat4 = Mat4(1.0)
 ) {
 
     /** Returns the inputs with the given ones replaced. */
     public fun copy(
-        color: Float4 = this.color,
-        uv0: Float2 = this.uv0,
-        uv1: Float2 = this.uv1,
-        worldNormal: Float3 = this.worldNormal,
-        worldPosition: Float4 = this.worldPosition,
-        clipSpaceTransform: Float4x4 = this.clipSpaceTransform
+        color: Vec4 = this.color,
+        uv0: Vec2 = this.uv0,
+        uv1: Vec2 = this.uv1,
+        worldNormal: Vec3 = this.worldNormal,
+        worldPosition: Vec4 = this.worldPosition,
+        clipSpaceTransform: Mat4 = this.clipSpaceTransform
     ): MaterialVertexInputs = MaterialVertexInputs(
         color, uv0, uv1, worldNormal, worldPosition, clipSpaceTransform
     )

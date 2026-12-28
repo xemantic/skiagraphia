@@ -16,7 +16,7 @@
 
 package com.xemantic.skiagraphia.filament
 
-import com.xemantic.skiagraphia.math.Float3
+import com.xemantic.skiagraphia.math.Vec3
 import com.xemantic.skiagraphia.shader.Shader
 
 /**
@@ -34,13 +34,13 @@ import com.xemantic.skiagraphia.shader.Shader
  * ```
  * @MaterialSettings(culling = Culling.NONE)
  * class Gold(
- *     @Uniform val roughness: Float
+ *     @Uniform val roughness: Double
  * ) : LitMaterial {
  *
  *     override fun MaterialFragment.material() = LitInputs(
- *         baseColor = Float4(1f, 0.71f, 0.29f, 1f),
- *         metallic = 1f,
- *         roughness = mix(roughness, 1f, getUV0().y)
+ *         baseColor = Vec4(1.0, 0.71, 0.29, 1.0),
+ *         metallic = 1.0,
+ *         roughness = mix(roughness, 1.0, getUV0().y)
  *     )
  *
  * }
@@ -78,10 +78,10 @@ public sealed interface SurfaceMaterial<out I : MaterialInputs> : Material<I> {
      * which depends on it, like [MaterialFragment.getNdotV], can be called. That is why
      * these functions are missing in [SurfaceFragment].
      */
-    public fun SurfaceFragment.normal(): Float3 = Float3(0f, 0f, 1f)
+    public fun SurfaceFragment.normal(): Vec3 = Vec3(0.0, 0.0, 1.0)
 
     /** Returns the average unoccluded direction in the tangent space. */
-    public fun SurfaceFragment.bentNormal(): Float3 = Float3(0f, 0f, 1f)
+    public fun SurfaceFragment.bentNormal(): Vec3 = Vec3(0.0, 0.0, 1.0)
 
 }
 
@@ -92,7 +92,7 @@ public sealed interface CoatedMaterial<out I : MaterialInputs> : SurfaceMaterial
      * Returns the normal of the clear coat layer in the tangent space. When it is overridden, the
      * inputs have to include `clearCoat` or `clearCoatRoughness`.
      */
-    public fun SurfaceFragment.clearCoatNormal(): Float3 = Float3(0f, 0f, 1f)
+    public fun SurfaceFragment.clearCoatNormal(): Vec3 = Vec3(0.0, 0.0, 1.0)
 
 }
 

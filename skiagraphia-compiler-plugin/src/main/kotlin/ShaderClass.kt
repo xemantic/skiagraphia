@@ -78,7 +78,7 @@ internal class ShaderClass(
                     type == null || type == ShaderType.Void -> error(
                         property,
                         "The uniform '${property.name}' cannot be of the type ${property.backingField!!.type.readable}," +
-                                " use Float, Int, Boolean, a vector, a matrix or Sampler2D"
+                                " use Float, Double, Int, Boolean, a vector, a matrix or Sampler2D"
                     )
                     else -> uniforms[property] = Uniform(Name(property.name.asString()), type)
                 }

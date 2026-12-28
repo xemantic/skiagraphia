@@ -16,7 +16,7 @@
 
 package com.xemantic.skiagraphia.shader
 
-import com.xemantic.skiagraphia.math.Float4
+import com.xemantic.skiagraphia.math.Vec4
 
 /** A shader which [glsl] can translate, either a [VertexShader] or a [FragmentShader]. */
 public sealed interface GlslShader : Shader
@@ -26,13 +26,13 @@ public sealed interface GlslShader : Shader
  *
  * ```
  * class Copper(
- *     @Uniform val baseColor: Float3
+ *     @Uniform val baseColor: Vec3
  * ) : FragmentShader<Copper.Varyings> {
  *
- *     class Varyings(val normal: Float3)
+ *     class Varyings(val normal: Vec3)
  *
- *     override fun main(input: Varyings): Float4 =
- *         Float4(baseColor * max(normalize(input.normal).y, 0f), 1f)
+ *     override fun main(input: Varyings): Vec4 =
+ *         Vec4(baseColor * max(normalize(input.normal).y, 0.0), 1.0)
  *
  * }
  *
@@ -44,7 +44,7 @@ public sealed interface GlslShader : Shader
  */
 public interface FragmentShader<in V> : GlslShader {
 
-    public fun main(input: V): Float4
+    public fun main(input: V): Vec4
 
 }
 
@@ -71,21 +71,21 @@ public interface VertexShader<in A, V> : GlslShader {
  * @param pointSize the size in pixels, needed only when points are drawn.
  */
 public class VertexOutput<out V>(
-    public val position: Float4,
+    public val position: Vec4,
     public val varyings: V,
-    public val pointSize: Float = 1f
+    public val pointSize: Double = 1.0
 )
 
 /**
- * Marks a `Float4` property of the varyings as the window coordinates of the fragment
+ * Marks a `Vec4` or `Vec4f` property of the varyings as the window coordinates of the fragment
  * (`gl_FragCoord`) instead of an interpolated value.
  *
  * The property needs a default value, because it is not up to a vertex shader to provide it:
  *
  * ```
  * class Varyings(
- *     val uv: Float2,
- *     @FragCoord val fragCoord: Float4 = Float4(0f)
+ *     val uv: Vec2,
+ *     @FragCoord val fragCoord: Vec4 = Vec4(0.0)
  * )
  * ```
  */

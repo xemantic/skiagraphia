@@ -22,11 +22,19 @@ import com.xemantic.skiagraphia.filament.LitInputs
 import com.xemantic.skiagraphia.filament.LitMaterial
 import com.xemantic.skiagraphia.filament.MaterialFragment
 import com.xemantic.skiagraphia.filament.filamentMaterial
-import com.xemantic.skiagraphia.math.Float2
-import com.xemantic.skiagraphia.math.Float3
-import com.xemantic.skiagraphia.math.Float3x3
-import com.xemantic.skiagraphia.math.Float4
-import com.xemantic.skiagraphia.math.Float4x4
+import com.xemantic.skiagraphia.math.Mat3f
+import com.xemantic.skiagraphia.math.Mat4
+import com.xemantic.skiagraphia.math.Mat4f
+import com.xemantic.skiagraphia.math.Vec2
+import com.xemantic.skiagraphia.math.Vec2f
+import com.xemantic.skiagraphia.math.Vec3
+import com.xemantic.skiagraphia.math.Vec3f
+import com.xemantic.skiagraphia.math.Vec4
+import com.xemantic.skiagraphia.math.Vec4f
+import com.xemantic.skiagraphia.math.rgb
+import com.xemantic.skiagraphia.math.times
+import com.xemantic.skiagraphia.math.toVec4
+import com.xemantic.skiagraphia.math.vec4f
 import com.xemantic.skiagraphia.shader.FragmentShader
 import com.xemantic.skiagraphia.shader.GlslVersion
 import com.xemantic.skiagraphia.shader.Sampler2D
@@ -42,16 +50,16 @@ import kotlin.test.Test
 /** Shows that the compiler plugin works in every backend of the compiler. */
 class CompiledShaderTest {
 
-    class Attributes(val position: Float3, val uv: Float2)
+    class Attributes(val position: Vec3, val uv: Vec2)
 
-    class Varyings(val uv: Float2)
+    class Varyings(val uv: Vec2)
 
     class Quad(
-        @Uniform val transform: Float4x4
+        @Uniform val transform: Mat4
     ) : VertexShader<Attributes, Varyings> {
 
         override fun main(input: Attributes) = VertexOutput(
-            position = transform * Float4(input.position, 1f),
+            position = transform * Vec4(input.position, 1.0),
             varyings = Varyings(input.uv)
         )
 
@@ -59,22 +67,101 @@ class CompiledShaderTest {
 
     class Vignette(
         @Uniform val image: Sampler2D,
-        @Uniform val strength: Float
+        @Uniform val strength: Double
     ) : FragmentShader<Varyings> {
 
-        override fun main(input: Varyings): Float4 {
+        override fun main(input: Varyings): Vec4 {
             var color = texture(image, input.uv)
             for (i in 0..<2) color *= fade(input.uv.x)
             return color
         }
 
-        private fun fade(x: Float) = 1f - strength * sqrt(x)
+        private fun fade(x: Double) = 1.0 - strength * sqrt(x)
 
     }
 
-    class Rim(@Uniform val color: Float3) : LitMaterial {
+    class Rim(@Uniform val color: Vec3) : LitMaterial {
         override fun MaterialFragment.material() =
-            LitInputs(baseColor = Float4(color * (1f - getNdotV()), 1f))
+            LitInputs(baseColor = Vec4(color * (1.0 - getNdotV()), 1.0))
+    }
+
+    class FloatVaryings(val uv: Vec2f)
+
+    class FloatVignette(
+        @Uniform val image: Sampler2D,
+        @Uniform val strength: Float,
+        @Uniform val tint: Vec3f
+    ) : FragmentShader<FloatVaryings> {
+
+        override fun main(input: FloatVaryings): Vec4 {
+            var color = texture(image, input.uv).rgb * tint
+            for (i in 0..<2) color *= 1f - strength * sqrt(input.uv.x)
+            return vec4f(color, 1f).toVec4()
+        }
+
+    }
+
+    @Test
+    fun `should translate floats`() {
+        // when
+        val glsl = glsl<FloatVignette>(GlslVersion.CORE_330)
+
+        // then
+        glsl sameAs """
+            #version 330 core
+
+            uniform highp sampler2D image;
+            uniform float strength;
+            uniform vec3 tint;
+
+            in vec2 v_uv;
+
+            layout(location = 0) out vec4 fragColor;
+
+            void main() {
+                vec3 color = texture(image, v_uv).rgb * tint;
+                for (int i = 0; i < 2; i++) {
+                    color *= 1.0 - strength * sqrt(v_uv.x);
+                }
+                fragColor = vec4(color, 1.0);
+            }
+
+        """.trimIndent()
+    }
+
+    @Test
+    fun `should run a shader using floats on the CPU`() {
+        // given
+        val shader = FloatVignette(image = { uv -> Vec4(uv, 0.0, 1.0) }, strength = 0.5f, tint = Vec3f(1f, 0.5f, 1f))
+
+        // when
+        val color = shader.main(FloatVaryings(uv = Vec2f(0.25f, 1f)))
+
+        // then
+        assert(color == Vec4(0.140625, 0.28125, 0.0, 1.0))
+    }
+
+    @Test
+    fun `should bind floats`() {
+        // given
+        val shader = FloatVignette(image = { Vec4(1.0) }, strength = 0.5f, tint = Vec3f(1f, 0.5f, 0.25f))
+        val bound = mutableMapOf<String, Any>()
+
+        // when
+        shader.bindUniforms(object : UniformBinder {
+            override fun bind(name: String, value: Float) { bound[name] = value }
+            override fun bind(name: String, value: Int) = Unit
+            override fun bind(name: String, value: Boolean) = Unit
+            override fun bind(name: String, value: Vec2f) = Unit
+            override fun bind(name: String, value: Vec3f) { bound[name] = value }
+            override fun bind(name: String, value: Vec4f) = Unit
+            override fun bind(name: String, value: Mat3f) = Unit
+            override fun bind(name: String, value: Mat4f) = Unit
+            override fun bind(name: String, value: Sampler2D) = Unit
+        })
+
+        // then
+        assert(bound == mapOf<String, Any>("strength" to 0.5f, "tint" to Vec3f(1f, 0.5f, 0.25f)))
     }
 
     @Test
@@ -153,20 +240,20 @@ class CompiledShaderTest {
     @Test
     fun `should run the same shader on the CPU`() {
         // given
-        val shader = Vignette(image = { uv -> Float4(uv, 0f, 1f) }, strength = 0.5f)
+        val shader = Vignette(image = { uv -> Vec4(uv, 0.0, 1.0) }, strength = 0.5)
 
         // when
-        val color = shader.main(Varyings(uv = Float2(0.25f, 1f)))
+        val color = shader.main(Varyings(uv = Vec2(0.25, 1.0)))
 
         // then
-        assert(color == Float4(0.140625f, 0.5625f, 0f, 0.5625f))
+        assert(color == Vec4(0.140625, 0.5625, 0.0, 0.5625))
     }
 
     @Test
     fun `should bind uniforms`() {
         // given
-        val image = Sampler2D { Float4(1f) }
-        val shader = Vignette(image, strength = 0.5f)
+        val image = Sampler2D { Vec4(1.0) }
+        val shader = Vignette(image, strength = 0.5)
         val bound = mutableMapOf<String, Any>()
 
         // when
@@ -174,11 +261,11 @@ class CompiledShaderTest {
             override fun bind(name: String, value: Float) { bound[name] = value }
             override fun bind(name: String, value: Int) = Unit
             override fun bind(name: String, value: Boolean) = Unit
-            override fun bind(name: String, value: Float2) = Unit
-            override fun bind(name: String, value: Float3) = Unit
-            override fun bind(name: String, value: Float4) = Unit
-            override fun bind(name: String, value: Float3x3) = Unit
-            override fun bind(name: String, value: Float4x4) = Unit
+            override fun bind(name: String, value: Vec2f) = Unit
+            override fun bind(name: String, value: Vec3f) = Unit
+            override fun bind(name: String, value: Vec4f) = Unit
+            override fun bind(name: String, value: Mat3f) = Unit
+            override fun bind(name: String, value: Mat4f) = Unit
             override fun bind(name: String, value: Sampler2D) { bound[name] = value }
         })
 

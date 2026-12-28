@@ -89,3 +89,17 @@ add the following to your `settings.json`:
 ```
 
 Alternatively toggle it for the current file with `Alt`+`Z` (`Option`+`Z` on macOS).
+
+## Benchmarks
+
+The `skiagraphia-benchmarks` module compares the vector functions with the same calculations on scalars.
+It is not published.
+
+```shell
+./gradlew :skiagraphia-benchmarks:jvmBenchmark
+./gradlew :skiagraphia-benchmarks:linuxX64Benchmark
+./gradlew :skiagraphia-benchmarks:jsBenchmark
+./gradlew :skiagraphia-benchmarks:wasmJsBenchmark
+```
+
+Run them one at a time on an idle machine, otherwise they distort each other's results.

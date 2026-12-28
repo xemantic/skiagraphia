@@ -93,7 +93,8 @@ internal fun compile(source: String): Compilation {
             pluginOptions = arrayOf("plugin:com.xemantic.skiagraphia:outputDirectory=${output.path}")
         }
         parseCommandLineArguments(
-            listOf("-Xfull-value-classes"), arguments
+            // the inline functions of the math library do not fit into older bytecode
+            listOf("-Xfull-value-classes", "-jvm-target", "17"), arguments
         )
         val exitCode = compiler.exec(collector, Services.EMPTY, arguments)
         if (exitCode != ExitCode.OK && errors.isEmpty()) error("The compiler failed: $exitCode")
@@ -145,11 +146,11 @@ internal fun errorsInBody(body: String, declarations: String = ""): List<String>
 private fun fragmentShader(body: String, declarations: String) =
     // the body starts at the second line
     "class Subject(@Uniform val i: Int, @Uniform val x: Float, @Uniform val b: Boolean," +
-            " @Uniform val v: Float3, @Uniform val m: Float4x4) : FragmentShader<Unit> {" +
-            " override fun main(input: Unit): Float4 {\n${body.trimIndent()}\n}\n}\n${declarations.trimIndent()}"
+            " @Uniform val v: Vec3f, @Uniform val m: Mat4f) : FragmentShader<Unit> {" +
+            " override fun main(input: Unit): Vec4 {\n${body.trimIndent()}\n}\n}\n${declarations.trimIndent()}"
 
 /** Translates an [expression] using the same uniforms as [translateBody]. */
 internal fun translateExpression(expression: String): String =
-    translateBody("val result = $expression\nreturn Float4(1f)")
+    translateBody("val result = $expression\nreturn Vec4f(1f).toVec4()")
         .substringAfter(" result = ")
         .substringBefore(";\n")

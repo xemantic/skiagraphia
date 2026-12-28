@@ -40,7 +40,7 @@ class StatementTest {
             a++
             var c: Float
             c = a
-            return Float4(c)
+            return Vec4f(c).toVec4()
             """
         )
 
@@ -64,7 +64,7 @@ class StatementTest {
             """
             val a = if (b) 1f else 2f
             val c = if (b) { val t = x * 2f; t * t } else 0f
-            return Float4(a + c)
+            return Vec4f(a + c).toVec4()
             """
         )
 
@@ -86,7 +86,7 @@ class StatementTest {
     fun `should not use the ternary operator for structures`() {
         // given WebGL rejects it, although it is correct in GLSL ES 3.00
         val declarations = """
-            class Hit(val point: Float3, val distance: Float)
+            class Hit(val point: Vec3f, val distance: Float)
             fun nearest(isFirst: Boolean, first: Hit, second: Hit): Hit = if (isFirst) first else second
         """
 
@@ -95,7 +95,7 @@ class StatementTest {
             """
             val hit = Hit(v, x)
             val local = if (b) hit else Hit(v, 1f)
-            return Float4(nearest(b, hit, local).point, 1f)
+            return Vec4f(nearest(b, hit, local).point, 1f).toVec4()
             """,
             declarations
         )
@@ -116,8 +116,8 @@ class StatementTest {
                 else -> 4f
             }
             return when (i % 2 == 0) {
-                true -> Float4(a)
-                false -> Float4(-a)
+                true -> Vec4f(a).toVec4()
+                false -> Vec4f(-a).toVec4()
             }
             """
         )
@@ -149,7 +149,7 @@ class StatementTest {
                 x > 1f -> a = 1f
                 b -> a += 2f
             }
-            return Float4(a)
+            return Vec4f(a).toVec4()
             """
         )
 
@@ -170,9 +170,9 @@ class StatementTest {
         // when
         val glsl = translateStatements(
             """
-            if (b) return Float4(1f)
-            val a = if (x > 1f) x else return Float4(0f)
-            return Float4(a)
+            if (b) return Vec4f(1f).toVec4()
+            val a = if (x > 1f) x else return Vec4f(0f).toVec4()
+            return Vec4f(a).toVec4()
             """
         )
 
@@ -205,7 +205,7 @@ class StatementTest {
             for (k in 3 downTo 0) s += k
             for (k in 0..9 step 3) s += k
             for (k in 9 downTo 0 step 2) s += k
-            return Float4(s.toFloat())
+            return Vec4f(s.toFloat()).toVec4()
             """
         )
 
@@ -241,7 +241,7 @@ class StatementTest {
             """
             var n = i
             for (k in 0..<n) n++
-            return Float4(n.toFloat())
+            return Vec4f(n.toFloat()).toVec4()
             """
         )
 
@@ -267,7 +267,7 @@ class StatementTest {
                 s += k
                 if (s > x) break
             }
-            return Float4(s)
+            return Vec4f(s).toVec4()
             """
         )
 
@@ -297,7 +297,7 @@ class StatementTest {
             while (a++ < 5) { }
             do a -= 1 while (a > 3)
             do { val c = a * 2; a = c - 9 } while (c > 3)
-            return Float4(a.toFloat())
+            return Vec4f(a.toFloat()).toVec4()
             """
         )
 
@@ -339,7 +339,7 @@ class StatementTest {
             val a = v.let { it * 2f }.run { x + y }
             val c = with(v) { x * z }
             val d = sin(x).also { s += it }
-            return Float4(s, a, c, d)
+            return Vec4f(s, a, c, d).toVec4()
             """
         )
 
@@ -372,7 +372,7 @@ class StatementTest {
             """
             var a = x
             val c = a.let { a = 2f; it }
-            return Float4(a, c, 0f, 0f)
+            return Vec4f(a, c, 0f, 0f).toVec4()
             """
         )
 
@@ -392,7 +392,7 @@ class StatementTest {
         val glsl = translateStatements(
             """
             val s = accumulate(4) { k -> v[k % 3] * k }
-            return Float4(s)
+            return Vec4f(s).toVec4()
             """,
             """
             inline fun accumulate(count: Int, term: (Int) -> Float): Float {
@@ -420,7 +420,7 @@ class StatementTest {
         val glsl = translateStatements(
             """
             if (x < 0.5f) discard()
-            return Float4(x)
+            return Vec4f(x).toVec4()
             """
         )
 
@@ -439,7 +439,7 @@ class StatementTest {
         val glsl = translateStatements(
             """
             val a = if (b) x else discard()
-            return Float4(a)
+            return Vec4f(a).toVec4()
             """
         )
 
@@ -459,7 +459,7 @@ class StatementTest {
     fun `should not move a call which may discard the fragment`() {
         // when
         val glsl = translateStatements(
-            "return Float4(if (b) opaque(x) else 1f)",
+            "return Vec4f(if (b) opaque(x) else 1f).toVec4()",
             "fun opaque(a: Float): Float { if (a == 0f) discard(); return a }"
         )
 

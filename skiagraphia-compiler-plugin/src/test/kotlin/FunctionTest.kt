@@ -25,7 +25,7 @@ class FunctionTest {
     fun `should emit functions once and before they are called`() {
         // when
         val glsl = translateBody(
-            "return Float4(outer(x) + inner(x) + outer(2f))",
+            "return Vec4f(outer(x) + inner(x) + outer(2f)).toVec4()",
             """
             fun outer(a: Float) = inner(a) * 2f
             fun inner(a: Float) = a + 1f
@@ -54,9 +54,9 @@ class FunctionTest {
     fun `should tell overloads apart`() {
         // when
         val glsl = translateBody(
-            "return Float4(luma(v) + luma(x) + luma(i))",
+            "return Vec4f(luma(v) + luma(x) + luma(i)).toVec4()",
             """
-            fun luma(c: Float3) = c.x
+            fun luma(c: Vec3f) = c.x
             fun luma(c: Float) = c
             fun luma(c: Int) = c * 1f
             """
@@ -87,10 +87,10 @@ class FunctionTest {
     fun `should pass receivers as the first parameter`() {
         // when
         val glsl = translateBody(
-            "return Float4(v.desaturated(0.5f) * v.brightness, 1f)",
+            "return Vec4f(v.desaturated(0.5f) * v.brightness, 1f).toVec4()",
             """
-            private fun Float3.desaturated(amount: Float) = mix(this, Float3(brightness), amount)
-            private val Float3.brightness get() = (r + g + b) / 3f
+            private fun Vec3f.desaturated(amount: Float) = mix(this, Vec3f(brightness), amount)
+            private val Vec3f.brightness get() = (r + g + b) / 3f
             """
         )
 
@@ -115,7 +115,7 @@ class FunctionTest {
     fun `should pass default and named arguments`() {
         // when
         val glsl = translateBody(
-            "return Float4(area(2f), area(height = 3f, width = x), area(x, scale = sin(x)), area(sin(x)))",
+            "return Vec4f(area(2f), area(height = 3f, width = x), area(x, scale = sin(x)), area(sin(x))).toVec4()",
             "fun area(width: Float, height: Float = width * 2f, scale: Float = 1f) = width * height * scale"
         )
 
@@ -137,7 +137,7 @@ class FunctionTest {
     fun `should translate functions without a result`() {
         // when
         val glsl = translateBody(
-            "clip(x)\nreturn Float4(1f)",
+            "clip(x)\nreturn Vec4f(1f).toVec4()",
             """
             fun clip(a: Float) {
                 if (a > 1f) return
@@ -168,7 +168,7 @@ class FunctionTest {
     @Test
     fun `should translate local functions which capture nothing`() {
         // when
-        val glsl = translateBody("fun half(a: Float) = a / 2f\nreturn Float4(half(x))")
+        val glsl = translateBody("fun half(a: Float) = a / 2f\nreturn Vec4f(half(x)).toVec4()")
 
         // then
         glsl sameAs """
@@ -191,10 +191,10 @@ class FunctionTest {
             val ray = Ray(origin = v, direction = normalize(v))
             val moved = ray.copy(origin = ray.at(x))
             val (origin, direction) = moved
-            return Float4(origin + direction, Hit(ray, 1f).ray.origin.x)
+            return Vec4f(origin + direction, Hit(ray, 1f).ray.origin.x).toVec4()
             """,
             """
-            data class Ray(val origin: Float3, val direction: Float3) {
+            data class Ray(val origin: Vec3f, val direction: Vec3f) {
                 fun at(distance: Float) = origin + direction * distance
             }
             class Hit(val ray: Ray, val distance: Float)
@@ -237,8 +237,8 @@ class FunctionTest {
             interface Fog { val density: Float; fun fog(d: Float) = exp(-d * density) }
             object Tone { fun map(c: Float) = c / (1f + c) }
             class Subject(@Uniform override val density: Float) : FragmentShader<Unit>, Fog {
-                override fun main(input: Unit) = Float4(Tone.map(fog(2f)) + tint)
-                companion object { val tint = Float3(0.5f).x }
+                override fun main(input: Unit) = Vec4f(Tone.map(fog(2f)) + tint).toVec4()
+                companion object { val tint = Vec3f(0.5f).x }
             }
             """.trimIndent()
         ).substringAfter("out vec4 fragColor;\n\n")

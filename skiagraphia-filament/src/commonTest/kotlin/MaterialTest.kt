@@ -17,9 +17,9 @@
 package com.xemantic.skiagraphia.filament
 
 import com.xemantic.kotlin.test.assert
-import com.xemantic.skiagraphia.math.Float2
-import com.xemantic.skiagraphia.math.Float3
-import com.xemantic.skiagraphia.math.Float4
+import com.xemantic.skiagraphia.math.Vec2
+import com.xemantic.skiagraphia.math.Vec3
+import com.xemantic.skiagraphia.math.Vec4
 import com.xemantic.skiagraphia.math.mix
 import com.xemantic.skiagraphia.shader.Uniform
 import kotlin.test.Test
@@ -29,19 +29,19 @@ import kotlin.test.assertFailsWith
 class MaterialTest {
 
     class Gold(
-        @Uniform val smoothest: Float
+        @Uniform val smoothest: Double
     ) : LitMaterial {
 
         override fun MaterialFragment.material() = LitInputs(
-            baseColor = Float4(1f, 0.75f, 0.25f, 1f),
-            metallic = 1f,
-            roughness = mix(smoothest, 1f, getUV0().y * getNdotV())
+            baseColor = Vec4(1.0, 0.75, 0.25, 1.0),
+            metallic = 1.0,
+            roughness = mix(smoothest, 1.0, getUV0().y * getNdotV())
         )
 
         override fun MaterialVertex.materialVertex(
             inputs: MaterialVertexInputs
         ) = inputs.copy(
-            worldPosition = inputs.worldPosition + Float4(0f, getUserTime().x, 0f, 0f)
+            worldPosition = inputs.worldPosition + Vec4(0.0, getUserTime().x, 0.0, 0.0)
         )
 
     }
@@ -49,44 +49,44 @@ class MaterialTest {
     @Test
     fun `should run material on the CPU using only the functions it calls`() {
         // given
-        val gold = Gold(smoothest = 0.5f)
+        val gold = Gold(smoothest = 0.5)
         val fragment = object : MaterialFragment {
-            override fun getUV0() = Float2(0f, 1f)
-            override fun getWorldGeometricNormalVector() = Float3(0f, 0f, 1f)
-            override fun getWorldViewVector() = Float3(0f, 0.75f, 0.5f)
+            override fun getUV0() = Vec2(0.0, 1.0)
+            override fun getWorldGeometricNormalVector() = Vec3(0.0, 0.0, 1.0)
+            override fun getWorldViewVector() = Vec3(0.0, 0.75, 0.5)
         }
 
         // when
         val inputs = with(gold) { fragment.material() }
 
         // then
-        assert(inputs.metallic == 1f)
-        assert(inputs.roughness == 0.75f)
-        assert(inputs.reflectance == 0.5f)
+        assert(inputs.metallic == 1.0)
+        assert(inputs.roughness == 0.75)
+        assert(inputs.reflectance == 0.5)
     }
 
     @Test
     fun `should run material vertex function on the CPU`() {
         // given
-        val gold = Gold(smoothest = 0.5f)
+        val gold = Gold(smoothest = 0.5)
         val vertex = object : MaterialVertex {
-            override fun getUserTime() = Float4(2f, 0f, 0f, 0f)
+            override fun getUserTime() = Vec4(2.0, 0.0, 0.0, 0.0)
         }
 
         // when
         val inputs = with(gold) {
-            vertex.materialVertex(MaterialVertexInputs(uv0 = Float2(0.5f)))
+            vertex.materialVertex(MaterialVertexInputs(uv0 = Vec2(0.5)))
         }
 
         // then
-        assert(inputs.worldPosition == Float4(0f, 2f, 0f, 1f))
-        assert(inputs.uv0 == Float2(0.5f))
+        assert(inputs.worldPosition == Vec4(0.0, 2.0, 0.0, 1.0))
+        assert(inputs.uv0 == Vec2(0.5))
     }
 
     @Test
     fun `should tell which function has to be faked`() {
         // given
-        val gold = Gold(smoothest = 0.5f)
+        val gold = Gold(smoothest = 0.5)
 
         // when
         val error = assertFailsWith<NotImplementedError> {
@@ -100,22 +100,22 @@ class MaterialTest {
     @Test
     fun `should have defaults depending on the shading model`() {
         // then
-        assert(LitInputs().sheenColor == Float3(0f))
-        assert(ClothInputs().sheenColor == Float3(1f))
-        assert(ClothInputs().subsurfaceColor == Float3(0f))
-        assert(SubsurfaceInputs().subsurfaceColor == Float3(1f))
+        assert(LitInputs().sheenColor == Vec3(0.0))
+        assert(ClothInputs().sheenColor == Vec3(1.0))
+        assert(ClothInputs().subsurfaceColor == Vec3(0.0))
+        assert(SubsurfaceInputs().subsurfaceColor == Vec3(1.0))
     }
 
     @Test
     fun `should reflect the view vector about the normal`() {
         // given
         val fragment = object : MaterialFragment {
-            override fun getWorldGeometricNormalVector() = Float3(0f, 1f, 0f)
-            override fun getWorldViewVector() = Float3(0.75f, 0.5f, 0f)
+            override fun getWorldGeometricNormalVector() = Vec3(0.0, 1.0, 0.0)
+            override fun getWorldViewVector() = Vec3(0.75, 0.5, 0.0)
         }
 
         // then
-        assert(fragment.getWorldReflectedVector() == Float3(-0.75f, 0.5f, 0f))
+        assert(fragment.getWorldReflectedVector() == Vec3(-0.75, 0.5, 0.0))
     }
 
     @Test

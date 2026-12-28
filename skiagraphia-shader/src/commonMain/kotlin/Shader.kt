@@ -16,11 +16,11 @@
 
 package com.xemantic.skiagraphia.shader
 
-import com.xemantic.skiagraphia.math.Float2
-import com.xemantic.skiagraphia.math.Float3
-import com.xemantic.skiagraphia.math.Float3x3
-import com.xemantic.skiagraphia.math.Float4
-import com.xemantic.skiagraphia.math.Float4x4
+import com.xemantic.skiagraphia.math.Vec2f
+import com.xemantic.skiagraphia.math.Vec3f
+import com.xemantic.skiagraphia.math.Mat3f
+import com.xemantic.skiagraphia.math.Vec4f
+import com.xemantic.skiagraphia.math.Mat4f
 
 /**
  * A program for the GPU written in Kotlin, which runs on the CPU as well.
@@ -51,8 +51,9 @@ public interface Shader {
 /**
  * Marks a constructor property of a [Shader] as a uniform.
  *
- * Supported types are `Float`, `Int`, `Boolean`, `Float2`, `Float3`, `Float4`, `Float3x3`,
- * `Float4x4` and [Sampler2D].
+ * Supported types are `Double`, `Int`, `Boolean`, `Vec2`, `Vec3`, `Vec4`, `Mat3`, `Mat4` and
+ * [Sampler2D], as well as `Float`, `Vec2f`, `Vec3f`, `Vec4f`, `Mat3f` and `Mat4f`. The GPU has only
+ * floats, so doubles become floats there, and are bound as such.
  */
 @Target(AnnotationTarget.PROPERTY)
 @Retention(AnnotationRetention.BINARY)
@@ -67,15 +68,15 @@ public interface UniformBinder {
 
     public fun bind(name: String, value: Boolean)
 
-    public fun bind(name: String, value: Float2)
+    public fun bind(name: String, value: Vec2f)
 
-    public fun bind(name: String, value: Float3)
+    public fun bind(name: String, value: Vec3f)
 
-    public fun bind(name: String, value: Float4)
+    public fun bind(name: String, value: Vec4f)
 
-    public fun bind(name: String, value: Float3x3)
+    public fun bind(name: String, value: Mat3f)
 
-    public fun bind(name: String, value: Float4x4)
+    public fun bind(name: String, value: Mat4f)
 
     public fun bind(name: String, value: Sampler2D)
 

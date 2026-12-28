@@ -24,23 +24,23 @@ class GlslShaderTest {
 
     private val shaders = """
         class Attributes(
-            val position: Float3, val transform: Float4x4, val uv: Float2, @VertexId val id: Int
+            val position: Vec3, val transform: Mat4, val uv: Vec2, @VertexId val id: Int
         )
         class Varyings(
-            val uv: Float2, val layer: Int, @FragCoord val coord: Float4 = Float4(0f),
+            val uv: Vec2, val layer: Int, @FragCoord val coord: Vec4 = Vec4(0.0),
             @FrontFacing val isFront: Boolean = true
         )
-        class Projection(@Uniform val viewProjection: Float4x4) : VertexShader<Attributes, Varyings> {
+        class Projection(@Uniform val viewProjection: Mat4) : VertexShader<Attributes, Varyings> {
             override fun main(input: Attributes) = VertexOutput(
-                position = viewProjection * input.transform * Float4(input.position, 1f),
+                position = viewProjection * input.transform * Vec4(input.position, 1.0),
                 varyings = Varyings(uv = input.uv, layer = input.id / 3),
-                pointSize = 2f
+                pointSize = 2.0
             )
         }
-        class Textured(@Uniform val albedo: Sampler2D, @Uniform val time: Float) : FragmentShader<Varyings> {
-            override fun main(input: Varyings): Float4 {
-                val color = texture(albedo, input.uv + time) + textureLod(albedo, input.uv, 1f)
-                return if (input.isFront) color * input.coord.z else Float4(input.layer.toFloat())
+        class Textured(@Uniform val albedo: Sampler2D, @Uniform val time: Double) : FragmentShader<Varyings> {
+            override fun main(input: Varyings): Vec4 {
+                val color = texture(albedo, input.uv + time) + textureLod(albedo, input.uv, 1.0)
+                return if (input.isFront) color * input.coord.z else Vec4(input.layer.toDouble())
             }
         }
     """.trimIndent()
@@ -116,10 +116,10 @@ class GlslShaderTest {
         // when
         val glsl = translate(
             """
-            class Varyings(val uv: Float2, val fade: Float)
+            class Varyings(val uv: Vec2, val fade: Double)
             fun shade(varyings: Varyings) = varyings.uv.x * varyings.fade
             class Subject : FragmentShader<Varyings> {
-                override fun main(input: Varyings) = Float4(shade(input))
+                override fun main(input: Varyings) = Vec4(shade(input))
             }
             """.trimIndent()
         ).substringAfter("out vec4 fragColor;\n\n")
@@ -147,12 +147,12 @@ class GlslShaderTest {
         // when
         val glsl = translate(
             """
-            class Varyings(val uv: Float2, val fade: Float)
-            fun shade(x: Float) = Varyings(Float2(x), x)
-            class Subject(@Uniform val x: Float) : VertexShader<Unit, Varyings> {
+            class Varyings(val uv: Vec2, val fade: Double)
+            fun shade(x: Double) = Varyings(Vec2(x), x)
+            class Subject(@Uniform val x: Double) : VertexShader<Unit, Varyings> {
                 override fun main(input: Unit): VertexOutput<Varyings> {
-                    if (x > 1f) return VertexOutput(Float4(0f), Varyings(Float2(0f), 0f))
-                    return VertexOutput(Float4(1f), shade(x))
+                    if (x > 1.0) return VertexOutput(Vec4(0.0), Varyings(Vec2(0.0), 0.0))
+                    return VertexOutput(Vec4(1.0), shade(x))
                 }
             }
             """.trimIndent()
@@ -181,10 +181,10 @@ class GlslShaderTest {
         val errors = compile(
             """
             class Varyings(val flag: Boolean)
-            class Subject : FragmentShader<Varyings> { override fun main(input: Varyings) = Float4(1f) }
-            class Bare : FragmentShader<Float2> { override fun main(input: Float2) = Float4(1f) }
-            class Coord(@FragCoord val coord: Float2)
-            class Wrong : FragmentShader<Coord> { override fun main(input: Coord) = Float4(1f) }
+            class Subject : FragmentShader<Varyings> { override fun main(input: Varyings) = Vec4(1.0) }
+            class Bare : FragmentShader<Vec2> { override fun main(input: Vec2) = Vec4(1.0) }
+            class Coord(@FragCoord val coord: Vec2)
+            class Wrong : FragmentShader<Coord> { override fun main(input: Coord) = Vec4(1.0) }
             """.trimIndent()
         ).errors
 
@@ -192,8 +192,8 @@ class GlslShaderTest {
         assert(
             errors == listOf(
                 "1:16 'flag' cannot be passed between the stages, only numbers, vectors and matrices can",
-                "3:57 The input of a shader has to be a class with properties, or Unit if there is none, but it is Float2",
-                "4:24 'coord' has to be of the type Float4, but it is Float2"
+                "3:55 The input of a shader has to be a class with properties, or Unit if there is none, but it is Vec2",
+                "4:24 'coord' has to be of the type Vec4 or Vec4f, but it is Vec2"
             )
         )
     }
@@ -203,16 +203,16 @@ class GlslShaderTest {
         // when
         val errors = compile(
             """
-            class Varyings(val uv: Float2, @FragCoord val coord: Float4 = Float4(0f))
+            class Varyings(val uv: Vec2, @FragCoord val coord: Vec4 = Vec4(0.0))
             class Stored : VertexShader<Unit, Unit> {
                 override fun main(input: Unit): VertexOutput<Unit> {
-                    val output = VertexOutput(Float4(1f), Unit)
+                    val output = VertexOutput(Vec4(1.0), Unit)
                     return output
                 }
             }
             class Provided : VertexShader<Unit, Varyings> {
                 override fun main(input: Unit) =
-                    VertexOutput(Float4(1f), Varyings(Float2(1f), Float4(1f)))
+                    VertexOutput(Vec4(1.0), Varyings(Vec2(1.0), Vec4(1.0)))
             }
             """.trimIndent()
         ).errors
@@ -222,7 +222,7 @@ class GlslShaderTest {
             errors == listOf(
                 "4:9 'VertexOutput<Unit>' is not supported in a shader",
                 "5:16 main() of a vertex shader has to return VertexOutput(...) directly",
-                "10:55 'coord' is provided by the GPU, a vertex shader cannot set it, omit it"
+                "10:53 'coord' is provided by the GPU, a vertex shader cannot set it, omit it"
             )
         )
     }

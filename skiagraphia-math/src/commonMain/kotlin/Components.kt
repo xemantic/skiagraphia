@@ -16,37 +16,43 @@
 
 package com.xemantic.skiagraphia.math
 
-/** Compares components for `equals`: `0f` equals `-0f`, and `NaN` equals `NaN`. */
-internal infix fun Float.sameAs(
-    other: Float
+/** Compares components for `equals`: `0.0` equals `-0.0`, and `NaN` equals `NaN`. */
+internal infix fun Double.sameAs(
+    other: Double
 ): Boolean = this == other || (isNaN() && other.isNaN())
 
-/** Hashes a component consistently with [sameAs]: adding `0f` turns `-0f` into `0f`. */
-internal fun Float.normalizedHash(): Int = (this + 0f).hashCode()
+/** Hashes a component consistently with [sameAs]: adding `0.0` turns `-0.0` into `0.0`. */
+internal fun Double.normalizedHash(): Int = (this + 0.0).hashCode()
 
-internal inline fun Float2.map(
-    f: (Float) -> Float
-): Float2 = Float2(f(x), f(y))
+@PublishedApi
+internal inline fun Vec2.map(
+    f: (Double) -> Double
+): Vec2 = Vec2(f(x), f(y))
 
-internal inline fun Float2.zip(
-    other: Float2,
-    f: (Float, Float) -> Float
-): Float2 = Float2(f(x, other.x), f(y, other.y))
+@PublishedApi
+internal inline fun Vec2.zip(
+    other: Vec2,
+    f: (Double, Double) -> Double
+): Vec2 = Vec2(f(x, other.x), f(y, other.y))
 
-internal inline fun Float3.map(
-    f: (Float) -> Float
-): Float3 = Float3(f(x), f(y), f(z))
+@PublishedApi
+internal inline fun Vec3.map(
+    f: (Double) -> Double
+): Vec3 = Vec3(f(x), f(y), f(z))
 
-internal inline fun Float3.zip(
-    other: Float3,
-    f: (Float, Float) -> Float
-): Float3 = Float3(f(x, other.x), f(y, other.y), f(z, other.z))
+@PublishedApi
+internal inline fun Vec3.zip(
+    other: Vec3,
+    f: (Double, Double) -> Double
+): Vec3 = Vec3(f(x, other.x), f(y, other.y), f(z, other.z))
 
-internal inline fun Float4.map(
-    f: (Float) -> Float
-): Float4 = Float4(f(x), f(y), f(z), f(w))
+@PublishedApi
+internal inline fun Vec4.map(
+    f: (Double) -> Double
+): Vec4 = Vec4(f(x), f(y), f(z), f(w))
 
-internal inline fun Float4.zip(
-    other: Float4,
-    f: (Float, Float) -> Float
-): Float4 = Float4(f(x, other.x), f(y, other.y), f(z, other.z), f(w, other.w))
+@PublishedApi
+internal inline fun Vec4.zip(
+    other: Vec4,
+    f: (Double, Double) -> Double
+): Vec4 = Vec4(f(x, other.x), f(y, other.y), f(z, other.z), f(w, other.w))

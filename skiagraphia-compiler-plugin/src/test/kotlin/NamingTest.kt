@@ -27,14 +27,14 @@ class NamingTest {
         // when
         val glsl = translateBody(
             """
-            val input = 1f
-            val vec3 = 2f
-            val texture = 3f
-            val gl_x = 4f
-            val a__b = 5f
-            val `my name` = 6f
-            val żółć = 7f
-            return Float4(input + vec3, texture + gl_x, a__b + `my name`, żółć)
+            val input = 1.0
+            val vec3 = 2.0
+            val texture = 3.0
+            val gl_x = 4.0
+            val a__b = 5.0
+            val `my name` = 6.0
+            val żółć = 7.0
+            return Vec4(input + vec3, texture + gl_x, a__b + `my name`, żółć)
             """
         )
 
@@ -59,15 +59,15 @@ class NamingTest {
         // when
         val glsl = translateBody(
             """
-            val x = this.x * 2f
+            val x = this.x * 2.0
             val scale = scale(x)
             if (b) {
                 val v = scale + x
-                return Float4(scale(v))
+                return Vec4(scale(v))
             }
-            return Float4(this.v, scale)
+            return Vec4(this.v.toVec3(), scale)
             """,
-            "fun scale(b: Float) = b * 2f"
+            "fun scale(b: Double) = b * 2.0"
         )
 
         // then
@@ -95,9 +95,9 @@ class NamingTest {
         // when
         val glsl = translate(
             """
-            class Varyings(val color: Float3)
-            class Subject(@Uniform val color: Float3, @Uniform val v_color: Float, @Uniform val main: Float) : FragmentShader<Varyings> {
-                override fun main(input: Varyings) = Float4(color * input.color, v_color * main)
+            class Varyings(val color: Vec3)
+            class Subject(@Uniform val color: Vec3, @Uniform val v_color: Double, @Uniform val main: Double) : FragmentShader<Varyings> {
+                override fun main(input: Varyings) = Vec4(color * input.color, v_color * main)
             }
             """.trimIndent()
         )
@@ -115,10 +115,10 @@ class NamingTest {
         // when
         val mat = translate(
             """
-            class Subject(@Uniform val PI: Float, @Uniform val material: Float) : UnlitMaterial {
+            class Subject(@Uniform val PI: Double, @Uniform val material: Double) : UnlitMaterial {
                 override fun MaterialFragment.material(): UnlitInputs {
                     val HIGHP = PI * material
-                    return UnlitInputs(baseColor = Float4(HIGHP))
+                    return UnlitInputs(baseColor = Vec4(HIGHP))
                 }
             }
             """.trimIndent()
@@ -135,12 +135,12 @@ class NamingTest {
         // when
         val mat = translate(
             """
-            class Subject(@Uniform val c: Float3) : UnlitMaterial {
+            class Subject(@Uniform val c: Vec3) : UnlitMaterial {
                 override fun MaterialFragment.material(): UnlitInputs {
                     val luminance = luminance(c)
-                    return UnlitInputs(baseColor = Float4(luminance + luminance(c * 2f) + ycbcrToRgb(c)))
+                    return UnlitInputs(baseColor = Vec4(luminance + luminance(c * 2.0) + ycbcrToRgb(c)))
                 }
-                private fun ycbcrToRgb(c: Float3) = c.x
+                private fun ycbcrToRgb(c: Vec3) = c.x
             }
             """.trimIndent()
         )
@@ -156,8 +156,8 @@ class NamingTest {
         // when
         val mat = translate(
             """
-            class Subject(@Uniform val n: Float, @Uniform val t: Float, @Uniform val `null`: Float) : UnlitMaterial {
-                override fun MaterialFragment.material() = UnlitInputs(baseColor = Float4(n + t + `null`))
+            class Subject(@Uniform val n: Double, @Uniform val t: Double, @Uniform val `null`: Double) : UnlitMaterial {
+                override fun MaterialFragment.material() = UnlitInputs(baseColor = Vec4(n + t + `null`))
             }
             """.trimIndent()
         )

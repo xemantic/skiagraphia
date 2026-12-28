@@ -22,34 +22,34 @@ import kotlin.test.assertFailsWith
 
 class MatrixTest {
 
-    private val m3 = Float3x3(
-        1f, 2f, 3f,
-        4f, 5f, 6f,
-        7f, 8f, 10f
+    private val m3 = Mat3(
+        1.0, 2.0, 3.0,
+        4.0, 5.0, 6.0,
+        7.0, 8.0, 10.0
     )
 
-    private val m4 = Float4x4(
-        1f, 2f, 3f, 4f,
-        5f, 6f, 7f, 8f,
-        9f, 10f, 11f, 12f,
-        13f, 14f, 15f, 16f
+    private val m4 = Mat4(
+        1.0, 2.0, 3.0, 4.0,
+        5.0, 6.0, 7.0, 8.0,
+        9.0, 10.0, 11.0, 12.0,
+        13.0, 14.0, 15.0, 16.0
     )
 
-    private val translation = Float4x4(
-        Float4(1f, 0f, 0f, 0f),
-        Float4(0f, 1f, 0f, 0f),
-        Float4(0f, 0f, 1f, 0f),
-        Float4(10f, 20f, 30f, 1f)
+    private val translation = Mat4(
+        Vec4(1.0, 0.0, 0.0, 0.0),
+        Vec4(0.0, 1.0, 0.0, 0.0),
+        Vec4(0.0, 0.0, 1.0, 0.0),
+        Vec4(10.0, 20.0, 30.0, 1.0)
     )
 
     @Test
     fun `should take scalars in column-major order`() {
         // then
-        assert(m3 == Float3x3(Float3(1f, 2f, 3f), Float3(4f, 5f, 6f), Float3(7f, 8f, 10f)))
-        assert(m3[1] == Float3(4f, 5f, 6f))
-        assert(m3[1][2] == 6f)
-        assert(m4[3] == Float4(13f, 14f, 15f, 16f))
-        assert(m4[3][0] == 13f)
+        assert(m3 == Mat3(Vec3(1.0, 2.0, 3.0), Vec3(4.0, 5.0, 6.0), Vec3(7.0, 8.0, 10.0)))
+        assert(m3[1] == Vec3(4.0, 5.0, 6.0))
+        assert(m3[1][2] == 6.0)
+        assert(m4[3] == Vec4(13.0, 14.0, 15.0, 16.0))
+        assert(m4[3][0] == 13.0)
     }
 
     @Test
@@ -62,20 +62,20 @@ class MatrixTest {
     @Test
     fun `should create diagonal matrix from a single scalar`() {
         // then
-        assert(Float3x3(2f) == Float3x3(2f, 0f, 0f, 0f, 2f, 0f, 0f, 0f, 2f))
-        assert(Float4x4(1f) * Float4(1f, 2f, 3f, 4f) == Float4(1f, 2f, 3f, 4f))
+        assert(Mat3(2.0) == Mat3(2.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0))
+        assert(Mat4(1.0) * Vec4(1.0, 2.0, 3.0, 4.0) == Vec4(1.0, 2.0, 3.0, 4.0))
     }
 
     @Test
     fun `should convert between matrix sizes`() {
         // then
-        assert(Float3x3(m4) == Float3x3(1f, 2f, 3f, 5f, 6f, 7f, 9f, 10f, 11f))
+        assert(Mat3(m4) == Mat3(1.0, 2.0, 3.0, 5.0, 6.0, 7.0, 9.0, 10.0, 11.0))
         assert(
-            Float4x4(m3) == Float4x4(
-                1f, 2f, 3f, 0f,
-                4f, 5f, 6f, 0f,
-                7f, 8f, 10f, 0f,
-                0f, 0f, 0f, 1f
+            Mat4(m3) == Mat4(
+                1.0, 2.0, 3.0, 0.0,
+                4.0, 5.0, 6.0, 0.0,
+                7.0, 8.0, 10.0, 0.0,
+                0.0, 0.0, 0.0, 1.0
             )
         )
     }
@@ -83,33 +83,33 @@ class MatrixTest {
     @Test
     fun `should multiply matrix by column vector`() {
         // then
-        assert(m3 * Float3(1f, 2f, 3f) == Float3(30f, 36f, 45f))
-        assert(translation * Float4(1f, 2f, 3f, 1f) == Float4(11f, 22f, 33f, 1f))
-        assert(translation * Float4(1f, 2f, 3f, 0f) == Float4(1f, 2f, 3f, 0f))
+        assert(m3 * Vec3(1.0, 2.0, 3.0) == Vec3(30.0, 36.0, 45.0))
+        assert(translation * Vec4(1.0, 2.0, 3.0, 1.0) == Vec4(11.0, 22.0, 33.0, 1.0))
+        assert(translation * Vec4(1.0, 2.0, 3.0, 0.0) == Vec4(1.0, 2.0, 3.0, 0.0))
     }
 
     @Test
     fun `should multiply row vector by matrix`() {
         // then
-        assert(Float3(1f, 2f, 3f) * m3 == Float3(14f, 32f, 53f))
-        assert(Float4(1f, 2f, 3f, 4f) * m4 == Float4(30f, 70f, 110f, 150f))
+        assert(Vec3(1.0, 2.0, 3.0) * m3 == Vec3(14.0, 32.0, 53.0))
+        assert(Vec4(1.0, 2.0, 3.0, 4.0) * m4 == Vec4(30.0, 70.0, 110.0, 150.0))
     }
 
     @Test
     fun `should multiply matrices so that the right one applies first`() {
         // given
-        val scale = Float4x4(
-            2f, 0f, 0f, 0f,
-            0f, 2f, 0f, 0f,
-            0f, 0f, 2f, 0f,
-            0f, 0f, 0f, 1f
+        val scale = Mat4(
+            2.0, 0.0, 0.0, 0.0,
+            0.0, 2.0, 0.0, 0.0,
+            0.0, 0.0, 2.0, 0.0,
+            0.0, 0.0, 0.0, 1.0
         )
-        val shear = Float3x3(1f, 0f, 0f, 1f, 1f, 0f, 0f, 0f, 1f)
-        val v = Float3(1f, 2f, 3f)
+        val shear = Mat3(1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0)
+        val v = Vec3(1.0, 2.0, 3.0)
 
         // then
-        assert(translation * scale * Float4(v, 1f) == Float4(12f, 24f, 36f, 1f))
-        assert(scale * translation * Float4(v, 1f) == Float4(22f, 44f, 66f, 1f))
+        assert(translation * scale * Vec4(v, 1.0) == Vec4(12.0, 24.0, 36.0, 1.0))
+        assert(scale * translation * Vec4(v, 1.0) == Vec4(22.0, 44.0, 66.0, 1.0))
         assert((m3 * shear) * v == m3 * (shear * v))
         assert(m3 * shear != shear * m3)
     }
@@ -117,76 +117,76 @@ class MatrixTest {
     @Test
     fun `should apply arithmetic operators component-wise`() {
         // given
-        val one3 = Float3x3(Float3(1f), Float3(1f), Float3(1f))
-        val one4 = Float4x4(Float4(1f), Float4(1f), Float4(1f), Float4(1f))
+        val one3 = Mat3(Vec3(1.0), Vec3(1.0), Vec3(1.0))
+        val one4 = Mat4(Vec4(1.0), Vec4(1.0), Vec4(1.0), Vec4(1.0))
 
         // then
-        assert(m3 + one3 == Float3x3(2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 11f))
+        assert(m3 + one3 == Mat3(2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 11.0))
         assert(m3 + one3 - one3 == m3)
-        assert(m3 * 2f == m3 + m3)
-        assert(2f * m3 == m3 + m3)
-        assert(m3 * 2f / 2f == m3)
-        assert(-m3 == m3 * -1f)
-        assert((m4 + one4)[3] == Float4(14f, 15f, 16f, 17f))
+        assert(m3 * 2.0 == m3 + m3)
+        assert(2.0 * m3 == m3 + m3)
+        assert(m3 * 2.0 / 2.0 == m3)
+        assert(-m3 == m3 * -1.0)
+        assert((m4 + one4)[3] == Vec4(14.0, 15.0, 16.0, 17.0))
         assert(m4 + one4 - one4 == m4)
-        assert(m4 * 2f == m4 + m4)
-        assert(2f * m4 == m4 + m4)
-        assert(m4 * 2f / 2f == m4)
-        assert(-m4 == m4 * -1f)
+        assert(m4 * 2.0 == m4 + m4)
+        assert(2.0 * m4 == m4 + m4)
+        assert(m4 * 2.0 / 2.0 == m4)
+        assert(-m4 == m4 * -1.0)
     }
 
     @Test
     fun `should have equal hash codes when equal`() {
         // then
-        assert(Float3x3(1f).hashCode() == Float3x3(1f).hashCode())
-        assert(Float4x4(1f).hashCode() == Float4x4(1f).hashCode())
+        assert(Mat3(1.0).hashCode() == Mat3(1.0).hashCode())
+        assert(Mat4(1.0).hashCode() == Mat4(1.0).hashCode())
     }
 
     @Test
     fun `should multiply matrices component-wise with matrixCompMult`() {
         // then
         assert(
-            matrixCompMult(m3, m3) == Float3x3(1f, 4f, 9f, 16f, 25f, 36f, 49f, 64f, 100f)
+            matrixCompMult(m3, m3) == Mat3(1.0, 4.0, 9.0, 16.0, 25.0, 36.0, 49.0, 64.0, 100.0)
         )
-        assert(matrixCompMult(m4, Float4x4(1f))[2] == Float4(0f, 0f, 11f, 0f))
+        assert(matrixCompMult(m4, Mat4(1.0))[2] == Vec4(0.0, 0.0, 11.0, 0.0))
     }
 
     @Test
     fun `should transpose matrix`() {
         // then
-        assert(transpose(m3) == Float3x3(1f, 4f, 7f, 2f, 5f, 8f, 3f, 6f, 10f))
-        assert(transpose(m4)[0] == Float4(1f, 5f, 9f, 13f))
+        assert(transpose(m3) == Mat3(1.0, 4.0, 7.0, 2.0, 5.0, 8.0, 3.0, 6.0, 10.0))
+        assert(transpose(m4)[0] == Vec4(1.0, 5.0, 9.0, 13.0))
         assert(transpose(transpose(m4)) == m4)
     }
 
     @Test
     fun `should calculate determinant`() {
         // given
-        val swapped = Float4x4(translation[1], translation[0], translation[2], translation[3])
+        val swapped = Mat4(translation[1], translation[0], translation[2], translation[3])
 
         // then
-        assert(determinant(m3) == -3f)
-        assert(determinant(m4) == 0f)
-        assert(determinant(Float4x4(2f)) == 16f)
-        assert(determinant(swapped) == -1f)
-        assert(determinant(Float4x4(m3)) == -3f)
+        assert(determinant(m3) == -3.0)
+        assert(determinant(m4) == 0.0)
+        assert(determinant(Mat4(2.0)) == 16.0)
+        assert(determinant(swapped) == -1.0)
+        assert(determinant(Mat4(m3)) == -3.0)
     }
 
     @Test
     fun `should invert matrix`() {
         // given
-        val dense = Float4x4(
-            4f, 1f, 2f, 1f,
-            1f, 5f, 1f, 3f,
-            2f, 0f, 6f, 1f,
-            1f, 2f, 3f, 7f
+        val dense = Mat4(
+            4.0, 1.0, 2.0, 1.0,
+            1.0, 5.0, 1.0, 3.0,
+            2.0, 0.0, 6.0, 1.0,
+            1.0, 2.0, 3.0, 7.0
         )
 
         // then
-        assert(inverse(translation) * Float4(11f, 22f, 33f, 1f) == Float4(1f, 2f, 3f, 1f))
-        assert(m3 * inverse(m3) isCloseTo Float3x3(1f))
-        assert(dense * inverse(dense) isCloseTo Float4x4(1f))
-        assert(inverse(dense) * dense isCloseTo Float4x4(1f))
+        assert(inverse(translation) * Vec4(11.0, 22.0, 33.0, 1.0) == Vec4(1.0, 2.0, 3.0, 1.0))
+        assert(m3 * inverse(m3) isCloseTo Mat3(1.0))
+        assert(dense * inverse(dense) isCloseTo Mat4(1.0))
+        assert(inverse(dense) * dense isCloseTo Mat4(1.0))
     }
 
 }

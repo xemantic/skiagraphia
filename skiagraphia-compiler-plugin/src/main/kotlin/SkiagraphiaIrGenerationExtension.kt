@@ -36,7 +36,10 @@ import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.IrGetEnumValue
 import org.jetbrains.kotlin.ir.expressions.impl.IrConstImpl
+import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
+import org.jetbrains.kotlin.ir.types.IrType
+import org.jetbrains.kotlin.ir.types.isDouble
 import org.jetbrains.kotlin.ir.util.fileOrNull
 import org.jetbrains.kotlin.ir.util.functions
 import org.jetbrains.kotlin.ir.util.kotlinFqName
@@ -44,6 +47,9 @@ import org.jetbrains.kotlin.ir.visitors.IrTransformer
 import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
 import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
 import org.jetbrains.kotlin.ir.visitors.acceptVoid
+import org.jetbrains.kotlin.name.CallableId
+import org.jetbrains.kotlin.name.FqName
+import org.jetbrains.kotlin.name.Name
 import java.io.File
 
 /**
@@ -136,7 +142,10 @@ internal class SkiagraphiaIrGenerationExtension(
                     +irCall(binderFunctions.getValue(uniform.type)).apply {
                         arguments[0] = irGet(binder)
                         arguments[1] = irString(uniform.name.text)
-                        arguments[2] = irCall(property.getter!!).apply { arguments[0] = irGet(receiver) }
+                        val value = irCall(property.getter!!).apply { arguments[0] = irGet(receiver) }
+                        arguments[2] =
+                            if (!value.type.consistsOfDoubles) value
+                            else irCall(context.conversionToFloats(value.type)).apply { arguments[0] = value }
                     }
                 }
             }
@@ -202,6 +211,16 @@ internal class SkiagraphiaIrGenerationExtension(
 
     }
 
+}
+
+/** Returns `toFloat()`, `toVec3f()` and so on. */
+@OptIn(UnsafeDuringIrConstructionAPI::class)
+private fun IrPluginContext.conversionToFloats(type: IrType): IrSimpleFunctionSymbol {
+    if (type.isDouble()) return irBuiltIns.doubleClass.owner.functions.single { it.name.asString() == "toFloat" }.symbol
+    val name = type.classOwner!!.name.asString()
+    return finderForBuiltins()
+        .findFunctions(CallableId(FqName(MATH), Name.identifier("to${name}f")))
+        .single()
 }
 
 private val shaderExtensions = setOf("vert", "frag", "mat")

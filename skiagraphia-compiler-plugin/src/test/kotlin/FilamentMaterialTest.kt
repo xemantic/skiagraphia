@@ -29,29 +29,29 @@ class FilamentMaterialTest {
             """
             @MaterialSettings(
                 blending = Blending.MASKED,
-                maskThreshold = 0.5f,
+                maskThreshold = 0.5,
                 culling = Culling.FRONT_AND_BACK,
                 variantFilter = [Variant.VSM, Variant.MOTION_VECTORS]
             )
             class CarPaint(
-                @Uniform val baseColor: Float3,
+                @Uniform val baseColor: Vec3,
                 @Uniform val flakes: Sampler2D,
                 @Uniform val layers: Int,
                 @Uniform val isDirty: Boolean
             ) : LitMaterial {
 
-                override fun SurfaceFragment.normal() = texture(flakes, getUV0()).xyz * 2f - 1f
+                override fun SurfaceFragment.normal() = texture(flakes, getUV0()).xyz * 2.0 - 1.0
 
                 override fun MaterialFragment.material(): LitInputs {
-                    if (isDirty) return LitInputs(baseColor = Float4(baseColor, 1f), roughness = 1f)
+                    if (isDirty) return LitInputs(baseColor = Vec4(baseColor, 1.0), roughness = 1.0)
                     return LitInputs(
-                        baseColor = Float4(tint(baseColor), getColor().a),
+                        baseColor = Vec4(tint(baseColor), getColor().a),
                         metallic = saturate(getNdotV()),
-                        clearCoat = 1f
+                        clearCoat = 1.0
                     )
                 }
 
-                private fun tint(color: Float3) = color / layers.toFloat()
+                private fun tint(color: Vec3) = color / layers.toDouble()
 
             }
             """.trimIndent()
@@ -107,15 +107,15 @@ class FilamentMaterialTest {
         val mat = translate(
             """
             @MaterialSettings(name = "Sea water", highPrecision = false)
-            class Waves(@Uniform val height: Float) : UnlitMaterial {
+            class Waves(@Uniform val height: Double) : UnlitMaterial {
 
-                override fun MaterialFragment.material() = UnlitInputs(baseColor = Float4(getUV1(), 0f, 1f))
+                override fun MaterialFragment.material() = UnlitInputs(baseColor = Vec4(getUV1(), 0.0, 1.0))
 
                 override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs): MaterialVertexInputs {
-                    if (height == 0f) return inputs
+                    if (height == 0.0) return inputs
                     return inputs.copy(
                         uv1 = inputs.uv1.yx,
-                        worldPosition = inputs.worldPosition + Float4(0f, sin(getUserTime().x + inputs.uv1.x) * height, 0f, 0f)
+                        worldPosition = inputs.worldPosition + Vec4(0.0, sin(getUserTime().x + inputs.uv1.x) * height, 0.0, 0.0)
                     )
                 }
 
@@ -160,54 +160,54 @@ class FilamentMaterialTest {
     @Test
     fun `should assign every input of every shading model`() {
         // given
-        val common = "baseColor = Float4(1f), emissive = Float4(0f), postLightingColor = Float4(1f), postLightingMixFactor = 0.5f"
-        val surface = "$common, ambientOcclusion = 0.9f"
+        val common = "baseColor = Vec4(1.0), emissive = Vec4(0.0), postLightingColor = Vec4(1.0), postLightingMixFactor = 0.5"
+        val surface = "$common, ambientOcclusion = 0.9"
 
         // when
         val compilation = compile(
             """
             class Lit : LitMaterial {
-                override fun SurfaceFragment.normal() = Float3(0f, 0f, 1f)
-                override fun SurfaceFragment.bentNormal() = Float3(0f, 0f, 1f)
-                override fun SurfaceFragment.clearCoatNormal() = Float3(0f, 0f, 1f)
+                override fun SurfaceFragment.normal() = Vec3(0.0, 0.0, 1.0)
+                override fun SurfaceFragment.bentNormal() = Vec3(0.0, 0.0, 1.0)
+                override fun SurfaceFragment.clearCoatNormal() = Vec3(0.0, 0.0, 1.0)
                 override fun MaterialFragment.material() = LitInputs(
-                    $surface, metallic = 1f, roughness = 0.5f, reflectance = 0.5f,
-                    sheenColor = Float3(1f), sheenRoughness = 0.5f,
-                    clearCoat = 1f, clearCoatRoughness = 0.1f,
-                    anisotropy = 0.5f, anisotropyDirection = Float3(1f, 0f, 0f)
+                    $surface, metallic = 1.0, roughness = 0.5, reflectance = 0.5,
+                    sheenColor = Vec3(1.0), sheenRoughness = 0.5,
+                    clearCoat = 1.0, clearCoatRoughness = 0.1,
+                    anisotropy = 0.5, anisotropyDirection = Vec3(1.0, 0.0, 0.0)
                 )
             }
             class Exotic : LitMaterial {
                 override fun MaterialFragment.material() = LitInputs(
-                    iridescence = 1f, iridescenceIor = 1.4f, iridescenceThickness = 300f, retroreflection = 0.5f,
-                    diffuseTransmission = 0.5f, diffuseTransmissionColor = Float3(1f),
-                    specularFactor = 0.5f, specularColorFactor = Float3(1f)
+                    iridescence = 1.0, iridescenceIor = 1.4, iridescenceThickness = 300.0, retroreflection = 0.5,
+                    diffuseTransmission = 0.5, diffuseTransmissionColor = Vec3(1.0),
+                    specularFactor = 0.5, specularColorFactor = Vec3(1.0)
                 )
             }
             @MaterialSettings(refractionMode = RefractionMode.SCREENSPACE)
             class Glass : LitMaterial {
                 override fun MaterialFragment.material() = LitInputs(
-                    ior = 1.5f, transmission = 0.9f, absorption = Float3(0.1f), thickness = 1f, dispersion = 0.1f
+                    ior = 1.5, transmission = 0.9, absorption = Vec3(0.1), thickness = 1.0, dispersion = 0.1
                 )
             }
             @MaterialSettings(refractionMode = RefractionMode.CUBEMAP, refractionType = RefractionType.THIN)
             class Bubble : LitMaterial {
-                override fun MaterialFragment.material() = LitInputs(transmission = 0.9f, microThickness = 0.1f)
+                override fun MaterialFragment.material() = LitInputs(transmission = 0.9, microThickness = 0.1)
             }
             class Skin : SubsurfaceMaterial {
                 override fun MaterialFragment.material() = SubsurfaceInputs(
-                    $surface, metallic = 0f, roughness = 0.5f, reflectance = 0.5f,
-                    thickness = 0.5f, subsurfacePower = 12f, subsurfaceColor = Float3(1f)
+                    $surface, metallic = 0.0, roughness = 0.5, reflectance = 0.5,
+                    thickness = 0.5, subsurfacePower = 12.0, subsurfaceColor = Vec3(1.0)
                 )
             }
             class Velvet : ClothMaterial {
                 override fun MaterialFragment.material() = ClothInputs(
-                    $surface, roughness = 0.5f, sheenColor = Float3(1f), subsurfaceColor = Float3(1f)
+                    $surface, roughness = 0.5, sheenColor = Vec3(1.0), subsurfaceColor = Vec3(1.0)
                 )
             }
             class Legacy : SpecularGlossinessMaterial {
                 override fun MaterialFragment.material() = SpecularGlossinessInputs(
-                    $surface, specularColor = Float3(0.5f), glossiness = 0.5f
+                    $surface, specularColor = Vec3(0.5), glossiness = 0.5
                 )
             }
             class Flat : UnlitMaterial {
@@ -229,7 +229,7 @@ class FilamentMaterialTest {
             """
             @MaterialSettings(blending = Blending.MASKED)
             class Fragments : LitMaterial {
-                override fun SurfaceFragment.normal() = Float3(getUV0(), 1f)
+                override fun SurfaceFragment.normal() = Vec3(getUV0(), 1.0)
                 override fun MaterialFragment.material(): LitInputs {
                     val a = getWorldTangentFrame()[0] + getWorldPosition() + getWorldViewVector() +
                         getWorldNormalVector() + getWorldGeometricNormalVector() + getWorldReflectedVector() +
@@ -238,16 +238,16 @@ class FilamentMaterialTest {
                     val index = getEyeIndex()
                     val uv = uvToRenderTargetUV(getUV0())
                     val globals = getMaterialGlobal0() + getMaterialGlobal1() + getMaterialGlobal2() + getMaterialGlobal3()
-                    val c = getUserTimeMod(2f) + getObjectUserData() + getNdotV() + getUserTime().x + getMaskThreshold() + getTime() + getExposure() + getEV100()
-                    val d = getColor() + Float4(getUV0(), getUV1()) + getResolution()
+                    val c = getUserTimeMod(2.0) + getObjectUserData() + getNdotV() + getUserTime().x + getMaskThreshold() + getTime() + getExposure() + getEV100()
+                    val d = getColor() + Vec4(getUV0(), getUV1()) + getResolution()
                     val e = (getViewFromWorldMatrix() * d + getWorldFromViewMatrix() * d + getClipFromViewMatrix() * d +
                         getViewFromClipMatrix() * d + getClipFromWorldMatrix() * d + getWorldFromClipMatrix() * d +
                         getEyeFromViewMatrix() * d + getUserWorldFromWorldMatrix() * d)
-                    return LitInputs(baseColor = Float4(a, c) + e * Float4(uv, uv) + globals * index.toFloat())
+                    return LitInputs(baseColor = Vec4(a, c) + e * Vec4(uv, uv) + globals * index.toDouble())
                 }
                 override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) = inputs.copy(
                     color = getCustom0() + getCustom1() + getCustom2() + getCustom3() + getCustom4() + getCustom5(),
-                    uv0 = getPosition().xy * getVertexIndex().toFloat(),
+                    uv0 = getPosition().xy * getVertexIndex().toDouble(),
                     uv1 = inputs.uv1 + getUserTime().xy,
                     worldNormal = getWorldFromModelNormalMatrix() * inputs.worldNormal,
                     worldPosition = getWorldFromModelMatrix() * getPosition()
@@ -257,7 +257,7 @@ class FilamentMaterialTest {
             class Screen : UnlitMaterial {
                 override fun MaterialFragment.material() = UnlitInputs()
                 override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) = inputs.copy(
-                    clipSpaceTransform = Float4x4(2f), color = getCustom6() + getCustom7() + inputs.color
+                    clipSpaceTransform = Mat4(2.0), color = getCustom6() + getCustom7() + inputs.color
                 )
             }
             """.trimIndent()
@@ -272,14 +272,14 @@ class FilamentMaterialTest {
         // when
         val mat = translate(
             """
-            class Subject(@Uniform val c: Float3, @Uniform val m: Float4x4) : UnlitMaterial {
+            class Subject(@Uniform val c: Vec3, @Uniform val m: Mat4) : UnlitMaterial {
                 override fun MaterialFragment.material() = UnlitInputs(
                     baseColor = mulMat4x4Float3(m, ycbcrToRgb(pow4(c.x), sq(c.xy))),
-                    emissive = Float4(inverseTonemap(c) + inverseTonemapSRGB(c), luminance(c) + min3(c)),
-                    postLightingColor = Float4(mulMat3x3Float3(m, saturate(c)), pow5(max3(c)))
+                    emissive = Vec4(inverseTonemap(c) + inverseTonemapSRGB(c), luminance(c) + min3(c)),
+                    postLightingColor = Vec4(mulMat3x3Float3(m, saturate(c)), pow5(max3(c)))
                 )
                 override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) = inputs.copy(
-                    worldPosition = mulMat4x4Float3(m, Float3(pow4(min3(c))))
+                    worldPosition = mulMat4x4Float3(m, Vec3(pow4(min3(c))))
                 )
             }
             """.trimIndent()
@@ -302,14 +302,14 @@ class FilamentMaterialTest {
             class Subject : UnlitMaterial {
                 override fun MaterialFragment.material() = UnlitInputs()
                 override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) = inputs.copy(
-                    color = Float4(inverseTonemap(inputs.color.rgb), 1f)
+                    color = Vec4(inverseTonemap(inputs.color.rgb), 1.0)
                 )
             }
             """.trimIndent()
         ).errors
 
         // then
-        assert(errors == listOf("4:24 inverseTonemap() is available only in the fragment stage of a Filament material"))
+        assert(errors == listOf("4:22 inverseTonemap() is available only in the fragment stage of a Filament material"))
     }
 
     @Test
@@ -318,7 +318,7 @@ class FilamentMaterialTest {
         val mat = translate(
             """
             class Rim : UnlitMaterial {
-                override fun MaterialFragment.material() = UnlitInputs(baseColor = Float4(1f - getNdotV()))
+                override fun MaterialFragment.material() = UnlitInputs(baseColor = Vec4(1.0 - getNdotV()))
             }
             """.trimIndent()
         )
@@ -334,17 +334,17 @@ class FilamentMaterialTest {
             """
             class Glass : LitMaterial {
                 override fun MaterialFragment.material() = LitInputs(
-                    transmission = 1f, postLightingMixFactor = 1f, diffuseTransmission = 1f
+                    transmission = 1.0, postLightingMixFactor = 1.0, diffuseTransmission = 1.0
                 )
-                override fun SurfaceFragment.clearCoatNormal() = Float3(1f)
+                override fun SurfaceFragment.clearCoatNormal() = Vec3(1.0)
             }
             class Masked : LitMaterial {
                 override fun MaterialFragment.material(): LitInputs {
                     val frame = getWorldTangentFrame()
-                    return LitInputs(baseColor = Float4(frame[0], getMaskThreshold()))
+                    return LitInputs(baseColor = Vec4(frame[0], getMaskThreshold()))
                 }
                 override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) =
-                    inputs.copy(clipSpaceTransform = Float4x4(1f))
+                    inputs.copy(clipSpaceTransform = Mat4(1.0))
             }
             """.trimIndent()
         ).errors
@@ -353,10 +353,10 @@ class FilamentMaterialTest {
         assert(
             errors == listOf(
                 "3:24 'transmission' requires refractionMode of @MaterialSettings to be other than NONE",
-                "3:52 'postLightingMixFactor' requires 'postLightingColor' to be specified",
-                "3:78 'diffuseTransmission' requires 'diffuseTransmissionColor' to be specified",
+                "3:53 'postLightingMixFactor' requires 'postLightingColor' to be specified",
+                "3:80 'diffuseTransmission' requires 'diffuseTransmissionColor' to be specified",
                 "5:14 'clearCoatNormal' requires 'clearCoat' or 'clearCoatRoughness' to be specified",
-                "10:55 getMaskThreshold() requires blending of @MaterialSettings to be MASKED",
+                "10:53 getMaskThreshold() requires blending of @MaterialSettings to be MASKED",
                 "9:21 getWorldTangentFrame() is available only if the material overrides normal() or specifies 'anisotropy'",
                 "13:42 'clipSpaceTransform' requires vertexDomain of @MaterialSettings to be DEVICE"
             )

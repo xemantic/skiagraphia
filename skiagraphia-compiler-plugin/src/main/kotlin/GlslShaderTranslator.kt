@@ -170,7 +170,7 @@ internal class GlslShaderTranslator(
         builtIns.firstOrNull { it.kind == stage && isAnnotatedWith(it.annotation) }?.also {
             requireType(
                 this, backingField!!.type, it.type,
-                "'$name' has to be of the type ${if (it.type == ShaderType.Vector(4)) "Float4" else it.type}"
+                "'$name' has to be of the type ${if (it.type == ShaderType.Vector(4)) "Vec4 or Vec4f" else it.type}"
             )
         }
 

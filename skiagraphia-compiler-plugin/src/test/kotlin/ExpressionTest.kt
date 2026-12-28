@@ -83,39 +83,39 @@ class ExpressionTest {
     @Test
     fun `should translate vectors and matrices`() {
         // then
-        translateExpression("Float4(v, 1f)") sameAs "vec4(v, 1.0)"
-        translateExpression("m * Float4(v, 1f)") sameAs "m * vec4(v, 1.0)"
+        translateExpression("Vec4f(v, 1f)") sameAs "vec4(v, 1.0)"
+        translateExpression("m * Vec4f(v, 1f)") sameAs "m * vec4(v, 1.0)"
         translateExpression("v.zyx + v.bgr.x") sameAs "v.zyx + v.bgr.x"
         translateExpression("v[2]") sameAs "v[2]"
         translateExpression("m[3][i]") sameAs "m[3][i]"
         translateExpression("2f * v / v.y - 1f") sameAs "2.0 * v / v.y - 1.0"
-        translateExpression("Float3x3(v, v, v)") sameAs "mat3(v, v, v)"
+        translateExpression("Mat3f(v, v, v)") sameAs "mat3(v, v, v)"
         translateExpression("-v") sameAs "-v"
     }
 
     @Test
     fun `should translate factory functions like constructors`() {
         // then
-        translateExpression("float4(v.rgb * x, 1f)") sameAs "vec4(v.rgb * x, 1.0)"
-        translateExpression("float2(x) + float2(v.x, 1f)") sameAs "vec2(x) + vec2(v.x, 1.0)"
-        translateExpression("float3(v.xy, 1f) + float3(x, v.xy)") sameAs "vec3(v.xy, 1.0) + vec3(x, v.xy)"
-        translateExpression("float4(v.xy, v.xy) + float4(x, v)") sameAs "vec4(v.xy, v.xy) + vec4(x, v)"
-        translateExpression("float3x3(m) * float3x3(v, v, v)") sameAs "mat3(m) * mat3(v, v, v)"
-        translateExpression("float4x4(float3x3(1f)) * float4x4(1f)") sameAs "mat4(mat3(1.0)) * mat4(1.0)"
-        translateExpression("float4(w = x, xyz = v)") sameAs "vec4(v, x)"
+        translateExpression("vec4f(v.rgb * x, 1f)") sameAs "vec4(v.rgb * x, 1.0)"
+        translateExpression("vec2f(x) + vec2f(v.x, 1f)") sameAs "vec2(x) + vec2(v.x, 1.0)"
+        translateExpression("vec3f(v.xy, 1f) + vec3f(x, v.xy)") sameAs "vec3(v.xy, 1.0) + vec3(x, v.xy)"
+        translateExpression("vec4f(v.xy, v.xy) + vec4f(x, v)") sameAs "vec4(v.xy, v.xy) + vec4(x, v)"
+        translateExpression("mat3f(m) * mat3f(v, v, v)") sameAs "mat3(m) * mat3(v, v, v)"
+        translateExpression("mat4f(mat3f(1f)) * mat4f(1f)") sameAs "mat4(mat3(1.0)) * mat4(1.0)"
+        translateExpression("vec4f(w = x, xyz = v)") sameAs "vec4(v, x)"
     }
 
     @Test
     fun `should call the same function regardless of the library it comes from`() {
         // then
-        translateExpression("Float3(sin(x)) + sin(v)") sameAs "vec3(sin(x)) + sin(v)"
-        translateExpression("Float3(max(x, 1f)) + max(v, 1f)") sameAs "vec3(max(x, 1.0)) + max(v, 1.0)"
+        translateExpression("Vec3f(sin(x)) + sin(v)") sameAs "vec3(sin(x)) + sin(v)"
+        translateExpression("Vec3f(max(x, 1f)) + max(v, 1f)") sameAs "vec3(max(x, 1.0)) + max(v, 1.0)"
     }
 
     @Test
     fun `should translate functions of the math library`() {
         // then
-        translateExpression("mix(v, Float3(1f), x)") sameAs "mix(v, vec3(1.0), x)"
+        translateExpression("mix(v, Vec3f(1f), x)") sameAs "mix(v, vec3(1.0), x)"
         translateExpression("smoothstep(0f, 1f, x)") sameAs "smoothstep(0.0, 1.0, x)"
         translateExpression("round(v)") sameAs "roundEven(v)"
     }
@@ -138,7 +138,7 @@ class ExpressionTest {
     @Test
     fun `should evaluate the operands of Filament functions once`() {
         // when
-        val glsl = translateBody("return Float4(inverseTonemapSRGB(v), pow4(sin(x)))")
+        val glsl = translateBody("return Vec4f(inverseTonemapSRGB(v), pow4(sin(x))).toVec4()")
 
         // then
         glsl sameAs """
@@ -155,7 +155,7 @@ class ExpressionTest {
     @Test
     fun `should evaluate the operand of a square once`() {
         // when
-        val glsl = translateBody("return Float4(sq(sin(x)))")
+        val glsl = translateBody("return Vec4f(sq(sin(x))).toVec4()")
 
         // then
         glsl sameAs """
@@ -188,7 +188,7 @@ class ExpressionTest {
     @Test
     fun `should allow a negative base of an integer power`() {
         // when
-        val glsl = translateBody("return Float4(x.pow(i))")
+        val glsl = translateBody("return Vec4f(x.pow(i)).toVec4()")
 
         // then
         glsl sameAs """
@@ -233,7 +233,7 @@ class ExpressionTest {
     @Test
     fun `should take remainders with the sign which Kotlin gives them`() {
         // when
-        val glsl = translateBody("return Float4((i % 3).toFloat(), i.mod(3).toFloat(), x % 3f, x.mod(3f))")
+        val glsl = translateBody("return Vec4f((i % 3).toFloat(), i.mod(3).toFloat(), x % 3f, x.mod(3f)).toVec4()")
 
         // then
         glsl sameAs """
@@ -260,7 +260,7 @@ class ExpressionTest {
     @Test
     fun `should compare vectors the way equals does it`() {
         // when
-        val glsl = translateBody("return if (v == Float3(0f)) Float4(0f) else Float4(1f)")
+        val glsl = translateBody("return if (v == Vec3f(0f)) Vec4f(0f).toVec4() else Vec4f(1f).toVec4()")
 
         // then
         glsl sameAs """
@@ -286,7 +286,7 @@ class ExpressionTest {
             """
             var j = i
             val order = j++ + j * 2 + ++j
-            return Float4(order.toFloat())
+            return Vec4f(order.toFloat()).toVec4()
             """
         )
 
@@ -312,7 +312,7 @@ class ExpressionTest {
             """
             var j = i
             val c = b && j++ > 1 || x > 2f
-            return Float4(if (c) 1f else j.toFloat())
+            return Vec4f(if (c) 1f else j.toFloat()).toVec4()
             """
         )
 
@@ -337,7 +337,7 @@ class ExpressionTest {
     fun `should not change constants while translating`() {
         // when
         val glsl = translateBody(
-            "return Float4(HALF, golden, Fibonacci.RATIO, 0f)",
+            "return Vec4f(HALF, golden, Fibonacci.RATIO, 0f).toVec4()",
             """
             const val HALF = 0.5f
             private val golden = (1f + sqrt(5f)) / 2f
@@ -355,8 +355,8 @@ class ExpressionTest {
     @Test
     fun `should call every function of the math library with every type it accepts`() {
         // given
-        val vectors = listOf("Float2(x)", "v", "Float4(x)")
-        val matrices = listOf("m", "Float3x3(m)")
+        val vectors = listOf("Vec2f(x)", "v", "Vec4f(x)")
+        val matrices = listOf("m", "Mat3f(m)")
         val onVector = "abs sign floor ceil trunc fract round saturate sq exp log exp2 log2 sqrt inversesqrt length normalize " +
                 "radians degrees sin cos tan asin acos atan sinh cosh tanh asinh acosh atanh"
         val onScalar = "trunc fract saturate sq pow4 pow5 exp2 log inversesqrt radians degrees"
@@ -381,7 +381,7 @@ class ExpressionTest {
 
         // when
         val glsl = translateBody(
-            calls.withIndex().joinToString("\n") { (index, call) -> "val r$index = $call" } + "\nreturn Float4(1f)"
+            calls.withIndex().joinToString("\n") { (index, call) -> "val r$index = $call" } + "\nreturn Vec4f(1f).toVec4()"
         )
 
         // then

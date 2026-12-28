@@ -16,11 +16,11 @@
 
 package com.xemantic.skiagraphia.filament
 
-import com.xemantic.skiagraphia.math.Float2
-import com.xemantic.skiagraphia.math.Float3
-import com.xemantic.skiagraphia.math.Float3x3
-import com.xemantic.skiagraphia.math.Float4
-import com.xemantic.skiagraphia.math.Float4x4
+import com.xemantic.skiagraphia.math.Mat3
+import com.xemantic.skiagraphia.math.Mat4
+import com.xemantic.skiagraphia.math.Vec2
+import com.xemantic.skiagraphia.math.Vec3
+import com.xemantic.skiagraphia.math.Vec4
 import com.xemantic.skiagraphia.math.dot
 import com.xemantic.skiagraphia.math.mod
 import com.xemantic.skiagraphia.math.times
@@ -38,55 +38,55 @@ import kotlin.math.max
  */
 public interface MaterialContext {
 
-    public fun getResolution(): Float4 = notFaked("getResolution()")
+    public fun getResolution(): Vec4 = notFaked("getResolution()")
 
-    public fun getWorldCameraPosition(): Float3 = getWorldFromViewMatrix()[3].xyz
+    public fun getWorldCameraPosition(): Vec3 = getWorldFromViewMatrix()[3].xyz
 
     /** The fraction of the current second, from 0 to 1, see [getUserTime] for a longer period. */
-    public fun getTime(): Float = notFaked("getTime()")
+    public fun getTime(): Double = notFaked("getTime()")
 
     /** The time in seconds as `(time, time - x, 0, 0)`, the second one being the lost precision. */
-    public fun getUserTime(): Float4 = notFaked("getUserTime()")
+    public fun getUserTime(): Vec4 = notFaked("getUserTime()")
 
-    public fun getUserTimeMod(m: Float): Float {
+    public fun getUserTimeMod(m: Double): Double {
         val time = getUserTime()
         return mod(mod(time.x, m) + mod(time.y, m), m)
     }
 
-    public fun getExposure(): Float = notFaked("getExposure()")
+    public fun getExposure(): Double = notFaked("getExposure()")
 
-    public fun getEV100(): Float = notFaked("getEV100()")
+    public fun getEV100(): Double = notFaked("getEV100()")
 
-    public fun getViewFromWorldMatrix(): Float4x4 = notFaked("getViewFromWorldMatrix()")
+    public fun getViewFromWorldMatrix(): Mat4 = notFaked("getViewFromWorldMatrix()")
 
-    public fun getWorldFromViewMatrix(): Float4x4 = notFaked("getWorldFromViewMatrix()")
+    public fun getWorldFromViewMatrix(): Mat4 = notFaked("getWorldFromViewMatrix()")
 
-    public fun getClipFromViewMatrix(): Float4x4 = notFaked("getClipFromViewMatrix()")
+    public fun getClipFromViewMatrix(): Mat4 = notFaked("getClipFromViewMatrix()")
 
-    public fun getViewFromClipMatrix(): Float4x4 = notFaked("getViewFromClipMatrix()")
+    public fun getViewFromClipMatrix(): Mat4 = notFaked("getViewFromClipMatrix()")
 
-    public fun getEyeFromViewMatrix(): Float4x4 = notFaked("getEyeFromViewMatrix()")
+    public fun getEyeFromViewMatrix(): Mat4 = notFaked("getEyeFromViewMatrix()")
 
-    public fun getClipFromWorldMatrix(): Float4x4 = notFaked("getClipFromWorldMatrix()")
+    public fun getClipFromWorldMatrix(): Mat4 = notFaked("getClipFromWorldMatrix()")
 
-    public fun getWorldFromClipMatrix(): Float4x4 = notFaked("getWorldFromClipMatrix()")
+    public fun getWorldFromClipMatrix(): Mat4 = notFaked("getWorldFromClipMatrix()")
 
-    public fun getUserWorldFromWorldMatrix(): Float4x4 = notFaked("getUserWorldFromWorldMatrix()")
+    public fun getUserWorldFromWorldMatrix(): Mat4 = notFaked("getUserWorldFromWorldMatrix()")
 
     public fun getEyeIndex(): Int = 0
 
-    public fun getObjectUserData(): Float = notFaked("getObjectUserData()")
+    public fun getObjectUserData(): Double = notFaked("getObjectUserData()")
 
-    public fun getMaterialGlobal0(): Float4 = notFaked("getMaterialGlobal0()")
+    public fun getMaterialGlobal0(): Vec4 = notFaked("getMaterialGlobal0()")
 
-    public fun getMaterialGlobal1(): Float4 = notFaked("getMaterialGlobal1()")
+    public fun getMaterialGlobal1(): Vec4 = notFaked("getMaterialGlobal1()")
 
-    public fun getMaterialGlobal2(): Float4 = notFaked("getMaterialGlobal2()")
+    public fun getMaterialGlobal2(): Vec4 = notFaked("getMaterialGlobal2()")
 
-    public fun getMaterialGlobal3(): Float4 = notFaked("getMaterialGlobal3()")
+    public fun getMaterialGlobal3(): Vec4 = notFaked("getMaterialGlobal3()")
 
     /** Does what it does with OpenGL, other backends flip the vertical coordinate. */
-    public fun uvToRenderTargetUV(uv: Float2): Float2 = uv
+    public fun uvToRenderTargetUV(uv: Vec2): Vec2 = uv
 
 }
 
@@ -94,29 +94,29 @@ public interface MaterialContext {
 public interface MaterialVertex : MaterialContext {
 
     /** The position in the domain of the material, see [MaterialSettings.vertexDomain]. */
-    public fun getPosition(): Float4 = notFaked("getPosition()")
+    public fun getPosition(): Vec4 = notFaked("getPosition()")
 
     public fun getVertexIndex(): Int = notFaked("getVertexIndex()")
 
-    public fun getWorldFromModelMatrix(): Float4x4 = notFaked("getWorldFromModelMatrix()")
+    public fun getWorldFromModelMatrix(): Mat4 = notFaked("getWorldFromModelMatrix()")
 
-    public fun getWorldFromModelNormalMatrix(): Float3x3 = notFaked("getWorldFromModelNormalMatrix()")
+    public fun getWorldFromModelNormalMatrix(): Mat3 = notFaked("getWorldFromModelNormalMatrix()")
 
-    public fun getCustom0(): Float4 = notFaked("getCustom0()")
+    public fun getCustom0(): Vec4 = notFaked("getCustom0()")
 
-    public fun getCustom1(): Float4 = notFaked("getCustom1()")
+    public fun getCustom1(): Vec4 = notFaked("getCustom1()")
 
-    public fun getCustom2(): Float4 = notFaked("getCustom2()")
+    public fun getCustom2(): Vec4 = notFaked("getCustom2()")
 
-    public fun getCustom3(): Float4 = notFaked("getCustom3()")
+    public fun getCustom3(): Vec4 = notFaked("getCustom3()")
 
-    public fun getCustom4(): Float4 = notFaked("getCustom4()")
+    public fun getCustom4(): Vec4 = notFaked("getCustom4()")
 
-    public fun getCustom5(): Float4 = notFaked("getCustom5()")
+    public fun getCustom5(): Vec4 = notFaked("getCustom5()")
 
-    public fun getCustom6(): Float4 = notFaked("getCustom6()")
+    public fun getCustom6(): Vec4 = notFaked("getCustom6()")
 
-    public fun getCustom7(): Float4 = notFaked("getCustom7()")
+    public fun getCustom7(): Vec4 = notFaked("getCustom7()")
 
 }
 
@@ -128,32 +128,32 @@ public interface MaterialVertex : MaterialContext {
  */
 public interface SurfaceFragment : MaterialContext {
 
-    public fun getColor(): Float4 = notFaked("getColor()")
+    public fun getColor(): Vec4 = notFaked("getColor()")
 
-    public fun getUV0(): Float2 = notFaked("getUV0()")
+    public fun getUV0(): Vec2 = notFaked("getUV0()")
 
-    public fun getUV1(): Float2 = notFaked("getUV1()")
+    public fun getUV1(): Vec2 = notFaked("getUV1()")
 
     /** Available only with [Blending.MASKED]. */
-    public fun getMaskThreshold(): Float = notFaked("getMaskThreshold()")
+    public fun getMaskThreshold(): Double = notFaked("getMaskThreshold()")
 
     /** The tangent, bitangent and normal in the world space, before normal mapping. */
-    public fun getWorldTangentFrame(): Float3x3 = notFaked("getWorldTangentFrame()")
+    public fun getWorldTangentFrame(): Mat3 = notFaked("getWorldTangentFrame()")
 
     /** Relative to the camera, see [getUserWorldPosition]. */
-    public fun getWorldPosition(): Float3 = notFaked("getWorldPosition()")
+    public fun getWorldPosition(): Vec3 = notFaked("getWorldPosition()")
 
-    public fun getUserWorldPosition(): Float3 = mulMat4x4Float3(
+    public fun getUserWorldPosition(): Vec3 = mulMat4x4Float3(
         getUserWorldFromWorldMatrix(), getWorldPosition()
     ).xyz
 
     /** The normalized direction from the fragment to the eye. */
-    public fun getWorldViewVector(): Float3 = notFaked("getWorldViewVector()")
+    public fun getWorldViewVector(): Vec3 = notFaked("getWorldViewVector()")
 
     /** The normalized normal before normal mapping. */
-    public fun getWorldGeometricNormalVector(): Float3 = notFaked("getWorldGeometricNormalVector()")
+    public fun getWorldGeometricNormalVector(): Vec3 = notFaked("getWorldGeometricNormalVector()")
 
-    public fun getNormalizedViewportCoord(): Float3 = notFaked("getNormalizedViewportCoord()")
+    public fun getNormalizedViewportCoord(): Vec3 = notFaked("getNormalizedViewportCoord()")
 
 }
 
@@ -161,17 +161,17 @@ public interface SurfaceFragment : MaterialContext {
 public interface MaterialFragment : SurfaceFragment {
 
     /** The normalized normal after normal mapping, by default the same as before it. */
-    public fun getWorldNormalVector(): Float3 = getWorldGeometricNormalVector()
+    public fun getWorldNormalVector(): Vec3 = getWorldGeometricNormalVector()
 
     /** Reflection of the view vector about the normal. */
-    public fun getWorldReflectedVector(): Float3 {
+    public fun getWorldReflectedVector(): Vec3 {
         val n = getWorldNormalVector()
         val v = getWorldViewVector()
-        return 2f * dot(n, v) * n - v
+        return 2.0 * dot(n, v) * n - v
     }
 
     /** The clamped dot product of the normal and the view vector, always greater than 0. */
-    public fun getNdotV(): Float = max(dot(getWorldNormalVector(), getWorldViewVector()), 1e-4f)
+    public fun getNdotV(): Double = max(dot(getWorldNormalVector(), getWorldViewVector()), 1e-4)
 
 }
 

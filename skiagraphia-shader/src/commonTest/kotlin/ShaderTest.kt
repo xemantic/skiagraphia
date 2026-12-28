@@ -17,14 +17,18 @@
 package com.xemantic.skiagraphia.shader
 
 import com.xemantic.kotlin.test.assert
-import com.xemantic.skiagraphia.math.Float2
-import com.xemantic.skiagraphia.math.Float3
-import com.xemantic.skiagraphia.math.Float3x3
-import com.xemantic.skiagraphia.math.Float4
-import com.xemantic.skiagraphia.math.Float4x4
+import com.xemantic.skiagraphia.math.Mat3f
+import com.xemantic.skiagraphia.math.Mat4f
+import com.xemantic.skiagraphia.math.Vec2
+import com.xemantic.skiagraphia.math.Vec2f
+import com.xemantic.skiagraphia.math.Vec3
+import com.xemantic.skiagraphia.math.Vec3f
+import com.xemantic.skiagraphia.math.Vec4
+import com.xemantic.skiagraphia.math.Vec4f
 import com.xemantic.skiagraphia.math.dot
 import com.xemantic.skiagraphia.math.normalize
 import com.xemantic.skiagraphia.math.rgb
+import com.xemantic.skiagraphia.math.vec2f
 import com.xemantic.skiagraphia.math.xy
 import kotlin.math.max
 import kotlin.test.Test
@@ -34,41 +38,41 @@ import kotlin.test.assertFailsWith
 class ShaderTest {
 
     class Attributes(
-        val position: Float3
+        val position: Vec3
     )
 
     class Varyings(
-        val normal: Float3,
-        val uv: Float2
+        val normal: Vec3,
+        val uv: Vec2
     )
 
     class Lambert(
         @Uniform val albedo: Sampler2D,
-        @Uniform val toLight: Float3
+        @Uniform val toLight: Vec3
     ) : FragmentShader<Varyings> {
 
-        override fun main(input: Varyings): Float4 {
+        override fun main(input: Varyings): Vec4 {
             val color = texture(albedo, input.uv)
-            if (color.a == 0f) discard()
-            return Float4(color.rgb * max(dot(normalize(input.normal), toLight), 0f), color.a)
+            if (color.a == 0.0) discard()
+            return Vec4(color.rgb * max(dot(normalize(input.normal), toLight), 0.0), color.a)
         }
 
     }
 
     class Projection(
-        @Uniform val scale: Float
+        @Uniform val scale: Double
     ) : VertexShader<Attributes, Varyings> {
 
         override fun main(input: Attributes) = VertexOutput(
-            position = Float4(input.position * scale, 1f),
+            position = Vec4(input.position * scale, 1.0),
             varyings = Varyings(normal = input.position, uv = input.position.xy)
         )
 
     }
 
-    private val up = Float3(0f, 1f, 0f)
+    private val up = Vec3(0.0, 1.0, 0.0)
 
-    private val gradient = Sampler2D { uv -> Float4(uv, 0.5f, uv.x) }
+    private val gradient = Sampler2D { uv -> Vec4(uv, 0.5, uv.x) }
 
     @Test
     fun `should run fragment shader on the CPU`() {
@@ -76,24 +80,35 @@ class ShaderTest {
         val shader = Lambert(gradient, up)
 
         // when
-        val color = shader.main(Varyings(normal = up * 4f, uv = Float2(1f, 0.25f)))
+        val color = shader.main(Varyings(normal = up * 4.0, uv = Vec2(1.0, 0.25)))
 
         // then
-        assert(color == Float4(1f, 0.25f, 0.5f, 1f))
+        assert(color == Vec4(1.0, 0.25, 0.5, 1.0))
     }
 
     @Test
     fun `should run vertex shader on the CPU`() {
         // given
-        val shader = Projection(scale = 0.5f)
+        val shader = Projection(scale = 0.5)
 
         // when
-        val output = shader.main(Attributes(position = Float3(2f, 4f, 6f)))
+        val output = shader.main(Attributes(position = Vec3(2.0, 4.0, 6.0)))
 
         // then
-        assert(output.position == Float4(1f, 2f, 3f, 1f))
-        assert(output.varyings.uv == Float2(2f, 4f))
-        assert(output.pointSize == 1f)
+        assert(output.position == Vec4(1.0, 2.0, 3.0, 1.0))
+        assert(output.varyings.uv == Vec2(2.0, 4.0))
+        assert(output.pointSize == 1.0)
+    }
+
+    @Test
+    fun `should sample a texture using floats`() {
+        // when
+        val color = texture(gradient, vec2f(1f, 0.25f))
+        val level = textureLod(gradient, vec2f(1f, 0.25f), lod = 3f)
+
+        // then
+        assert(color == Vec4f(1f, 0.25f, 0.5f, 1f))
+        assert(level == color)
     }
 
     @Test
@@ -102,7 +117,7 @@ class ShaderTest {
         val shader = Lambert(gradient, up)
 
         // when
-        val discarding = { shader.main(Varyings(normal = up, uv = Float2(0f))) }
+        val discarding = { shader.main(Varyings(normal = up, uv = Vec2(0.0))) }
 
         // then
         assertFailsWith<FragmentDiscardedException> { discarding() }
@@ -111,10 +126,10 @@ class ShaderTest {
     @Test
     fun `should sample the base level unless levels are provided`() {
         // when
-        val color = textureLod(gradient, Float2(1f, 0f), lod = 3f)
+        val color = textureLod(gradient, Vec2(1.0, 0.0), lod = 3.0)
 
         // then
-        assert(color == Float4(1f, 0f, 0.5f, 1f))
+        assert(color == Vec4(1.0, 0.0, 0.5, 1.0))
     }
 
     @Test
@@ -130,16 +145,16 @@ class ShaderTest {
     @Test
     fun `should fail to bind uniforms when the compiler plugin is not applied`() {
         // given
-        val shader = Projection(scale = 1f)
+        val shader = Projection(scale = 1.0)
         val binder = object : UniformBinder {
             override fun bind(name: String, value: Float) = Unit
             override fun bind(name: String, value: Int) = Unit
             override fun bind(name: String, value: Boolean) = Unit
-            override fun bind(name: String, value: Float2) = Unit
-            override fun bind(name: String, value: Float3) = Unit
-            override fun bind(name: String, value: Float4) = Unit
-            override fun bind(name: String, value: Float3x3) = Unit
-            override fun bind(name: String, value: Float4x4) = Unit
+            override fun bind(name: String, value: Vec2f) = Unit
+            override fun bind(name: String, value: Vec3f) = Unit
+            override fun bind(name: String, value: Vec4f) = Unit
+            override fun bind(name: String, value: Mat3f) = Unit
+            override fun bind(name: String, value: Mat4f) = Unit
             override fun bind(name: String, value: Sampler2D) = Unit
         }
 
