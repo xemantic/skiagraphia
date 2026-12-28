@@ -60,9 +60,12 @@ this library adds their vector overloads and whatever is missing there.
 Both packages can be imported with a star.
 The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()`.
 
+Values are created with `float2()`, `float3()`, `float4()`, `float3x3()` and `float4x4()`, so that expressions read like the shader generated from them.
+The constructors (`Float4(…)`) do the same.
+
 Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
 so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
-`color = Float4(color.rgb * color.a, color.a)`.
+`color = float4(color.rgb * color.a, color.a)`.
 
 Multi-field value classes are experimental in Kotlin 2.5,
 so a project using this library has to enable them too, otherwise the compiler rejects it as pre-release:

@@ -99,6 +99,31 @@ public final class com/xemantic/skiagraphia/math/ExponentialFunctionsKt {
 	public static final fun sqrt (Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4;
 }
 
+public final class com/xemantic/skiagraphia/math/FactoryFunctionsKt {
+	public static final fun float2 (F)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun float2 (FF)Lcom/xemantic/skiagraphia/math/Float2;
+	public static final fun float3 (F)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun float3 (FFF)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun float3 (FLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun float3 (Lcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float3;
+	public static final fun float3x3 (F)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public static final fun float3x3 (FFFFFFFFF)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public static final fun float3x3 (Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;Lcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public static final fun float3x3 (Lcom/xemantic/skiagraphia/math/Float4x4;)Lcom/xemantic/skiagraphia/math/Float3x3;
+	public static final fun float4 (F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4 (FFFF)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4 (FFLcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4 (FLcom/xemantic/skiagraphia/math/Float2;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4 (FLcom/xemantic/skiagraphia/math/Float3;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4 (Lcom/xemantic/skiagraphia/math/Float2;FF)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4 (Lcom/xemantic/skiagraphia/math/Float2;Lcom/xemantic/skiagraphia/math/Float2;)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4 (Lcom/xemantic/skiagraphia/math/Float3;F)Lcom/xemantic/skiagraphia/math/Float4;
+	public static final fun float4x4 (F)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public static final fun float4x4 (FFFFFFFFFFFFFFFF)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public static final fun float4x4 (Lcom/xemantic/skiagraphia/math/Float3x3;)Lcom/xemantic/skiagraphia/math/Float4x4;
+	public static final fun float4x4 (Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;Lcom/xemantic/skiagraphia/math/Float4;)Lcom/xemantic/skiagraphia/math/Float4x4;
+}
+
 public final class com/xemantic/skiagraphia/math/Float2 {
 	public fun <init> (F)V
 	public fun <init> (FF)V
