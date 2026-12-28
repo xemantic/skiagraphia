@@ -94,6 +94,18 @@ class ExpressionTest {
     }
 
     @Test
+    fun `should translate factory functions like constructors`() {
+        // then
+        translateExpression("float4(v.rgb * x, 1f)") sameAs "vec4(v.rgb * x, 1.0)"
+        translateExpression("float2(x) + float2(v.x, 1f)") sameAs "vec2(x) + vec2(v.x, 1.0)"
+        translateExpression("float3(v.xy, 1f) + float3(x, v.xy)") sameAs "vec3(v.xy, 1.0) + vec3(x, v.xy)"
+        translateExpression("float4(v.xy, v.xy) + float4(x, v)") sameAs "vec4(v.xy, v.xy) + vec4(x, v)"
+        translateExpression("float3x3(m) * float3x3(v, v, v)") sameAs "mat3(m) * mat3(v, v, v)"
+        translateExpression("float4x4(float3x3(1f)) * float4x4(1f)") sameAs "mat4(mat3(1.0)) * mat4(1.0)"
+        translateExpression("float4(w = x, xyz = v)") sameAs "vec4(v, x)"
+    }
+
+    @Test
     fun `should call the same function regardless of the library it comes from`() {
         // then
         translateExpression("Float3(sin(x)) + sin(v)") sameAs "vec3(sin(x)) + sin(v)"

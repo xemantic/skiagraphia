@@ -250,6 +250,7 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
 
     private fun library(name: String, call: IrCall): Expr? = when (name) {
         in sameInGlsl -> call.builtIn(name)
+        in factories -> call.builtIn(call.shaderType().glsl)
         "plus" -> vectorOperation("+", call)
         "minus" -> vectorOperation("-", call)
         "times" -> vectorOperation("*", call)
@@ -455,6 +456,9 @@ internal class Intrinsics(private val lowering: ShaderLowering) {
 }
 
 /** Functions of the math library which are named after the ones of GLSL and accept the same types. */
+/** They do what the constructors do, see [Intrinsics.construct]. */
+private val factories = setOf("float2", "float3", "float4", "float3x3", "float4x4")
+
 private val sameInGlsl = setOf(
     "abs", "sign", "floor", "ceil", "trunc", "fract", "mod", "min", "max", "clamp", "mix", "step", "smoothstep",
     "pow", "exp", "log", "exp2", "log2", "sqrt", "inversesqrt",

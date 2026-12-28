@@ -9,7 +9,7 @@ A shader is a Kotlin class. The compiler plugin translates it to GLSL or to a Fi
 and the same class runs on the CPU, so it can be unit tested.
 
 The expressions inside are written with `skiagraphia-math`, read the `skiagraphia-math` skill first:
-vectors are immutable, literals have to be `Float` (`2f`), and scalar functions come from `kotlin.math`.
+vectors are created with `float4(…)` and are immutable, literals have to be `Float` (`2f`), and scalar functions come from `kotlin.math`.
 
 ## Setup
 
@@ -54,7 +54,7 @@ class Projection(
 ) : VertexShader<Attributes, Varyings> {
 
     override fun main(input: Attributes) = VertexOutput(
-        position = modelViewProjection * Float4(input.position, 1f),
+        position = modelViewProjection * float4(input.position, 1f),
         varyings = Varyings(input.normal)
     )
 
@@ -67,7 +67,7 @@ class Lambert(
 
     override fun main(input: Varyings): Float4 {
         val diffuse = max(dot(normalize(input.normal), toLight), 0f)
-        return Float4(toneMap(baseColor * diffuse), 1f)
+        return float4(toneMap(baseColor * diffuse), 1f)
     }
 
 }
@@ -89,7 +89,7 @@ val fragmentSource: String = glsl<Lambert>(GlslVersion.CORE_330) // desktop Open
 ```kotlin
 class Screen(
     val uv: Float2,
-    @FragCoord val fragCoord: Float4 = Float4(0f)
+    @FragCoord val fragCoord: Float4 = float4(0f)
 )
 
 class Cutout(
@@ -100,7 +100,7 @@ class Cutout(
         val color = texture(image, input.uv)
         if (color.a < 0.5f) discard()
         val stripe = step(1f, mod(input.fragCoord.y, 2f))
-        return Float4(color.rgb * mix(0.8f, 1f, stripe), 1f)
+        return float4(color.rgb * mix(0.8f, 1f, stripe), 1f)
     }
 
 }
@@ -124,13 +124,13 @@ class Hologram(
     override fun MaterialFragment.material(): LitInputs {
         val rim = 1f - getNdotV()
         return LitInputs(
-            baseColor = Float4(color * rim, rim), // pre-multiplied alpha
+            baseColor = float4(color * rim, rim), // pre-multiplied alpha
             roughness = 0.2f
         )
     }
 
     override fun MaterialVertex.materialVertex(inputs: MaterialVertexInputs) = inputs.copy(
-        worldPosition = inputs.worldPosition + Float4(0f, 0.1f * sin(getUserTime().x), 0f, 0f)
+        worldPosition = inputs.worldPosition + float4(0f, 0.1f * sin(getUserTime().x), 0f, 0f)
     )
 
 }
@@ -201,16 +201,16 @@ Read them when something looks wrong on the screen, but never edit them.
 Call the shader like any other class. A sampler is a lambda:
 
 ```kotlin
-val white = Cutout(image = { Float4(1f) }).main(Screen(uv = Float2(0.5f), fragCoord = Float4(1f)))
+val white = Cutout(image = { float4(1f) }).main(Screen(uv = float2(0.5f), fragCoord = float4(1f)))
 ```
 
 For a material pass an object implementing only the functions which it calls, the others throw `NotImplementedError`:
 
 ```kotlin
 class Fragment(private val normal: Float3) : MaterialFragment {
-    override fun getUV0() = Float2(0.5f)
+    override fun getUV0() = float2(0.5f)
     override fun getWorldGeometricNormalVector() = normal
-    override fun getWorldViewVector() = Float3(0f, 0f, 1f)
+    override fun getWorldViewVector() = float3(0f, 0f, 1f)
 }
 
 fun hologramInputs(hologram: Hologram, normal: Float3): LitInputs =
