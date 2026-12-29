@@ -14,6 +14,20 @@
  * limitations under the License.
  */
 
-// No declarations yet. The file is here because a native target without any source produces
-// no klib, which makes publishing the module fail. Remove it once the module has real code.
-package com.xemantic.skiagraphia.math
+package com.xemantic.skiagraphia.benchmarks
+
+import com.xemantic.skiagraphia.math.*
+
+/** The number of vectors processed by one benchmark operation. */
+internal const val COUNT: Int = 1024
+
+/** Sums the components of the transformed vectors, so that no calculation can be eliminated. */
+internal inline fun FloatArray.sumOfVectors(transform: (Vec4f) -> Vec4f): Float {
+    var sum = 0f
+    for (i in 0 until COUNT) {
+        val o = i * 4
+        val r = transform(Vec4f(this[o], this[o + 1], this[o + 2], this[o + 3]))
+        sum += r.x + r.y + r.z + r.w
+    }
+    return sum
+}

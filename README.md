@@ -20,16 +20,73 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/xemantic.com)
 
 > [!NOTE]
-> This project is at its very beginning, the modules listed below are still empty.
+> This project is at its very beginning, of the modules listed below only `skiagraphia-math` has any code so far.
 
 ## Modules
 
 | Module | Purpose |
 |---|---|
-| `skiagraphia-math` | Float based vector arithmetic, the vocabulary shaders are written in |
+| `skiagraphia-math` | Vector arithmetic in double and single precision, the vocabulary shaders are written in |
 | `skiagraphia-compiler-plugin` | Kotlin compiler plugin compiling shaders to Filament materials, GLSL, etc. |
 | `skiagraphia-gradle-plugin` | Gradle plugin applying the compiler plugin to a project |
 | `skiagraphia-filament` | [Filament](https://github.com/google/filament) material wrapping and uniform binding |
+
+## Math
+
+The vocabulary is the one of GLSL, in two precisions:
+
+| GLSL | `Double` | `Float` |
+|---|---|---|
+| `vec2`, `vec3`, `vec4` | `Vec2`, `Vec3`, `Vec4` | `Vec2f`, `Vec3f`, `Vec4f` |
+| `mat3`, `mat4` | `Mat3`, `Mat4` | `Mat3f`, `Mat4f` |
+
+Both have the same functions, and `toVec3f()` or `toVec3()` converts between them.
+Doubles need no `f` after every number, floats are what the GPU takes, and they are faster on some platforms.
+
+```kotlin
+import com.xemantic.skiagraphia.math.*
+import kotlin.math.*
+
+fun blinnPhong(
+    baseColor: Vec3,
+    normal: Vec3,
+    toLight: Vec3,
+    toEye: Vec3,
+    shininess: Double
+): Vec3 {
+    val n = normalize(normal)
+    val l = normalize(toLight)
+    val h = normalize(l + normalize(toEye))
+    val diffuse = max(dot(n, l), 0.0)
+    val specular = pow(max(dot(n, h), 0.0), shininess)
+    return baseColor * diffuse + specular
+}
+```
+
+Scalar functions which Kotlin already has, like `sin()` or `max()`, come from `kotlin.math`,
+this library adds their vector overloads and whatever is missing there.
+Both packages can be imported with a star.
+The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()` in calculations on floats.
+
+Values are created with `vec3()`, `mat4()`, `vec3f()`, `mat4f()` and so on, so that expressions read like the shader generated from them.
+The constructors (`Vec4(…)`) do the same.
+
+Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
+so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
+`color = vec4(color.rgb * color.a, color.a)`.
+
+Multi-field value classes are experimental in Kotlin 2.5,
+so a project using this library has to enable them too, otherwise the compiler rejects it as pre-release:
+
+```kotlin
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xfull-value-classes")
+    }
+}
+```
+
+The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
 
 ## Development
 
