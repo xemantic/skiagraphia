@@ -1,12 +1,12 @@
 ---
 name: skiagraphia-math
-description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Vec2, Vec3, Vec4, Mat3, Mat4 of doubles, Vec2f, Vec3f, Vec4f, Mat3f, Mat4f of floats, swizzles, GLSL functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math, or when translating GLSL to Kotlin.
+description: How to write vector, matrix and shader math in Kotlin with the skiagraphia-math library (Vec2, Vec3, Vec4, Mat3, Mat4 of doubles, Vec2f, Vec3f, Vec4f, Mat3f, Mat4f of floats, swizzles, GLSL functions). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.skiagraphia.math, including shader and Filament material classes, or when translating GLSL to Kotlin.
 ---
 
 # Using skiagraphia-math
 
 Write the math as in GLSL, either in doubles (`vec3` → `Vec3`, `mat4` → `Mat4`), or in floats (`Vec3f`, `Mat4f`).
-The same code runs on the CPU, on every target of the library.
+The same code runs on the CPU, on every target of the library, and is translated to GLSL and Filament when used in a shader class.
 
 ## Setup
 
@@ -22,6 +22,8 @@ kotlin {
 ```
 
 The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
+
+The `com.xemantic.skiagraphia` Gradle plugin sets it already.
 
 ## Names
 
@@ -47,6 +49,7 @@ fun shade(baseColor: Vec4f, light: Float): Vec4f = vec4f(baseColor.rgb * light, 
 - Use doubles by default, and floats when `Float` data dominates, or when the speed matters.
 - Do not mix both in one expression, it does not compile. Convert with `toVec3f()`, `toVec3()`, `toMat4f()`, and so on.
 - Keep bulk data, like positions of particles, in a `FloatArray` in both cases, because the GPU needs floats.
+- Code called from a shader class can use both, see the `skiagraphia-shader` skill.
 
 ## Imports
 
@@ -177,6 +180,9 @@ but not `max(0.0, v)`.
 - `pow(x, y)` with a negative `x` is undefined in GLSL, even when the CPU gives a number. Use `x * x` or `abs(x)`.
 - `smoothstep(edge0, edge1, x)` needs `edge0 < edge1`. For a falling edge write `1.0 - smoothstep(…)`.
 - `refract()` and `reflect()` expect the incident vector to point towards the surface, and `n` to be normalized.
+- Code called from a shader class has more restrictions, for example no `Long`, arrays, `null` or recursion.
+  The compiler plugin reports them as errors at the place to fix.
+  See the `skiagraphia-shader` skill.
 
 ## Testing
 

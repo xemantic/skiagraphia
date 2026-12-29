@@ -1,0 +1,609 @@
+public final class com/xemantic/skiagraphia/filament/Blending : java/lang/Enum {
+	public static final field ADD Lcom/xemantic/skiagraphia/filament/Blending;
+	public static final field FADE Lcom/xemantic/skiagraphia/filament/Blending;
+	public static final field MASKED Lcom/xemantic/skiagraphia/filament/Blending;
+	public static final field MULTIPLY Lcom/xemantic/skiagraphia/filament/Blending;
+	public static final field OPAQUE Lcom/xemantic/skiagraphia/filament/Blending;
+	public static final field SCREEN Lcom/xemantic/skiagraphia/filament/Blending;
+	public static final field TRANSPARENT Lcom/xemantic/skiagraphia/filament/Blending;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/Blending;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/Blending;
+}
+
+public final class com/xemantic/skiagraphia/filament/ClothInputs : com/xemantic/skiagraphia/filament/MaterialInputs {
+	public fun <init> ()V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;DDLcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;DD)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;DDLcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAmbientOcclusion ()D
+	public fun getBaseColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getEmissive ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPostLightingColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPostLightingMixFactor ()D
+	public final fun getRoughness ()D
+	public final fun getShadowStrength ()D
+	public final fun getSheenColor ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getSubsurfaceColor ()Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/ClothMaterial : com/xemantic/skiagraphia/filament/SurfaceMaterial {
+}
+
+public final class com/xemantic/skiagraphia/filament/ClothMaterial$DefaultImpls {
+	public static fun bentNormal (Lcom/xemantic/skiagraphia/filament/ClothMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/ClothMaterial;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/ClothMaterial;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public static fun normal (Lcom/xemantic/skiagraphia/filament/ClothMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/CoatedMaterial : com/xemantic/skiagraphia/filament/SurfaceMaterial {
+	public fun clearCoatNormal (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public final class com/xemantic/skiagraphia/filament/CoatedMaterial$DefaultImpls {
+	public static fun bentNormal (Lcom/xemantic/skiagraphia/filament/CoatedMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/CoatedMaterial;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun clearCoatNormal (Lcom/xemantic/skiagraphia/filament/CoatedMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/CoatedMaterial;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public static fun normal (Lcom/xemantic/skiagraphia/filament/CoatedMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public final class com/xemantic/skiagraphia/filament/ColorFunctionsKt {
+	public static final fun inverseTonemap (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun inverseTonemap (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun inverseTonemapSRGB (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun inverseTonemapSRGB (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun luminance (Lcom/xemantic/skiagraphia/math/Vec3;)D
+	public static final fun luminance (Lcom/xemantic/skiagraphia/math/Vec3f;)F
+	public static final fun ycbcrToRgb (DLcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun ycbcrToRgb (FLcom/xemantic/skiagraphia/math/Vec2f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+}
+
+public final class com/xemantic/skiagraphia/filament/Culling : java/lang/Enum {
+	public static final field BACK Lcom/xemantic/skiagraphia/filament/Culling;
+	public static final field FRONT Lcom/xemantic/skiagraphia/filament/Culling;
+	public static final field FRONT_AND_BACK Lcom/xemantic/skiagraphia/filament/Culling;
+	public static final field NONE Lcom/xemantic/skiagraphia/filament/Culling;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/Culling;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/Culling;
+}
+
+public final class com/xemantic/skiagraphia/filament/LitInputs : com/xemantic/skiagraphia/filament/MaterialInputs {
+	public fun <init> ()V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;DDDDLcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;DDDDLcom/xemantic/skiagraphia/math/Vec3;DDDDDLcom/xemantic/skiagraphia/math/Vec3;DLcom/xemantic/skiagraphia/math/Vec3;DLcom/xemantic/skiagraphia/math/Vec3;DDDDLcom/xemantic/skiagraphia/math/Vec4;DD)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;DDDDLcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;DDDDLcom/xemantic/skiagraphia/math/Vec3;DDDDDLcom/xemantic/skiagraphia/math/Vec3;DLcom/xemantic/skiagraphia/math/Vec3;DLcom/xemantic/skiagraphia/math/Vec3;DDDDLcom/xemantic/skiagraphia/math/Vec4;DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAbsorption ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getAmbientOcclusion ()D
+	public final fun getAnisotropy ()D
+	public final fun getAnisotropyDirection ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getBaseColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public final fun getClearCoat ()D
+	public final fun getClearCoatRoughness ()D
+	public final fun getDiffuseTransmission ()D
+	public final fun getDiffuseTransmissionColor ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getDispersion ()D
+	public fun getEmissive ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public final fun getIor ()D
+	public final fun getIridescence ()D
+	public final fun getIridescenceIor ()D
+	public final fun getIridescenceThickness ()D
+	public final fun getMetallic ()D
+	public final fun getMicroThickness ()D
+	public fun getPostLightingColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPostLightingMixFactor ()D
+	public final fun getReflectance ()D
+	public final fun getRetroreflection ()D
+	public final fun getRoughness ()D
+	public final fun getShadowStrength ()D
+	public final fun getSheenColor ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getSheenRoughness ()D
+	public final fun getSpecularColorFactor ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getSpecularFactor ()D
+	public final fun getThickness ()D
+	public final fun getTransmission ()D
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/LitMaterial : com/xemantic/skiagraphia/filament/CoatedMaterial {
+}
+
+public final class com/xemantic/skiagraphia/filament/LitMaterial$DefaultImpls {
+	public static fun bentNormal (Lcom/xemantic/skiagraphia/filament/LitMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/LitMaterial;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun clearCoatNormal (Lcom/xemantic/skiagraphia/filament/LitMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/LitMaterial;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public static fun normal (Lcom/xemantic/skiagraphia/filament/LitMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/Material : com/xemantic/skiagraphia/shader/Shader {
+	public abstract fun material (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/filament/MaterialInputs;
+	public fun materialVertex (Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+}
+
+public final class com/xemantic/skiagraphia/filament/Material$DefaultImpls {
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/Material;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/Material;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/MaterialContext {
+	public fun getClipFromViewMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getClipFromWorldMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getEV100 ()D
+	public fun getExposure ()D
+	public fun getEyeFromViewMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getEyeIndex ()I
+	public fun getMaterialGlobal0 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getMaterialGlobal1 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getMaterialGlobal2 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getMaterialGlobal3 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getObjectUserData ()D
+	public fun getResolution ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getTime ()D
+	public fun getUserTime ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getUserTimeMod (D)D
+	public fun getUserWorldFromWorldMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getViewFromClipMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getViewFromWorldMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getWorldCameraPosition ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getWorldFromClipMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getWorldFromViewMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun uvToRenderTargetUV (Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+}
+
+public final class com/xemantic/skiagraphia/filament/MaterialContext$DefaultImpls {
+	public static fun getClipFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getClipFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getEV100 (Lcom/xemantic/skiagraphia/filament/MaterialContext;)D
+	public static fun getExposure (Lcom/xemantic/skiagraphia/filament/MaterialContext;)D
+	public static fun getEyeFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getEyeIndex (Lcom/xemantic/skiagraphia/filament/MaterialContext;)I
+	public static fun getMaterialGlobal0 (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal1 (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal2 (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal3 (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getObjectUserData (Lcom/xemantic/skiagraphia/filament/MaterialContext;)D
+	public static fun getResolution (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getTime (Lcom/xemantic/skiagraphia/filament/MaterialContext;)D
+	public static fun getUserTime (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getUserTimeMod (Lcom/xemantic/skiagraphia/filament/MaterialContext;D)D
+	public static fun getUserWorldFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getViewFromClipMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getViewFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldCameraPosition (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldFromClipMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialContext;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun uvToRenderTargetUV (Lcom/xemantic/skiagraphia/filament/MaterialContext;Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/MaterialFragment : com/xemantic/skiagraphia/filament/SurfaceFragment {
+	public fun getNdotV ()D
+	public fun getWorldNormalVector ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getWorldReflectedVector ()Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public final class com/xemantic/skiagraphia/filament/MaterialFragment$DefaultImpls {
+	public static fun getClipFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getClipFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getColor (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getEV100 (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)D
+	public static fun getExposure (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)D
+	public static fun getEyeFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getEyeIndex (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)I
+	public static fun getMaskThreshold (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)D
+	public static fun getMaterialGlobal0 (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal1 (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal2 (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal3 (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getNdotV (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)D
+	public static fun getNormalizedViewportCoord (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getObjectUserData (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)D
+	public static fun getResolution (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getTime (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)D
+	public static fun getUV0 (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static fun getUV1 (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static fun getUserTime (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getUserTimeMod (Lcom/xemantic/skiagraphia/filament/MaterialFragment;D)D
+	public static fun getUserWorldFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getUserWorldPosition (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getViewFromClipMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getViewFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldCameraPosition (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldFromClipMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldGeometricNormalVector (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldNormalVector (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldPosition (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldReflectedVector (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldTangentFrame (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Mat3;
+	public static fun getWorldViewVector (Lcom/xemantic/skiagraphia/filament/MaterialFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun uvToRenderTargetUV (Lcom/xemantic/skiagraphia/filament/MaterialFragment;Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/MaterialInputs {
+	public abstract fun getBaseColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public abstract fun getEmissive ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public abstract fun getPostLightingColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public abstract fun getPostLightingMixFactor ()D
+}
+
+public final class com/xemantic/skiagraphia/filament/MaterialKt {
+	public static final fun filamentMaterial ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/xemantic/skiagraphia/filament/MaterialSettings : java/lang/annotation/Annotation {
+	public abstract fun alphaToCoverage ()Z
+	public abstract fun blending ()Lcom/xemantic/skiagraphia/filament/Blending;
+	public abstract fun clearCoatIorChange ()Z
+	public abstract fun colorWrite ()Z
+	public abstract fun culling ()Lcom/xemantic/skiagraphia/filament/Culling;
+	public abstract fun depthCulling ()Z
+	public abstract fun depthWrite ()Z
+	public abstract fun doubleSided ()Z
+	public abstract fun flipUV ()Z
+	public abstract fun highPrecision ()Z
+	public abstract fun maskThreshold ()D
+	public abstract fun multiBounceAmbientOcclusion ()Z
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun postLightingBlending ()Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+	public abstract fun quality ()Lcom/xemantic/skiagraphia/filament/Quality;
+	public abstract fun reflections ()Lcom/xemantic/skiagraphia/filament/Reflections;
+	public abstract fun refractionMode ()Lcom/xemantic/skiagraphia/filament/RefractionMode;
+	public abstract fun refractionType ()Lcom/xemantic/skiagraphia/filament/RefractionType;
+	public abstract fun requires ()[Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public abstract fun shadowMultiplier ()Z
+	public abstract fun specularAmbientOcclusion ()Lcom/xemantic/skiagraphia/filament/SpecularAmbientOcclusion;
+	public abstract fun specularAntiAliasing ()Z
+	public abstract fun specularAntiAliasingThreshold ()D
+	public abstract fun specularAntiAliasingVariance ()D
+	public abstract fun transparency ()Lcom/xemantic/skiagraphia/filament/Transparency;
+	public abstract fun transparentShadow ()Z
+	public abstract fun variantFilter ()[Lcom/xemantic/skiagraphia/filament/Variant;
+	public abstract fun vertexDomain ()Lcom/xemantic/skiagraphia/filament/VertexDomain;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/MaterialVertex : com/xemantic/skiagraphia/filament/MaterialContext {
+	public fun getCustom0 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getCustom1 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getCustom2 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getCustom3 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getCustom4 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getCustom5 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getCustom6 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getCustom7 ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPosition ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getVertexIndex ()I
+	public fun getWorldFromModelMatrix ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public fun getWorldFromModelNormalMatrix ()Lcom/xemantic/skiagraphia/math/Mat3;
+}
+
+public final class com/xemantic/skiagraphia/filament/MaterialVertex$DefaultImpls {
+	public static fun getClipFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getClipFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getCustom0 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getCustom1 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getCustom2 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getCustom3 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getCustom4 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getCustom5 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getCustom6 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getCustom7 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getEV100 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)D
+	public static fun getExposure (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)D
+	public static fun getEyeFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getEyeIndex (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)I
+	public static fun getMaterialGlobal0 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal1 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal2 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal3 (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getObjectUserData (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)D
+	public static fun getPosition (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getResolution (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getTime (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)D
+	public static fun getUserTime (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getUserTimeMod (Lcom/xemantic/skiagraphia/filament/MaterialVertex;D)D
+	public static fun getUserWorldFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getVertexIndex (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)I
+	public static fun getViewFromClipMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getViewFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldCameraPosition (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldFromClipMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldFromModelMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldFromModelNormalMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat3;
+	public static fun getWorldFromViewMatrix (Lcom/xemantic/skiagraphia/filament/MaterialVertex;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun uvToRenderTargetUV (Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+}
+
+public final class com/xemantic/skiagraphia/filament/MaterialVertexInputs {
+	public fun <init> ()V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Mat4;)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Mat4;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy (Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Mat4;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public static synthetic fun copy$default (Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec2;Lcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Mat4;ILjava/lang/Object;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public final fun getClipSpaceTransform ()Lcom/xemantic/skiagraphia/math/Mat4;
+	public final fun getColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public final fun getUv0 ()Lcom/xemantic/skiagraphia/math/Vec2;
+	public final fun getUv1 ()Lcom/xemantic/skiagraphia/math/Vec2;
+	public final fun getWorldNormal ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getWorldPosition ()Lcom/xemantic/skiagraphia/math/Vec4;
+}
+
+public final class com/xemantic/skiagraphia/filament/MathFunctionsKt {
+	public static final field HALF_PI D
+	public static final field PI D
+	public static final fun max3 (Lcom/xemantic/skiagraphia/math/Vec3;)D
+	public static final fun max3 (Lcom/xemantic/skiagraphia/math/Vec3f;)F
+	public static final fun min3 (Lcom/xemantic/skiagraphia/math/Vec3;)D
+	public static final fun min3 (Lcom/xemantic/skiagraphia/math/Vec3f;)F
+	public static final fun mulMat3x3Float3 (Lcom/xemantic/skiagraphia/math/Mat4;Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun mulMat3x3Float3 (Lcom/xemantic/skiagraphia/math/Mat4f;Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun mulMat4x4Float3 (Lcom/xemantic/skiagraphia/math/Mat4;Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun mulMat4x4Float3 (Lcom/xemantic/skiagraphia/math/Mat4f;Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec4f;
+	public static final fun pow4 (D)D
+	public static final fun pow4 (F)F
+	public static final fun pow5 (D)D
+	public static final fun pow5 (F)F
+	public static final fun saturate (D)D
+	public static final fun saturate (F)F
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec2f;)Lcom/xemantic/skiagraphia/math/Vec2f;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec4;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun saturate (Lcom/xemantic/skiagraphia/math/Vec4f;)Lcom/xemantic/skiagraphia/math/Vec4f;
+	public static final fun sq (D)D
+	public static final fun sq (F)F
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec2f;)Lcom/xemantic/skiagraphia/math/Vec2f;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec3;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec3f;)Lcom/xemantic/skiagraphia/math/Vec3f;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec4;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static final fun sq (Lcom/xemantic/skiagraphia/math/Vec4f;)Lcom/xemantic/skiagraphia/math/Vec4f;
+}
+
+public final class com/xemantic/skiagraphia/filament/PostLightingBlending : java/lang/Enum {
+	public static final field ADD Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+	public static final field MULTIPLY Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+	public static final field OPAQUE Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+	public static final field SCREEN Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+	public static final field TRANSPARENT Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/PostLightingBlending;
+}
+
+public final class com/xemantic/skiagraphia/filament/Quality : java/lang/Enum {
+	public static final field DEFAULT Lcom/xemantic/skiagraphia/filament/Quality;
+	public static final field HIGH Lcom/xemantic/skiagraphia/filament/Quality;
+	public static final field LOW Lcom/xemantic/skiagraphia/filament/Quality;
+	public static final field NORMAL Lcom/xemantic/skiagraphia/filament/Quality;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/Quality;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/Quality;
+}
+
+public final class com/xemantic/skiagraphia/filament/Reflections : java/lang/Enum {
+	public static final field DEFAULT Lcom/xemantic/skiagraphia/filament/Reflections;
+	public static final field SCREENSPACE Lcom/xemantic/skiagraphia/filament/Reflections;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/Reflections;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/Reflections;
+}
+
+public final class com/xemantic/skiagraphia/filament/RefractionMode : java/lang/Enum {
+	public static final field CUBEMAP Lcom/xemantic/skiagraphia/filament/RefractionMode;
+	public static final field NONE Lcom/xemantic/skiagraphia/filament/RefractionMode;
+	public static final field SCREENSPACE Lcom/xemantic/skiagraphia/filament/RefractionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/RefractionMode;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/RefractionMode;
+}
+
+public final class com/xemantic/skiagraphia/filament/RefractionType : java/lang/Enum {
+	public static final field SOLID Lcom/xemantic/skiagraphia/filament/RefractionType;
+	public static final field THIN Lcom/xemantic/skiagraphia/filament/RefractionType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/RefractionType;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/RefractionType;
+}
+
+public final class com/xemantic/skiagraphia/filament/SpecularAmbientOcclusion : java/lang/Enum {
+	public static final field BENT_NORMALS Lcom/xemantic/skiagraphia/filament/SpecularAmbientOcclusion;
+	public static final field NONE Lcom/xemantic/skiagraphia/filament/SpecularAmbientOcclusion;
+	public static final field SIMPLE Lcom/xemantic/skiagraphia/filament/SpecularAmbientOcclusion;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/SpecularAmbientOcclusion;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/SpecularAmbientOcclusion;
+}
+
+public final class com/xemantic/skiagraphia/filament/SpecularGlossinessInputs : com/xemantic/skiagraphia/filament/MaterialInputs {
+	public fun <init> ()V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;DDLcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;DDDDLcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;DD)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;DDLcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec3;DDDDLcom/xemantic/skiagraphia/math/Vec3;Lcom/xemantic/skiagraphia/math/Vec4;DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAmbientOcclusion ()D
+	public final fun getAnisotropy ()D
+	public final fun getAnisotropyDirection ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getBaseColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public final fun getClearCoat ()D
+	public final fun getClearCoatRoughness ()D
+	public fun getEmissive ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public final fun getGlossiness ()D
+	public fun getPostLightingColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPostLightingMixFactor ()D
+	public final fun getShadowStrength ()D
+	public final fun getSheenColor ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getSheenRoughness ()D
+	public final fun getSpecularColor ()Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/SpecularGlossinessMaterial : com/xemantic/skiagraphia/filament/CoatedMaterial {
+}
+
+public final class com/xemantic/skiagraphia/filament/SpecularGlossinessMaterial$DefaultImpls {
+	public static fun bentNormal (Lcom/xemantic/skiagraphia/filament/SpecularGlossinessMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/SpecularGlossinessMaterial;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun clearCoatNormal (Lcom/xemantic/skiagraphia/filament/SpecularGlossinessMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/SpecularGlossinessMaterial;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public static fun normal (Lcom/xemantic/skiagraphia/filament/SpecularGlossinessMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public final class com/xemantic/skiagraphia/filament/SubsurfaceInputs : com/xemantic/skiagraphia/filament/MaterialInputs {
+	public fun <init> ()V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;DDDDLcom/xemantic/skiagraphia/math/Vec4;DDLcom/xemantic/skiagraphia/math/Vec3;DDDLcom/xemantic/skiagraphia/math/Vec4;DD)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;DDDDLcom/xemantic/skiagraphia/math/Vec4;DDLcom/xemantic/skiagraphia/math/Vec3;DDDLcom/xemantic/skiagraphia/math/Vec4;DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAmbientOcclusion ()D
+	public fun getBaseColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getEmissive ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public final fun getIridescence ()D
+	public final fun getIridescenceIor ()D
+	public final fun getIridescenceThickness ()D
+	public final fun getMetallic ()D
+	public fun getPostLightingColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPostLightingMixFactor ()D
+	public final fun getReflectance ()D
+	public final fun getRoughness ()D
+	public final fun getShadowStrength ()D
+	public final fun getSubsurfaceColor ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public final fun getSubsurfacePower ()D
+	public final fun getThickness ()D
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/SubsurfaceMaterial : com/xemantic/skiagraphia/filament/SurfaceMaterial {
+}
+
+public final class com/xemantic/skiagraphia/filament/SubsurfaceMaterial$DefaultImpls {
+	public static fun bentNormal (Lcom/xemantic/skiagraphia/filament/SubsurfaceMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/SubsurfaceMaterial;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/SubsurfaceMaterial;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public static fun normal (Lcom/xemantic/skiagraphia/filament/SubsurfaceMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/SurfaceFragment : com/xemantic/skiagraphia/filament/MaterialContext {
+	public fun getColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getMaskThreshold ()D
+	public fun getNormalizedViewportCoord ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getUV0 ()Lcom/xemantic/skiagraphia/math/Vec2;
+	public fun getUV1 ()Lcom/xemantic/skiagraphia/math/Vec2;
+	public fun getUserWorldPosition ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getWorldGeometricNormalVector ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getWorldPosition ()Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun getWorldTangentFrame ()Lcom/xemantic/skiagraphia/math/Mat3;
+	public fun getWorldViewVector ()Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public final class com/xemantic/skiagraphia/filament/SurfaceFragment$DefaultImpls {
+	public static fun getClipFromViewMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getClipFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getColor (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getEV100 (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)D
+	public static fun getExposure (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)D
+	public static fun getEyeFromViewMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getEyeIndex (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)I
+	public static fun getMaskThreshold (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)D
+	public static fun getMaterialGlobal0 (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal1 (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal2 (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getMaterialGlobal3 (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getNormalizedViewportCoord (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getObjectUserData (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)D
+	public static fun getResolution (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getTime (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)D
+	public static fun getUV0 (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static fun getUV1 (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec2;
+	public static fun getUserTime (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec4;
+	public static fun getUserTimeMod (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;D)D
+	public static fun getUserWorldFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getUserWorldPosition (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getViewFromClipMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getViewFromWorldMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldCameraPosition (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldFromClipMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldFromViewMatrix (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat4;
+	public static fun getWorldGeometricNormalVector (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldPosition (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun getWorldTangentFrame (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Mat3;
+	public static fun getWorldViewVector (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun uvToRenderTargetUV (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;Lcom/xemantic/skiagraphia/math/Vec2;)Lcom/xemantic/skiagraphia/math/Vec2;
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/SurfaceMaterial : com/xemantic/skiagraphia/filament/Material {
+	public fun bentNormal (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public fun normal (Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public final class com/xemantic/skiagraphia/filament/SurfaceMaterial$DefaultImpls {
+	public static fun bentNormal (Lcom/xemantic/skiagraphia/filament/SurfaceMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/SurfaceMaterial;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/SurfaceMaterial;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+	public static fun normal (Lcom/xemantic/skiagraphia/filament/SurfaceMaterial;Lcom/xemantic/skiagraphia/filament/SurfaceFragment;)Lcom/xemantic/skiagraphia/math/Vec3;
+}
+
+public final class com/xemantic/skiagraphia/filament/Transparency : java/lang/Enum {
+	public static final field DEFAULT Lcom/xemantic/skiagraphia/filament/Transparency;
+	public static final field TWO_PASSES_ONE_SIDE Lcom/xemantic/skiagraphia/filament/Transparency;
+	public static final field TWO_PASSES_TWO_SIDES Lcom/xemantic/skiagraphia/filament/Transparency;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/Transparency;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/Transparency;
+}
+
+public final class com/xemantic/skiagraphia/filament/UnlitInputs : com/xemantic/skiagraphia/filament/MaterialInputs {
+	public fun <init> ()V
+	public fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec4;DD)V
+	public synthetic fun <init> (Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec4;Lcom/xemantic/skiagraphia/math/Vec4;DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getBaseColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getEmissive ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPostLightingColor ()Lcom/xemantic/skiagraphia/math/Vec4;
+	public fun getPostLightingMixFactor ()D
+	public final fun getShadowStrength ()D
+}
+
+public abstract interface class com/xemantic/skiagraphia/filament/UnlitMaterial : com/xemantic/skiagraphia/filament/Material {
+}
+
+public final class com/xemantic/skiagraphia/filament/UnlitMaterial$DefaultImpls {
+	public static fun bindUniforms (Lcom/xemantic/skiagraphia/filament/UnlitMaterial;Lcom/xemantic/skiagraphia/shader/UniformBinder;)V
+	public static fun materialVertex (Lcom/xemantic/skiagraphia/filament/UnlitMaterial;Lcom/xemantic/skiagraphia/filament/MaterialVertex;Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;)Lcom/xemantic/skiagraphia/filament/MaterialVertexInputs;
+}
+
+public final class com/xemantic/skiagraphia/filament/Variant : java/lang/Enum {
+	public static final field FOG Lcom/xemantic/skiagraphia/filament/Variant;
+	public static final field MOTION_VECTORS Lcom/xemantic/skiagraphia/filament/Variant;
+	public static final field SHADOW_RECEIVER Lcom/xemantic/skiagraphia/filament/Variant;
+	public static final field SKINNING Lcom/xemantic/skiagraphia/filament/Variant;
+	public static final field SSR Lcom/xemantic/skiagraphia/filament/Variant;
+	public static final field STEREO Lcom/xemantic/skiagraphia/filament/Variant;
+	public static final field VSM Lcom/xemantic/skiagraphia/filament/Variant;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/Variant;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/Variant;
+}
+
+public final class com/xemantic/skiagraphia/filament/VertexAttribute : java/lang/Enum {
+	public static final field COLOR Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM0 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM1 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM2 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM3 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM4 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM5 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM6 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field CUSTOM7 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field POSITION Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field TANGENTS Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field UV0 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static final field UV1 Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/VertexAttribute;
+}
+
+public final class com/xemantic/skiagraphia/filament/VertexDomain : java/lang/Enum {
+	public static final field DEVICE Lcom/xemantic/skiagraphia/filament/VertexDomain;
+	public static final field OBJECT Lcom/xemantic/skiagraphia/filament/VertexDomain;
+	public static final field VIEW Lcom/xemantic/skiagraphia/filament/VertexDomain;
+	public static final field WORLD Lcom/xemantic/skiagraphia/filament/VertexDomain;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/xemantic/skiagraphia/filament/VertexDomain;
+	public static fun values ()[Lcom/xemantic/skiagraphia/filament/VertexDomain;
+}
+

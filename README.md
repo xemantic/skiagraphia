@@ -20,16 +20,17 @@ Kotlin Multiplatform vector math that runs on the CPU and compiles to GPU shader
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/xemantic.com)
 
 > [!NOTE]
-> This project is at its very beginning, of the modules listed below only `skiagraphia-math` has any code so far.
+> This project is at its very beginning, the API may change, and the generated shaders were validated only by `glslang` and `matc`, not by running them on GPUs.
 
 ## Modules
 
 | Module | Purpose |
 |---|---|
 | `skiagraphia-math` | Vector arithmetic in double and single precision, the vocabulary shaders are written in |
+| `skiagraphia-shader` | API for writing vertex and fragment shaders translated to GLSL |
 | `skiagraphia-compiler-plugin` | Kotlin compiler plugin compiling shaders to Filament materials, GLSL, etc. |
 | `skiagraphia-gradle-plugin` | Gradle plugin applying the compiler plugin to a project |
-| `skiagraphia-filament` | [Filament](https://github.com/google/filament) material wrapping and uniform binding |
+| `skiagraphia-filament` | API for writing [Filament](https://github.com/google/filament) materials, and the functions it adds to GLSL |
 
 ## Math
 
@@ -42,6 +43,8 @@ The vocabulary is the one of GLSL, in two precisions:
 
 Both have the same functions, and `toVec3f()` or `toVec3()` converts between them.
 Doubles need no `f` after every number, floats are what the GPU takes, and they are faster on some platforms.
+
+A shader can use both, see [Precision](#precision).
 
 ```kotlin
 import com.xemantic.skiagraphia.math.*
@@ -87,6 +90,130 @@ kotlin {
 ```
 
 The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
+
+## Shaders
+
+Apply the Gradle plugin, which also enables the value classes mentioned above:
+
+```kotlin
+plugins {
+    kotlin("multiplatform") version "2.5.0"
+    id("com.xemantic.skiagraphia") version "…"
+}
+
+kotlin {
+    sourceSets {
+        commonMain {
+            dependencies {
+                implementation("com.xemantic.skiagraphia:skiagraphia-shader:…") // GLSL
+                implementation("com.xemantic.skiagraphia:skiagraphia-filament:…") // Filament materials
+            }
+        }
+    }
+}
+```
+
+A shader is a class, its uniforms are properties, and the varyings are a class shared by both stages:
+
+```kotlin
+class Attributes(val position: Vec3, val normal: Vec3)
+
+class Varyings(val normal: Vec3)
+
+class Projection(
+    @Uniform val modelViewProjection: Mat4
+) : VertexShader<Attributes, Varyings> {
+
+    override fun main(input: Attributes) = VertexOutput(
+        position = modelViewProjection * vec4(input.position, 1.0),
+        varyings = Varyings(input.normal)
+    )
+
+}
+
+class Lambert(
+    @Uniform val baseColor: Vec3,
+    @Uniform val toLight: Vec3
+) : FragmentShader<Varyings> {
+
+    override fun main(input: Varyings) =
+        vec4(baseColor * max(dot(normalize(input.normal), toLight), 0.0), 1.0)
+
+}
+
+val vertexSource: String = glsl<Projection>()
+val fragmentSource: String = glsl<Lambert>(GlslVersion.CORE_330) // GLSL ES 3.00 by default
+```
+
+The compiler replaces `glsl<Lambert>()` with a constant.
+Call `bindUniforms()` of an instance to pass the names and values of its uniforms to the graphics API of your choice.
+
+The same class runs on the CPU, so it can be tested like any other code:
+
+```kotlin
+val color = Lambert(baseColor, toLight).main(Varyings(normal))
+```
+
+A Filament material implements the interface named after its shading model:
+
+```kotlin
+@MaterialSettings(blending = Blending.TRANSPARENT)
+class Hologram(
+    @Uniform val color: Vec3,
+    @Uniform val normalMap: Sampler2D
+) : LitMaterial {
+
+    override fun SurfaceFragment.normal() = texture(normalMap, getUV0()).xyz * 2.0 - 1.0
+
+    override fun MaterialFragment.material(): LitInputs {
+        val rim = 1.0 - getNdotV()
+        return LitInputs(
+            baseColor = vec4(color * rim, rim),
+            roughness = 0.2
+        )
+    }
+
+}
+
+val source: String = filamentMaterial<Hologram>() // the content of a .mat file
+```
+
+On the CPU, `MaterialFragment` is an interface to implement, only with the functions the material calls.
+
+All the shaders are also written as `.vert`, `.frag` and `.mat` files to `build/generated/skiagraphia`,
+so that `matc` can compile them, use `skiagraphia { outputDirectory = … }` to change it.
+
+A shader can use numbers, vectors, matrices, `if`, `when`, loops counting integers, functions and classes of the same module holding values,
+inline functions with lambdas, and most of `kotlin.math`.
+Anything else, like `Long`, arrays, `null`, recursion or exceptions, is a compilation error pointing at the place to fix.
+
+### Precision
+
+The GPU has only floats, so `Double`, `Vec3` and `Mat4` become `float`, `vec3` and `mat4` there, exactly like `Float`, `Vec3f` and `Mat4f`.
+A shader can use both, uniforms, attributes and varyings included,
+and conversions between them, like `toVec4()`, disappear from the generated source.
+What the API passes to a shader and expects from it consists of doubles, only `bindUniforms()` passes floats.
+
+## Filament functions
+
+`skiagraphia-filament` also has the functions of the [shader public API of Filament](https://google.github.io/filament/Materials.md.html#shaderpublicapis) which depend only on their arguments,
+under the same names:
+
+| Functions | Purpose |
+|---|---|
+| `PI`, `HALF_PI` | constants |
+| `saturate`, `sq`, `pow4`, `pow5`, `max3`, `min3` | arithmetic |
+| `mulMat4x4Float3`, `mulMat3x3Float3` | transforming a point, and a direction |
+| `luminance`, `ycbcrToRgb`, `inverseTonemap`, `inverseTonemapSRGB` | colors, a material can use them only in its fragment stage |
+
+```kotlin
+import com.xemantic.skiagraphia.filament.*
+import com.xemantic.skiagraphia.math.*
+
+fun schlick(f0: Vec3, nDotV: Double): Vec3 = f0 + (1.0 - f0) * pow5(1.0 - saturate(nDotV))
+```
+
+When `kotlin.math` is imported with a star too, add `import com.xemantic.skiagraphia.filament.PI`, because both packages have a `PI`.
 
 ## Development
 

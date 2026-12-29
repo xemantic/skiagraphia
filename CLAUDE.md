@@ -89,6 +89,11 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 - Do not add a scalar function to `skiagraphia-math` when `kotlin.math` has an overload of the same name and parameters (`sin`, `sqrt`, `max`, …):
   star-importing both packages would make every call ambiguous.
   Add only the vector overloads, the compiler plugin is meant to resolve the `kotlin.math` ones.
+- Modules compiled with `skiagraphia-compiler-plugin` must have incremental compilation disabled, which is what the Gradle plugin does:
+  an incremental build passes only the changed files to the compiler, so the bodies of the functions a shader calls are missing from the IR,
+  and a shader does not get recompiled when only a function it calls has changed.
+- The IR contains names and origins which the compiler does not document (`$this$run`, `tmp0_subject`, `throwNoWhenBranchMatchedException`),
+  so after updating Kotlin expect failures in `skiagraphia-compiler-plugin` tests rather than compilation errors.
 - `skiagraphia-math` has every type and function twice, for `Double` (`Vec3.kt`, `CommonFunctions.kt`) and for `Float` (`Vec3f.kt`, `CommonFunctionsFloat.kt`), tests included.
   A shared interface would be 5 to 18 times slower, so change both copies together.
 - The vector functions of `skiagraphia-math` are `inline` on purpose, despite `NOTHING_TO_INLINE`:
