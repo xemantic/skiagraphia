@@ -37,11 +37,11 @@ public inline fun sign(x: Vec3f): Vec3f = x.map { kotlin.math.sign(it) }
 public inline fun sign(x: Vec4f): Vec4f = x.map { kotlin.math.sign(it) }
 
 /** Rounds towards negative infinity. */
-public inline fun floor(x: Vec2f): Vec2f = x.map { kotlin.math.floor(it) }
+public inline fun floor(x: Vec2f): Vec2f = x.map { floor(it) }
 
-public inline fun floor(x: Vec3f): Vec3f = x.map { kotlin.math.floor(it) }
+public inline fun floor(x: Vec3f): Vec3f = x.map { floor(it) }
 
-public inline fun floor(x: Vec4f): Vec4f = x.map { kotlin.math.floor(it) }
+public inline fun floor(x: Vec4f): Vec4f = x.map { floor(it) }
 
 /** Rounds towards positive infinity. */
 public inline fun ceil(x: Vec2f): Vec2f = x.map { kotlin.math.ceil(it) }
@@ -91,30 +91,30 @@ public inline fun mod(x: Vec4f, y: Vec4f): Vec4f = x.zip(y) { l, r -> mod(l, r) 
 public inline fun mod(x: Vec4f, y: Float): Vec4f = x.map { mod(it, y) }
 
 /** Returns the lesser value. */
-public inline fun min(x: Vec2f, y: Vec2f): Vec2f = x.zip(y) { l, r -> kotlin.math.min(l, r) }
+public inline fun min(x: Vec2f, y: Vec2f): Vec2f = x.zip(y) { l, r -> min(l, r) }
 
-public inline fun min(x: Vec2f, y: Float): Vec2f = x.map { kotlin.math.min(it, y) }
+public inline fun min(x: Vec2f, y: Float): Vec2f = x.map { min(it, y) }
 
-public inline fun min(x: Vec3f, y: Vec3f): Vec3f = x.zip(y) { l, r -> kotlin.math.min(l, r) }
+public inline fun min(x: Vec3f, y: Vec3f): Vec3f = x.zip(y) { l, r -> min(l, r) }
 
-public inline fun min(x: Vec3f, y: Float): Vec3f = x.map { kotlin.math.min(it, y) }
+public inline fun min(x: Vec3f, y: Float): Vec3f = x.map { min(it, y) }
 
-public inline fun min(x: Vec4f, y: Vec4f): Vec4f = x.zip(y) { l, r -> kotlin.math.min(l, r) }
+public inline fun min(x: Vec4f, y: Vec4f): Vec4f = x.zip(y) { l, r -> min(l, r) }
 
-public inline fun min(x: Vec4f, y: Float): Vec4f = x.map { kotlin.math.min(it, y) }
+public inline fun min(x: Vec4f, y: Float): Vec4f = x.map { min(it, y) }
 
 /** Returns the greater value. */
-public inline fun max(x: Vec2f, y: Vec2f): Vec2f = x.zip(y) { l, r -> kotlin.math.max(l, r) }
+public inline fun max(x: Vec2f, y: Vec2f): Vec2f = x.zip(y) { l, r -> max(l, r) }
 
-public inline fun max(x: Vec2f, y: Float): Vec2f = x.map { kotlin.math.max(it, y) }
+public inline fun max(x: Vec2f, y: Float): Vec2f = x.map { max(it, y) }
 
-public inline fun max(x: Vec3f, y: Vec3f): Vec3f = x.zip(y) { l, r -> kotlin.math.max(l, r) }
+public inline fun max(x: Vec3f, y: Vec3f): Vec3f = x.zip(y) { l, r -> max(l, r) }
 
-public inline fun max(x: Vec3f, y: Float): Vec3f = x.map { kotlin.math.max(it, y) }
+public inline fun max(x: Vec3f, y: Float): Vec3f = x.map { max(it, y) }
 
-public inline fun max(x: Vec4f, y: Vec4f): Vec4f = x.zip(y) { l, r -> kotlin.math.max(l, r) }
+public inline fun max(x: Vec4f, y: Vec4f): Vec4f = x.zip(y) { l, r -> max(l, r) }
 
-public inline fun max(x: Vec4f, y: Float): Vec4f = x.map { kotlin.math.max(it, y) }
+public inline fun max(x: Vec4f, y: Float): Vec4f = x.map { max(it, y) }
 
 /** Constrains [x] to the range from [minVal] to [maxVal]. */
 public inline fun clamp(x: Float, minVal: Float, maxVal: Float): Float = min(max(x, minVal), maxVal)
