@@ -17,6 +17,8 @@
 @file:OptIn(ExperimentalWasmDsl::class)
 
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.tasks.AbstractKotlinCompile
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -49,6 +51,29 @@ kotlin {
                 implementation(libs.kotlinx.benchmark.runtime)
             }
         }
+    }
+
+}
+
+// run with -PscalarReplacement=true to measure the replacement of local vectors with floats
+if (providers.gradleProperty("scalarReplacement").orNull.toBoolean()) {
+
+    configurations.matching {
+        it.name.startsWith("kotlinCompilerPluginClasspath") && it.name != "kotlinCompilerPluginClasspath"
+    }.configureEach {
+        dependencies.add(project.dependencies.project(":skiagraphia-compiler-plugin"))
+    }
+
+    tasks.withType<AbstractKotlinCompile<*>>().configureEach {
+        incremental = false
+    }
+
+    // also the tasks of Kotlin/Native, which are not AbstractKotlinCompile;
+    // the generated runners of benchmarks inherit the arguments, and an option cannot be repeated
+    tasks.withType<KotlinCompilationTask<*>>().matching {
+        !it.name.endsWith("KotlinMetadata") && "Benchmark" !in it.name
+    }.configureEach {
+        compilerOptions.freeCompilerArgs.addAll("-P", "plugin:com.xemantic.skiagraphia:scalarReplacement=true")
     }
 
 }

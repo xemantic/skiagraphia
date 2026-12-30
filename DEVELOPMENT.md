@@ -103,3 +103,4 @@ It is not published.
 ```
 
 Run them one at a time on an idle machine, otherwise they distort each other's results.
+Add `-PscalarReplacement=true` to measure the replacement of local vectors with floats by the compiler plugin.

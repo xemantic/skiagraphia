@@ -59,7 +59,8 @@ import java.io.File
 @OptIn(UnsafeDuringIrConstructionAPI::class)
 internal class SkiagraphiaIrGenerationExtension(
     messageCollector: MessageCollector,
-    private val outputDirectory: File?
+    private val outputDirectory: File?,
+    private val scalarReplacement: Boolean
 ) : IrGenerationExtension {
 
     private val diagnostics = Diagnostics(messageCollector)
@@ -75,6 +76,8 @@ internal class SkiagraphiaIrGenerationExtension(
             outputDirectory.listFiles { file -> file.extension in shaderExtensions }.orEmpty().forEach(File::delete)
             shaders.values.forEach { it.write(outputDirectory) }
         }
+        // the shaders are translated from the original code, so it has to be the last
+        if (scalarReplacement && diagnostics.errorCount == 0) replaceVectorsWithScalars(moduleFragment, pluginContext)
     }
 
     private fun findShaders(module: IrModuleFragment): List<IrClass> = buildList {

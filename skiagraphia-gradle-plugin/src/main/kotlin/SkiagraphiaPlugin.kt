@@ -18,6 +18,7 @@ package com.xemantic.skiagraphia.gradle
 
 import org.gradle.api.Project
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.plugin.FilesOptionKind
 import org.jetbrains.kotlin.gradle.plugin.FilesSubpluginOption
@@ -38,14 +39,24 @@ interface SkiagraphiaExtension {
      */
     val outputDirectory: DirectoryProperty
 
+    /**
+     * Whether to replace local vectors and matrices with floats in the code running on the CPU,
+     * which makes calculations of e.g. particles and meshes faster on Native and JS, because
+     * nothing is allocated. Results stay the same, but a debugger does not show these variables.
+     * It is experimental and disabled by default.
+     */
+    val scalarReplacement: Property<Boolean>
+
 }
 
 /** Applies the compiler plugin to all the compilations of a Kotlin project. */
 class SkiagraphiaPlugin : KotlinCompilerPluginSupportPlugin {
 
     override fun apply(target: Project) {
-        target.extensions.create("skiagraphia", SkiagraphiaExtension::class.java)
-            .outputDirectory.convention(target.layout.buildDirectory.dir("generated/skiagraphia"))
+        target.extensions.create("skiagraphia", SkiagraphiaExtension::class.java).apply {
+            outputDirectory.convention(target.layout.buildDirectory.dir("generated/skiagraphia"))
+            scalarReplacement.convention(false)
+        }
     }
 
     override fun isApplicable(kotlinCompilation: KotlinCompilation<*>): Boolean = true
@@ -78,14 +89,17 @@ class SkiagraphiaPlugin : KotlinCompilerPluginSupportPlugin {
         val path = listOf(kotlinCompilation.target.targetName, kotlinCompilation.compilationName)
             .filter { it.isNotEmpty() }
             .joinToString("/")
-        val directory = project.extensions.getByType(SkiagraphiaExtension::class.java)
-            .outputDirectory.dir(path)
+        val extension = project.extensions.getByType(SkiagraphiaExtension::class.java)
+        val directory = extension.outputDirectory.dir(path)
         task.configure {
             it.outputs.dir(directory).withPropertyName("skiagraphiaShaders")
         }
-        return directory.map {
-            // an output, so its location must not be an input of the task
-            listOf(FilesSubpluginOption("outputDirectory", listOf(it.asFile), FilesOptionKind.INTERNAL))
+        return directory.zip(extension.scalarReplacement) { outputDirectory, scalarReplacement ->
+            listOf(
+                // an output, so its location must not be an input of the task
+                FilesSubpluginOption("outputDirectory", listOf(outputDirectory.asFile), FilesOptionKind.INTERNAL),
+                SubpluginOption("scalarReplacement", scalarReplacement.toString())
+            )
         }
     }
 

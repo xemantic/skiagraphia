@@ -92,8 +92,7 @@ class SkiagraphiaPluginTest {
 
         // then
         val expected = File(project.layout.buildDirectory.get().asFile, "generated/skiagraphia/jvm/main")
-        assert(options.single().key == "outputDirectory")
-        assert(options.single().value == expected.path)
+        assert(options.single { it.key == "outputDirectory" }.value == expected.path)
         assert(expected in compilation.compileTaskProvider.get().outputs.files)
     }
 
@@ -106,7 +105,22 @@ class SkiagraphiaPluginTest {
         val options = plugin.applyToCompilation(compilation).get()
 
         // then
-        assert(options.single().value == project.file("shaders/jvm/main").path)
+        assert(options.single { it.key == "outputDirectory" }.value == project.file("shaders/jvm/main").path)
+    }
+
+    @Test
+    fun `should replace vectors with scalars only when enabled`() {
+        // given
+        fun option() = plugin.applyToCompilation(compilation).get().single { it.key == "scalarReplacement" }.value
+
+        // when
+        val default = option()
+        extension.scalarReplacement.set(true)
+        val enabled = option()
+
+        // then
+        assert(default == "false")
+        assert(enabled == "true")
     }
 
 }
